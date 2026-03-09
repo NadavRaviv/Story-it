@@ -1,16 +1,151 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
+import type { Server } from "http";
 import { storage } from "./storage";
+import { api } from "@shared/routes";
+import { z } from "zod";
+import { registerChatRoutes } from "./replit_integrations/chat";
+import OpenAI from "openai";
+
+const openai = new OpenAI({
+  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+});
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  // We can register standard chat integration routes just in case, but 
+  // our custom generate storyline endpoint is the main AI usage.
+  registerChatRoutes(app);
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.get(api.books.list.path, async (req, res) => {
+    try {
+      const allBooks = await storage.getBooks();
+      res.json(allBooks);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch books" });
+    }
+  });
+
+  app.get(api.books.get.path, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const book = await storage.getBook(id);
+      if (!book) {
+        return res.status(404).json({ message: "Book not found" });
+      }
+      res.json(book);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch book" });
+    }
+  });
+
+  app.post(api.books.create.path, async (req, res) => {
+    try {
+      const input = api.books.create.input.parse(req.body);
+      const book = await storage.createBook(input as any);
+      res.status(201).json(book);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({
+          message: error.errors[0].message,
+          field: error.errors[0].path.join('.'),
+        });
+      }
+      res.status(500).json({ message: "Failed to create book" });
+    }
+  });
+
+  app.put(api.books.update.path, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const input = api.books.update.input.parse(req.body);
+      
+      const existing = await storage.getBook(id);
+      if (!existing) {
+        return res.status(404).json({ message: "Book not found" });
+      }
+
+      const book = await storage.updateBook(id, input);
+      res.json(book);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({
+          message: error.errors[0].message,
+          field: error.errors[0].path.join('.'),
+        });
+      }
+      res.status(500).json({ message: "Failed to update book" });
+    }
+  });
+
+  app.delete(api.books.delete.path, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const existing = await storage.getBook(id);
+      if (!existing) {
+        return res.status(404).json({ message: "Book not found" });
+      }
+      
+      await storage.deleteBook(id);
+      res.status(204).end();
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete book" });
+    }
+  });
+
+  app.post(api.books.generateStory.path, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const input = api.books.generateStory.input.parse(req.body);
+      
+      const book = await storage.getBook(id);
+      if (!book) {
+        return res.status(404).json({ message: "Book not found" });
+      }
+
+      const prompt = `You are an expert story crafter. I am going to give you my ideas for a book.
+Please cook me a story that incorporates ALL of this information:
+
+Birdeye View Plot:
+${book.plot}
+
+Characters:
+${book.characters}
+
+Styling/Tone:
+${book.styling}
+
+Research Notes:
+${book.research}
+
+The user has requested the story to be approximately ${input.wordCount} words long.
+Please write the complete storyline now. Format it nicely with markdown.`;
+
+      const aiResponse = await openai.chat.completions.create({
+        model: "gpt-5.2",
+        messages: [{ role: "user", content: prompt }],
+        max_completion_tokens: 8192,
+      });
+
+      const story = aiResponse.choices[0]?.message?.content || "";
+
+      // Save the generated story back to the book
+      const updatedBook = await storage.updateBook(id, { generatedStory: story });
+      
+      res.json(updatedBook);
+    } catch (error) {
+      console.error("Story generation error:", error);
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({
+          message: error.errors[0].message,
+          field: error.errors[0].path.join('.'),
+        });
+      }
+      res.status(500).json({ message: "Failed to generate story" });
+    }
+  });
 
   return httpServer;
 }
