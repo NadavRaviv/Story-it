@@ -90,25 +90,27 @@ export default function BookEditor() {
           
           <div className="bg-muted/30 p-6 rounded-2xl space-y-4 no-print">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Add New Idea</h3>
-            <div className="flex gap-4">
-              <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-48 bg-background">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {CATEGORIES.map(c => <SelectItem key={c.id} value={c.id}>{c.label}</SelectItem>)}
-                </SelectContent>
-              </Select>
+            <div className="flex flex-col gap-4">
               <Textarea 
                 placeholder="Type your idea here..." 
                 value={newIdea}
                 onChange={(e) => setNewIdea(e.target.value)}
-                className="bg-background min-h-[80px]"
+                className="bg-background min-h-[240px] text-lg"
               />
+              <div className="flex gap-4">
+                <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                  <SelectTrigger className="w-48 bg-background">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CATEGORIES.map(c => <SelectItem key={c.id} value={c.id}>{c.label}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+                <Button onClick={handleAddIdea} disabled={isSubmitting || !newIdea.trim()} className="flex-1">
+                  {isSubmitting ? <Loader2 className="animate-spin mr-2" /> : <Plus className="mr-2" />} Submit Idea
+                </Button>
+              </div>
             </div>
-            <Button onClick={handleAddIdea} disabled={isSubmitting || !newIdea.trim()} className="w-full">
-              {isSubmitting ? <Loader2 className="animate-spin mr-2" /> : <Plus className="mr-2" />} Submit Idea
-            </Button>
           </div>
 
           <Accordion type="multiple" className="w-full space-y-4">
