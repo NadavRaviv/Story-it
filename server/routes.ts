@@ -100,25 +100,28 @@ export async function registerRoutes(
       const id = parseInt(req.params.id);
       const input = api.books.generateStory.input.parse(req.body);
       
-      const book = await storage.getBook(id);
-      if (!book) {
+      const bookData = await storage.getBook(id);
+      if (!bookData) {
         return res.status(404).json({ message: "Book not found" });
       }
+
+      const getCategoryContent = (cat: string) => 
+        bookData.ideas.filter(i => i.category === cat).map(i => `- ${i.content}`).join("\n");
 
       const prompt = `You are an expert story crafter. I am going to give you my ideas for a book.
 Please cook me a story that incorporates ALL of this information:
 
 Birdeye View Plot:
-${book.plot}
+${getCategoryContent('plot')}
 
 Characters:
-${book.characters}
+${getCategoryContent('characters')}
 
 Styling/Tone:
-${book.styling}
+${getCategoryContent('styling')}
 
 Research Notes:
-${book.research}
+${getCategoryContent('research')}
 
 The user has requested the story to be approximately ${input.wordCount} words long.
 Please write the complete storyline now. Format it nicely with markdown.`;
@@ -144,6 +147,27 @@ Please write the complete storyline now. Format it nicely with markdown.`;
         });
       }
       res.status(500).json({ message: "Failed to generate story" });
+    }
+  });
+
+  app.post(api.books.addIdea.path, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const input = api.books.addIdea.input.parse(req.body);
+      const idea = await storage.addIdea({ ...input, bookId: id });
+      res.status(201).json(idea);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid idea data" });
+    }
+  });
+
+  app.delete(api.books.deleteIdea.path, async (req, res) => {
+    try {
+      const id = parseInt(req.params.ideaId);
+      await storage.deleteIdea(id);
+      res.status(204).end();
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete idea" });
     }
   });
 

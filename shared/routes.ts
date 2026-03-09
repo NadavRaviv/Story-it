@@ -67,6 +67,26 @@ export const api = {
         400: errorSchemas.validation,
         404: errorSchemas.notFound,
       },
+    },
+    addIdea: {
+      method: 'POST' as const,
+      path: '/api/books/:id/ideas' as const,
+      input: z.object({
+        category: z.enum(["plot", "characters", "styling", "research"]),
+        content: z.string().min(1)
+      }),
+      responses: {
+        201: z.custom<any>(),
+        400: errorSchemas.validation,
+      }
+    },
+    deleteIdea: {
+      method: 'DELETE' as const,
+      path: '/api/ideas/:ideaId' as const,
+      responses: {
+        204: z.void(),
+        404: errorSchemas.notFound,
+      }
     }
   },
 };

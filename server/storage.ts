@@ -1,13 +1,15 @@
 import { db } from "./db";
-import { books, type InsertBook, type Book, type UpdateBookRequest } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { books, bookIdeas, type InsertBook, type Book, type UpdateBookRequest, type InsertBookIdea, type BookIdea } from "@shared/schema";
+import { eq, and } from "drizzle-orm";
 
 export interface IStorage {
   getBooks(): Promise<Book[]>;
-  getBook(id: number): Promise<Book | undefined>;
+  getBook(id: number): Promise<(Book & { ideas: BookIdea[] }) | undefined>;
   createBook(book: InsertBook): Promise<Book>;
   updateBook(id: number, updates: UpdateBookRequest): Promise<Book>;
   deleteBook(id: number): Promise<void>;
+  addIdea(idea: InsertBookIdea): Promise<BookIdea>;
+  deleteIdea(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -15,9 +17,11 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(books);
   }
 
-  async getBook(id: number): Promise<Book | undefined> {
+  async getBook(id: number): Promise<(Book & { ideas: BookIdea[] }) | undefined> {
     const [book] = await db.select().from(books).where(eq(books.id, id));
-    return book;
+    if (!book) return undefined;
+    const ideas = await db.select().from(bookIdeas).where(eq(bookIdeas.bookId, id));
+    return { ...book, ideas };
   }
 
   async createBook(insertBook: InsertBook): Promise<Book> {
@@ -32,6 +36,15 @@ export class DatabaseStorage implements IStorage {
 
   async deleteBook(id: number): Promise<void> {
     await db.delete(books).where(eq(books.id, id));
+  }
+
+  async addIdea(idea: InsertBookIdea): Promise<BookIdea> {
+    const [newIdea] = await db.insert(bookIdeas).values(idea).returning();
+    return newIdea;
+  }
+
+  async deleteIdea(id: number): Promise<void> {
+    await db.delete(bookIdeas).where(eq(bookIdeas.id, id));
   }
 }
 

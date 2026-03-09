@@ -5,11 +5,15 @@ import { z } from "zod";
 export const books = pgTable("books", {
   id: serial("id").primaryKey(),
   title: text("title").notNull().default("Untitled Book"),
-  plot: text("plot").default(""),
-  characters: text("characters").default(""),
-  styling: text("styling").default(""),
-  research: text("research").default(""),
   generatedStory: text("generated_story").default(""),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const bookIdeas = pgTable("book_ideas", {
+  id: serial("id").primaryKey(),
+  bookId: integer("book_id").notNull().references(() => books.id, { onDelete: "cascade" }),
+  category: text("category", { enum: ["plot", "characters", "styling", "research"] }).notNull(),
+  content: text("content").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -18,8 +22,15 @@ export const insertBookSchema = createInsertSchema(books).omit({
   createdAt: true,
 });
 
+export const insertBookIdeaSchema = createInsertSchema(bookIdeas).omit({
+  id: true,
+  createdAt: true,
+});
+
 export type InsertBook = z.infer<typeof insertBookSchema>;
 export type Book = typeof books.$inferSelect;
+export type BookIdea = typeof bookIdeas.$inferSelect;
+export type InsertBookIdea = z.infer<typeof insertBookIdeaSchema>;
 
 export type CreateBookRequest = InsertBook;
 export type UpdateBookRequest = Partial<InsertBook>;
