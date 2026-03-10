@@ -41,7 +41,7 @@ export default function BookEditor() {
         content: newIdea
       });
       setNewIdea("");
-      queryClient.invalidateQueries({ queryKey: [`/api/books/${bookId}`] });
+      await queryClient.invalidateQueries({ queryKey: [buildUrl(api.books.get.path, { id: bookId })] });
       toast({ title: "Idea added" });
     } catch (e) {
       toast({ title: "Failed to add idea", variant: "destructive" });
@@ -53,7 +53,7 @@ export default function BookEditor() {
   const handleDeleteIdea = async (ideaId: number) => {
     try {
       await apiRequest("DELETE", `/api/ideas/${ideaId}`);
-      queryClient.invalidateQueries({ queryKey: [`/api/books/${bookId}`] });
+      await queryClient.invalidateQueries({ queryKey: [buildUrl(api.books.get.path, { id: bookId })] });
     } catch (e) {
       toast({ title: "Failed to delete idea", variant: "destructive" });
     }
