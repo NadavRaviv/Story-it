@@ -27,10 +27,25 @@ export default function BookEditor() {
   const updateBook = useUpdateBook();
   const generateStory = useGenerateStory();
   
+  // Local state for immediate typing updates
+  const [localTitle, setLocalTitle] = useState("");
   const [newIdea, setNewIdea] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("plot");
   const [wordCount, setWordCount] = useState([500]);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Initialize title from book data
+  const titleInitialized = useRef(false);
+  if (book && !titleInitialized.current) {
+    setLocalTitle(book.title || "");
+    titleInitialized.current = true;
+  }
+
+  const handleTitleBlur = (value: string) => {
+    if (book && book.title !== value) {
+      updateBook.mutate({ id: bookId, title: value });
+    }
+  };
 
   const handleAddIdea = async () => {
     if (!newIdea.trim()) return;
@@ -86,7 +101,14 @@ export default function BookEditor() {
 
       <div className="max-w-5xl mx-auto px-8 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-8 space-y-8" id="pdf-export-container">
-          <h1 className="text-4xl font-serif font-medium">{book.title}</h1>
+          <input
+            type="text"
+            value={localTitle}
+            onChange={(e) => setLocalTitle(e.target.value)}
+            onBlur={(e) => handleTitleBlur(e.target.value)}
+            placeholder="Untitled Masterpiece"
+            className="w-full text-4xl font-serif font-medium bg-transparent border-0 p-0 focus:ring-0 placeholder:text-muted-foreground/30 transition-all mb-4"
+          />
           
           <div className="bg-muted/30 p-6 rounded-2xl space-y-4 no-print">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Add New Idea</h3>
