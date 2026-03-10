@@ -97,7 +97,7 @@ export default function Dashboard() {
                         <Button 
                           variant="ghost" 
                           size="icon" 
-                          className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive hover:bg-destructive/10 -mt-2 -mr-2"
+                          className="transition-opacity text-muted-foreground hover:text-destructive hover:bg-destructive/10 -mt-2 -mr-2"
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
@@ -135,7 +135,7 @@ export default function Dashboard() {
                     {format(new Date(book.createdAt), 'MMM d, yyyy')}
                   </span>
                   {book.generatedStory && (
-                    <span className="px-2.5 py-1 bg-primary/5 text-primary rounded-full text-xs font-medium">
+                    <span className="px-2.5 py-1 bg-blue-600 text-white rounded-full text-xs font-medium">
                       Story Ready
                     </span>
                   )}
