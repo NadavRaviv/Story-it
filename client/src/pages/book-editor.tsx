@@ -194,9 +194,9 @@ export default function BookEditor() {
           <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-full">
             <button
               onClick={() => setCurrentPhase("ingredients")}
-              className={`px-4 py-2 rounded-full transition-all font-medium text-sm ${
+              className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm ${
                 currentPhase === "ingredients"
-                  ? "bg-foreground text-background"
+                  ? "bg-foreground text-background shadow-lg scale-105"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -204,9 +204,9 @@ export default function BookEditor() {
             </button>
             <button
               onClick={() => setCurrentPhase("cooking")}
-              className={`px-4 py-2 rounded-full transition-all font-medium text-sm ${
+              className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm ${
                 currentPhase === "cooking"
-                  ? "bg-foreground text-background"
+                  ? "bg-foreground text-background shadow-lg scale-105"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -215,9 +215,9 @@ export default function BookEditor() {
             <button
               onClick={() => setCurrentPhase("preview")}
               disabled={!book.generatedStory && !draftStory}
-              className={`px-4 py-2 rounded-full transition-all font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
+              className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
                 currentPhase === "preview"
-                  ? "bg-foreground text-background"
+                  ? "bg-foreground text-background shadow-lg scale-105"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -226,9 +226,9 @@ export default function BookEditor() {
             <button
               onClick={() => setCurrentPhase("library")}
               disabled={!book.generatedStory && draftStory === ""}
-              className={`px-4 py-2 rounded-full transition-all font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
+              className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
                 currentPhase === "library"
-                  ? "bg-foreground text-background"
+                  ? "bg-foreground text-background shadow-lg scale-105"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -252,7 +252,7 @@ export default function BookEditor() {
 
         {/* Phase 1: Ingredients */}
         {currentPhase === "ingredients" && (
-          <div className="space-y-6">
+          <div className="space-y-6 animate-in fade-in duration-300">
             <div className="flex items-center gap-3 mb-8">
               <BookOpen className="w-6 h-6 text-primary" />
               <h2 className="text-3xl font-serif">Story Ingredients Guide</h2>
@@ -286,7 +286,7 @@ export default function BookEditor() {
 
         {/* Phase 2: Cooking */}
         {currentPhase === "cooking" && (
-          <div className="space-y-8">
+          <div className="space-y-8 animate-in fade-in duration-300">
             <div className="bg-muted/30 p-6 rounded-2xl space-y-4">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Add New Idea</h3>
               <div className="flex flex-col gap-4">
@@ -362,7 +362,7 @@ export default function BookEditor() {
 
         {/* Phase 3: Preview */}
         {currentPhase === "preview" && (
-          <div id="pdf-export-container" className="space-y-8">
+          <div id="pdf-export-container" className="space-y-8 animate-in fade-in duration-300">
             <div>
               <h2 className="text-3xl font-serif mb-4">Your AI Draft</h2>
               <Textarea 
@@ -393,7 +393,7 @@ export default function BookEditor() {
 
         {/* Phase 4: Library */}
         {currentPhase === "library" && (
-          <div className="space-y-8">
+          <div className="space-y-8 animate-in fade-in duration-300">
             <div>
               <h2 className="text-3xl font-serif mb-2">📚 Your Story Library</h2>
               <p className="text-muted-foreground mb-8">All your saved story drafts</p>
