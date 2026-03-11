@@ -4,10 +4,11 @@ import { useBook, useUpdateBook, useGenerateStory } from "@/hooks/use-books";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, ChevronDown } from "lucide-react";
+import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, HelpCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import { api, buildUrl } from "@shared/routes";
 import html2pdf from "html2pdf.js";
 import { useToast } from "@/hooks/use-toast";
 
@@ -16,6 +17,59 @@ const CATEGORIES = [
   { id: "characters", label: "Characters" },
   { id: "styling", label: "Styling" },
   { id: "research", label: "Research" }
+];
+
+const STORY_INGREDIENTS = [
+  {
+    id: "pacing",
+    title: "⏱️ Pacing",
+    description: "Pacing is the art of controlling *time* — deciding what to linger on and what to rush past. A long, slow sentence does something different to a reader than a short one. A scene that stretches across three pages tells the reader: *this moment matters*. A scene compressed into a single line says: *we're moving, keep up*. In a short story, pacing is everything — because you have so little space. Learn to trust white space, the well-placed line break, the paragraph that ends before the reader expects it to. Pacing is how you make a reader lean forward."
+  },
+  {
+    id: "dialogue",
+    title: "💬 Dialogue",
+    description: "Dialogue reveals character through speech patterns, vocabulary, and what remains unsaid. Great dialogue is never just exposition — it moves the story forward while showing relationships between characters. Listen to how real people speak: their rhythms, interruptions, repetitions. But written dialogue is *not* real speech — it's heightened, more purposeful. Every line should either reveal character, advance plot, or both. Silence and subtext matter as much as words spoken aloud."
+  },
+  {
+    id: "conflict",
+    title: "⚔️ Conflict",
+    description: "Conflict is the engine of your story. It can be external (person vs. person, person vs. environment) or internal (person vs. self). The best stories layer conflicts — a character fighting against an antagonist while battling inner doubt creates depth. Your conflict must be clear, meaningful, and escalate as the story progresses. Without real stakes and struggle, readers disengage. Make your character work for every inch of progress."
+  },
+  {
+    id: "worldbuilding",
+    title: "🌍 World-Building",
+    description: "World-building establishes the rules, geography, history, and culture of your story's setting — whether it's a realistic present-day town or an entirely invented realm. Readers need enough detail to feel immersed but not so much that it overwhelms narrative. Show the world through action and character experience rather than exposition. The best world-building feels inevitable, as if this place couldn't exist any other way. Details should serve the story, not distract from it."
+  },
+  {
+    id: "pointofview",
+    title: "👁️ Point of View",
+    description: "Point of view is the lens through which readers experience your story. First person ('I') creates intimacy but limits what readers can know. Third person limited (following one character's thoughts) balances intimacy with flexibility. Third person omniscient (narrator knows everything) risks distance but allows broad perspective. Each choice shapes what information readers have and when they learn it. Choose deliberately — your POV determines tension, surprise, and connection."
+  },
+  {
+    id: "symbolism",
+    title: "🔮 Symbolism",
+    description: "Symbols are objects, actions, or settings that carry meaning beyond their literal form. A rainstorm might represent emotional turmoil. A locked door might represent barriers to truth. Effective symbols work on multiple levels and resonate with the story's themes without feeling forced. Don't over-explain symbols — let readers discover them. The best symbolism operates subtly, felt rather than analyzed. It deepens meaning without drawing attention to itself."
+  },
+  {
+    id: "theme",
+    title: "💡 Theme",
+    description: "Theme is what your story is *about* — the central idea or question you're exploring. It's not the plot (what happens) but the meaning beneath it. A story about a failed relationship might explore themes of loss, resilience, or the nature of connection. Strong themes emerge naturally from character and plot rather than being imposed from above. Avoid being preachy — let readers discover the theme through the story itself. The best themes are complex, allowing multiple interpretations."
+  },
+  {
+    id: "sensorydetails",
+    title: "👃 Sensory Details",
+    description: "Sensory details — sight, sound, smell, taste, touch — bring a story alive. Rather than telling readers a character is nervous, show their clammy hands, racing heartbeat, the taste of copper in their mouth. Specific sensory details are more powerful than generic ones. 'The scent of burnt coffee and old paper filled the office' is stronger than 'the office smelled bad.' Sensory writing engages readers' bodies and emotions. It's the difference between reading about an experience and *feeling* it."
+  },
+  {
+    id: "tension",
+    title: "⚡ Tension & Stakes",
+    description: "Tension keeps readers turning pages. It's the uncertainty of whether a character will achieve their goal, survive a threat, or overcome an obstacle. Stakes are what the character stands to lose — emotionally, physically, or spiritually. High stakes don't always mean life-and-death; emotional stakes can be just as powerful. Build tension through obstacles, delays, and reversals. Let readers worry about your characters. Make them care about the outcome, and tension becomes irresistible."
+  },
+  {
+    id: "characterarc",
+    title: "🌱 Character Arc",
+    description: "A character arc is the transformation a character undergoes through the story. They begin with one worldview, face challenges that test their beliefs, and emerge changed. The most satisfying arcs feel earned — the character must *work* for their growth. Not every character needs a dramatic arc, but your protagonist usually does. The change should be internal (how they see themselves or the world) and/or external (their circumstances or status). Arcs show why the journey matters."
+  }
 ];
 
 export default function BookEditor() {
@@ -27,14 +81,13 @@ export default function BookEditor() {
   const updateBook = useUpdateBook();
   const generateStory = useGenerateStory();
   
-  // Local state for immediate typing updates
   const [localTitle, setLocalTitle] = useState("");
   const [newIdea, setNewIdea] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("plot");
   const [wordCount, setWordCount] = useState([500]);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [expandedIngredient, setExpandedIngredient] = useState<string | null>(null);
 
-  // Initialize title from book data
   const titleInitialized = useRef(false);
   if (book && !titleInitialized.current) {
     setLocalTitle(book.title || "");
@@ -112,6 +165,34 @@ export default function BookEditor() {
           
           <div className="bg-muted/30 p-6 rounded-2xl space-y-4 no-print">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Add New Idea</h3>
+            
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="ingredients" className="border-0">
+                <AccordionTrigger className="hover:no-underline mb-4 text-sm font-medium">
+                  📚 Story Ingredients Guide
+                </AccordionTrigger>
+                <AccordionContent className="grid grid-cols-1 md:grid-cols-2 gap-3 pb-4">
+                  {STORY_INGREDIENTS.map((ingredient) => (
+                    <div
+                      key={ingredient.id}
+                      className="bg-white/50 rounded-lg p-3 border border-border/40 cursor-pointer hover:bg-white/80 transition-colors"
+                      onClick={() => setExpandedIngredient(expandedIngredient === ingredient.id ? null : ingredient.id)}
+                    >
+                      <div className="flex items-start gap-2">
+                        <span className="font-medium text-sm flex-1">{ingredient.title}</span>
+                        <HelpCircle className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-0.5" />
+                      </div>
+                      {expandedIngredient === ingredient.id && (
+                        <p className="text-xs text-muted-foreground mt-2 leading-relaxed whitespace-pre-wrap">
+                          {ingredient.description}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+
             <div className="flex flex-col gap-4">
               <Textarea 
                 placeholder="Type your idea here..." 
