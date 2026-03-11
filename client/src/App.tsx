@@ -5,13 +5,15 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
+import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
 import BookEditor from "@/pages/book-editor";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Dashboard} />
+      <Route path="/" component={Home} />
+      <Route path="/dashboard" component={Dashboard} />
       <Route path="/books/:id" component={BookEditor} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />

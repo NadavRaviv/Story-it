@@ -175,34 +175,52 @@ export default function BookEditor() {
     <div className="min-h-screen bg-background pb-32">
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b">
         <div className="h-16 flex items-center justify-between px-8">
-          <Link href="/" className="flex items-center text-muted-foreground hover:text-foreground">
+          <Link href="/dashboard" className="flex items-center text-muted-foreground hover:text-foreground">
             <ArrowLeft className="mr-2 h-4 w-4" /> Back
           </Link>
-          <div className="flex items-center gap-2">
-            <Button 
-              variant={currentPhase === "ingredients" ? "default" : "outline"}
-              onClick={() => setCurrentPhase("ingredients")}
-              className="rounded-full"
-            >
-              📚 Ingredients
-            </Button>
-            <Button 
-              variant={currentPhase === "cooking" ? "default" : "outline"}
-              onClick={() => setCurrentPhase("cooking")}
-              className="rounded-full"
-            >
-              🍳 Cooking
-            </Button>
-            <Button 
-              variant={currentPhase === "preview" ? "default" : "outline"}
-              onClick={() => setCurrentPhase("preview")}
-              disabled={!book.generatedStory && !draftStory}
-              className="rounded-full"
-            >
-              👀 Preview
-            </Button>
+          
+          <div className="flex items-center gap-8">
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => setCurrentPhase("ingredients")}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all ${
+                  currentPhase === "ingredients"
+                    ? "bg-primary text-primary-foreground font-semibold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <span className="w-6 h-6 rounded-full bg-current/20 flex items-center justify-center font-semibold text-sm">1</span>
+                <span className="hidden sm:inline">Ingredients</span>
+              </button>
+              <div className="w-8 h-0.5 bg-border/50" />
+              <button
+                onClick={() => setCurrentPhase("cooking")}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all ${
+                  currentPhase === "cooking"
+                    ? "bg-primary text-primary-foreground font-semibold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <span className="w-6 h-6 rounded-full bg-current/20 flex items-center justify-center font-semibold text-sm">2</span>
+                <span className="hidden sm:inline">Cooking</span>
+              </button>
+              <div className="w-8 h-0.5 bg-border/50" />
+              <button
+                onClick={() => setCurrentPhase("preview")}
+                disabled={!book.generatedStory && !draftStory}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
+                  currentPhase === "preview"
+                    ? "bg-primary text-primary-foreground font-semibold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <span className="w-6 h-6 rounded-full bg-current/20 flex items-center justify-center font-semibold text-sm">3</span>
+                <span className="hidden sm:inline">Preview</span>
+              </button>
+            </div>
           </div>
-          <Button variant="outline" onClick={handleExportPDF}><Download className="mr-2 h-4 w-4" /> Save PDF</Button>
+          
+          <Button variant="outline" onClick={handleExportPDF} size="sm"><Download className="mr-2 h-4 w-4" /> PDF</Button>
         </div>
       </nav>
 

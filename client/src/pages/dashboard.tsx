@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Plus, BookOpen, Clock, Trash2, Loader2, PenLine } from "lucide-react";
+import { Plus, BookOpen, Clock, Trash2, Loader2, PenLine, ArrowLeft } from "lucide-react";
 import { useBooks, useCreateBook, useDeleteBook } from "@/hooks/use-books";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
@@ -43,12 +43,19 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background pb-20">
+      <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b">
+        <div className="h-16 flex items-center px-8">
+          <Link href="/" className="flex items-center text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
+          </Link>
+        </div>
+      </nav>
       <div className="max-w-6xl mx-auto px-6 pt-24">
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
-            <h1 className="text-5xl font-serif text-primary mb-3">Your Ideas</h1>
+            <h1 className="text-5xl font-serif text-primary mb-3">Your Books</h1>
             <p className="text-lg text-muted-foreground font-sans max-w-xl">
-              Organize your plots, build your characters, and let AI craft the narrative thread that ties it all together.
+              Create a new book and use the 3-phase workflow to weave your ideas into a complete story.
             </p>
           </div>
           <Button 
