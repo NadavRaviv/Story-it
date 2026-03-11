@@ -1,11 +1,25 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, ChevronDown } from "lucide-react";
+import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, ChevronDown, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { useCreateBook } from "@/hooks/use-books";
 
 export default function Home() {
   const [expandedFaq, setExpandedFaq] = useState<string | null>(null);
+  const createBook = useCreateBook();
+  const [, setLocation] = useLocation();
+
+  const handleStartWriting = () => {
+    createBook.mutate(
+      { title: "Untitled Masterpiece" },
+      {
+        onSuccess: (newBook) => {
+          setLocation(`/books/${newBook.id}`);
+        },
+      }
+    );
+  };
 
   const faqs = [
     {
@@ -76,11 +90,15 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
-            <Link href="/dashboard">
-              <Button size="lg" className="rounded-full text-lg px-8">
-                Start Writing <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </Link>
+            <Button 
+              onClick={handleStartWriting}
+              disabled={createBook.isPending}
+              size="lg" 
+              className="rounded-full text-lg px-8"
+            >
+              {createBook.isPending ? <Loader2 className="animate-spin mr-2 w-5 h-5" /> : <ArrowRight className="w-5 h-5 ml-2" />}
+              Start Writing
+            </Button>
             <Button variant="outline" size="lg" className="rounded-full text-lg px-8">
               Learn More <ChevronDown className="w-5 h-5 ml-2" />
             </Button>
@@ -228,11 +246,15 @@ export default function Home() {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Start with the 3-phase workflow. Gather ideas, let AI weave them together, and refine your masterpiece.
             </p>
-            <Link href="/dashboard">
-              <Button size="lg" className="rounded-full text-lg px-8">
-                Get Started Now <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </Link>
+            <Button 
+              onClick={handleStartWriting}
+              disabled={createBook.isPending}
+              size="lg" 
+              className="rounded-full text-lg px-8"
+            >
+              {createBook.isPending ? <Loader2 className="animate-spin mr-2 w-5 h-5" /> : <ArrowRight className="w-5 h-5 ml-2" />}
+              Get Started Now
+            </Button>
           </div>
         </div>
       </section>
