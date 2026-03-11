@@ -16,7 +16,17 @@ const CATEGORIES = [
   { id: "plot", label: "Birdeye View Plot" },
   { id: "characters", label: "Characters" },
   { id: "styling", label: "Styling" },
-  { id: "research", label: "Research" }
+  { id: "research", label: "Research" },
+  { id: "pacing", label: "⏱️ Pacing" },
+  { id: "dialogue", label: "💬 Dialogue" },
+  { id: "conflict", label: "⚔️ Conflict" },
+  { id: "worldbuilding", label: "🌍 World-Building" },
+  { id: "pointofview", label: "👁️ Point of View" },
+  { id: "symbolism", label: "🔮 Symbolism" },
+  { id: "theme", label: "💡 Theme" },
+  { id: "sensorydetails", label: "👃 Sensory Details" },
+  { id: "tension", label: "⚡ Tension & Stakes" },
+  { id: "characterarc", label: "🌱 Character Arc" }
 ];
 
 const STORY_INGREDIENTS = [

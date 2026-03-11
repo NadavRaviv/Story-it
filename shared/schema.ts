@@ -12,7 +12,7 @@ export const books = pgTable("books", {
 export const bookIdeas = pgTable("book_ideas", {
   id: serial("id").primaryKey(),
   bookId: integer("book_id").notNull().references(() => books.id, { onDelete: "cascade" }),
-  category: text("category", { enum: ["plot", "characters", "styling", "research"] }).notNull(),
+  category: text("category", { enum: ["plot", "characters", "styling", "research", "pacing", "dialogue", "conflict", "worldbuilding", "pointofview", "symbolism", "theme", "sensorydetails", "tension", "characterarc"] }).notNull(),
   content: text("content").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
