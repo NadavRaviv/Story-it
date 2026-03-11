@@ -280,6 +280,7 @@ export default function BookEditor() {
           <div className="space-y-8 animate-in fade-in duration-300">
             <div className="bg-muted/30 p-6 rounded-2xl space-y-4">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Add New Idea</h3>
+              <p className="text-sm text-muted-foreground">Don't forget to label your idea — using the drop down <span className="italic">[below]</span> — pre Submit.</p>
               <div className="flex flex-col gap-4">
                 <Textarea 
                   placeholder="Type your idea here..." 
