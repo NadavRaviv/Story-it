@@ -53,7 +53,7 @@ export default function Dashboard() {
       <div className="max-w-6xl mx-auto px-6 pt-24">
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
-            <h1 className="text-5xl font-serif text-primary mb-3">Your Books</h1>
+            <h1 className="text-5xl font-serif text-primary mb-3">Your Drafts</h1>
             <p className="text-lg text-muted-foreground font-sans max-w-xl">
               Create a new book and use the 3-phase workflow to weave your ideas into a complete story.
             </p>
