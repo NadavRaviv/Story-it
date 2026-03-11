@@ -12,7 +12,7 @@ import { api, buildUrl } from "@shared/routes";
 import html2pdf from "html2pdf.js";
 import { useToast } from "@/hooks/use-toast";
 
-type Phase = "ingredients" | "cooking" | "preview";
+type Phase = "ingredients" | "cooking" | "preview" | "library";
 
 const CATEGORIES = [
   { id: "plot", label: "📖 Birdeye View Plot" },
@@ -101,6 +101,7 @@ export default function BookEditor() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [expandedIngredient, setExpandedIngredient] = useState<string | null>(null);
   const [draftStory, setDraftStory] = useState("");
+  const [savedStories, setSavedStories] = useState<Array<{ id: number; content: string; createdAt: string }>>([]);
 
   const titleInitialized = useRef(false);
   if (book && !titleInitialized.current) {
@@ -153,10 +154,21 @@ export default function BookEditor() {
   const handleSaveDraft = async () => {
     try {
       await updateBook.mutateAsync({ id: bookId, generatedStory: draftStory });
+      if (draftStory && !savedStories.some(s => s.content === draftStory)) {
+        setSavedStories([...savedStories, { id: Date.now(), content: draftStory, createdAt: new Date().toISOString() }]);
+      }
       toast({ title: "Story saved as first draft" });
     } catch (e) {
       toast({ title: "Failed to save draft", variant: "destructive" });
     }
+  };
+
+  const getWordCount = (text: string) => {
+    return text.trim().split(/\s+/).length;
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   };
 
   const handleExportPDF = () => {
@@ -212,6 +224,18 @@ export default function BookEditor() {
               }`}
             >
               Preview
+            </button>
+            <span className="text-border">/</span>
+            <button
+              onClick={() => setCurrentPhase("library")}
+              disabled={!book.generatedStory && draftStory === ""}
+              className={`px-3 py-2 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
+                currentPhase === "library"
+                  ? "bg-primary text-primary-foreground font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Library
             </button>
           </div>
           
@@ -367,6 +391,59 @@ export default function BookEditor() {
                 Save as First Draft
               </Button>
             </div>
+          </div>
+        )}
+
+        {/* Phase 4: Library */}
+        {currentPhase === "library" && (
+          <div className="space-y-8">
+            <div>
+              <h2 className="text-3xl font-serif mb-2">📚 Your Story Library</h2>
+              <p className="text-muted-foreground mb-8">All your saved story drafts</p>
+            </div>
+
+            {book.generatedStory ? (
+              <div className="space-y-6">
+                <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm">
+                  <div className="flex justify-between items-start mb-6">
+                    <div>
+                      <h3 className="text-2xl font-serif font-semibold mb-2">First Draft</h3>
+                      <div className="flex gap-6 text-sm text-muted-foreground">
+                        <span className="flex items-center gap-2">
+                          📅 {formatDate(book.createdAt)}
+                        </span>
+                        <span className="flex items-center gap-2">
+                          📝 {getWordCount(book.generatedStory)} words
+                        </span>
+                      </div>
+                    </div>
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setCurrentPhase("preview")}
+                      className="rounded-full"
+                    >
+                      Edit
+                    </Button>
+                  </div>
+                  <div className="prose prose-sm max-w-none bg-muted/30 rounded-xl p-6 max-h-96 overflow-y-auto">
+                    <p className="whitespace-pre-wrap text-foreground leading-relaxed">{book.generatedStory}</p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-32 bg-muted/30 rounded-3xl border border-dashed border-border/60">
+                <div className="w-20 h-20 bg-primary/5 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                  <BookOpen className="w-10 h-10 text-primary/40" />
+                </div>
+                <h3 className="text-2xl font-serif text-muted-foreground mb-2">No stories yet</h3>
+                <p className="text-muted-foreground max-w-sm mx-auto mb-8">
+                  Generate your first story in the Cooking phase to see it here.
+                </p>
+                <Button onClick={() => setCurrentPhase("cooking")} variant="outline" className="rounded-full">
+                  Start Cooking
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </div>
