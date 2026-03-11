@@ -272,6 +272,12 @@ export default function BookEditor() {
                 </div>
               ))}
             </div>
+            <Button 
+              onClick={() => setCurrentPhase("cooking")}
+              className="w-full h-12 text-lg rounded-2xl mt-8"
+            >
+              Let's start cooking!
+            </Button>
           </div>
         )}
 
