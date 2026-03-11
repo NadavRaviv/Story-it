@@ -191,47 +191,44 @@ export default function BookEditor() {
             <ArrowLeft className="mr-2 h-4 w-4" /> Back
           </Link>
           
-          <div className="flex items-center gap-4 text-sm">
+          <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-full">
             <button
               onClick={() => setCurrentPhase("ingredients")}
-              className={`px-3 py-2 rounded-full transition-all ${
+              className={`px-4 py-2 rounded-full transition-all font-medium text-sm ${
                 currentPhase === "ingredients"
-                  ? "bg-primary text-primary-foreground font-semibold"
+                  ? "bg-foreground text-background"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Ingredients
             </button>
-            <span className="text-border">/</span>
             <button
               onClick={() => setCurrentPhase("cooking")}
-              className={`px-3 py-2 rounded-full transition-all ${
+              className={`px-4 py-2 rounded-full transition-all font-medium text-sm ${
                 currentPhase === "cooking"
-                  ? "bg-primary text-primary-foreground font-semibold"
+                  ? "bg-foreground text-background"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Cooking
             </button>
-            <span className="text-border">/</span>
             <button
               onClick={() => setCurrentPhase("preview")}
               disabled={!book.generatedStory && !draftStory}
-              className={`px-3 py-2 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
+              className={`px-4 py-2 rounded-full transition-all font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
                 currentPhase === "preview"
-                  ? "bg-primary text-primary-foreground font-semibold"
+                  ? "bg-foreground text-background"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Preview
             </button>
-            <span className="text-border">/</span>
             <button
               onClick={() => setCurrentPhase("library")}
               disabled={!book.generatedStory && draftStory === ""}
-              className={`px-3 py-2 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
+              className={`px-4 py-2 rounded-full transition-all font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
                 currentPhase === "library"
-                  ? "bg-primary text-primary-foreground font-semibold"
+                  ? "bg-foreground text-background"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
