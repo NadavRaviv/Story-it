@@ -67,7 +67,7 @@ export default function Dashboard() {
             ) : (
               <Plus className="w-5 h-5 mr-2" />
             )}
-            Start a New Book
+            Start a New Story
           </Button>
         </header>
 
