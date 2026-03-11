@@ -13,10 +13,10 @@ import html2pdf from "html2pdf.js";
 import { useToast } from "@/hooks/use-toast";
 
 const CATEGORIES = [
-  { id: "plot", label: "Birdeye View Plot" },
-  { id: "characters", label: "Characters" },
-  { id: "styling", label: "Styling" },
-  { id: "research", label: "Research" },
+  { id: "plot", label: "📖 Birdeye View Plot" },
+  { id: "characters", label: "🎭 Characters" },
+  { id: "styling", label: "🎨 Styling" },
+  { id: "research", label: "🔍 Research" },
   { id: "pacing", label: "⏱️ Pacing" },
   { id: "dialogue", label: "💬 Dialogue" },
   { id: "conflict", label: "⚔️ Conflict" },
