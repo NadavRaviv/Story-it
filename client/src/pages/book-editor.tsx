@@ -241,15 +241,6 @@ export default function BookEditor() {
       </nav>
 
       <div className="max-w-5xl mx-auto px-8 pt-10">
-        <input
-          type="text"
-          value={localTitle}
-          onChange={(e) => setLocalTitle(e.target.value)}
-          onBlur={(e) => handleTitleBlur(e.target.value)}
-          placeholder="Untitled Masterpiece"
-          className="w-full text-4xl font-serif font-medium bg-transparent border-0 p-0 focus:ring-0 placeholder:text-muted-foreground/30 transition-all mb-8"
-        />
-
         {/* Phase 1: Ingredients */}
         {currentPhase === "ingredients" && (
           <div className="space-y-6 animate-in fade-in duration-300">

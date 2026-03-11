@@ -99,7 +99,12 @@ export default function Home() {
               {createBook.isPending ? <Loader2 className="animate-spin mr-2 w-5 h-5" /> : <ArrowRight className="w-5 h-5 ml-2" />}
               Start Writing
             </Button>
-            <Button variant="outline" size="lg" className="rounded-full text-lg px-8">
+            <Button 
+              onClick={() => document.getElementById("faq-section")?.scrollIntoView({ behavior: "smooth" })}
+              variant="outline" 
+              size="lg" 
+              className="rounded-full text-lg px-8"
+            >
               Learn More <ChevronDown className="w-5 h-5 ml-2" />
             </Button>
           </div>
@@ -210,7 +215,7 @@ export default function Home() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 px-6 bg-muted/30">
+      <section id="faq-section" className="py-20 px-6 bg-muted/30">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-serif font-bold mb-4">Frequently Asked Questions</h2>
