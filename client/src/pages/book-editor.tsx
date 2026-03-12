@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, HelpCircle, BookOpen } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { api, buildUrl } from "@shared/routes";
 import html2pdf from "html2pdf.js";
@@ -100,6 +101,7 @@ export default function BookEditor() {
   const [wordCount, setWordCount] = useState([500]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [expandedIngredient, setExpandedIngredient] = useState<string | null>(null);
+  const [infoPopup, setInfoPopup] = useState<{ title: string; description: string } | null>(null);
   const [draftStory, setDraftStory] = useState("");
   const [savedStories, setSavedStories] = useState<Array<{ id: number; content: string; createdAt: string }>>([]);
 
@@ -313,10 +315,21 @@ export default function BookEditor() {
             <Accordion type="multiple" className="w-full space-y-4">
               {CATEGORIES.map(cat => {
                 const ideas = ideasByCategory(cat.id);
+                const ingredient = STORY_INGREDIENTS.find(i => i.id === cat.id);
                 return (
                   <AccordionItem key={cat.id} value={cat.id} className="border rounded-2xl px-6 bg-card shadow-sm">
                     <AccordionTrigger className="hover:no-underline py-6">
-                      <span className="text-xl font-serif">{cat.label} <span className="text-muted-foreground ml-2">({ideas.length})</span></span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-xl font-serif">{cat.label} <span className="text-muted-foreground ml-2">({ideas.length})</span></span>
+                        {ingredient && (
+                          <button
+                            onClick={(e) => { e.stopPropagation(); setInfoPopup({ title: ingredient.title, description: ingredient.description }); }}
+                            className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary/20 transition-colors text-xs font-bold"
+                          >
+                            ℹ️
+                          </button>
+                        )}
+                      </div>
                     </AccordionTrigger>
                     <AccordionContent className="pb-6 space-y-4">
                       {ideas.length === 0 ? (
@@ -442,6 +455,15 @@ export default function BookEditor() {
           </div>
         )}
       </div>
+
+      <Dialog open={!!infoPopup} onOpenChange={() => setInfoPopup(null)}>
+        <DialogContent className="rounded-2xl max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-serif">{infoPopup?.title}</DialogTitle>
+          </DialogHeader>
+          <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">{infoPopup?.description}</p>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
