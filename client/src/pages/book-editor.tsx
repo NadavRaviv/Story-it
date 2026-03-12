@@ -4,10 +4,10 @@ import { useBook, useUpdateBook, useGenerateStory } from "@/hooks/use-books";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, HelpCircle, BookOpen } from "lucide-react";
+import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, HelpCircle, BookOpen, ChevronDown } from "lucide-react";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { api, buildUrl } from "@shared/routes";
 import html2pdf from "html2pdf.js";
@@ -318,19 +318,20 @@ export default function BookEditor() {
                 const ingredient = STORY_INGREDIENTS.find(i => i.id === cat.id);
                 return (
                   <AccordionItem key={cat.id} value={cat.id} className="border rounded-2xl px-6 bg-card shadow-sm">
-                    <AccordionTrigger className="hover:no-underline py-6">
-                      <div className="flex items-center gap-3">
+                    <AccordionPrimitive.Header className="flex items-center">
+                      <AccordionPrimitive.Trigger className="flex flex-1 items-center justify-between py-6 hover:no-underline transition-all [&[data-state=open]>svg]:rotate-180">
                         <span className="text-xl font-serif">{cat.label} <span className="text-muted-foreground ml-2">({ideas.length})</span></span>
-                        {ingredient && (
-                          <button
-                            onClick={(e) => { e.stopPropagation(); setInfoPopup({ title: ingredient.title, description: ingredient.description }); }}
-                            className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary/20 transition-colors text-xs font-bold"
-                          >
-                            ℹ️
-                          </button>
-                        )}
-                      </div>
-                    </AccordionTrigger>
+                        <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 text-muted-foreground" />
+                      </AccordionPrimitive.Trigger>
+                      {ingredient && (
+                        <button
+                          onClick={() => setInfoPopup({ title: ingredient.title, description: ingredient.description })}
+                          className="ml-3 flex-shrink-0 w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary/20 transition-colors"
+                        >
+                          ℹ️
+                        </button>
+                      )}
+                    </AccordionPrimitive.Header>
                     <AccordionContent className="pb-6 space-y-4">
                       {ideas.length === 0 ? (
                         <p className="text-muted-foreground italic">No ideas yet.</p>
@@ -456,14 +457,21 @@ export default function BookEditor() {
         )}
       </div>
 
-      <Dialog open={!!infoPopup} onOpenChange={() => setInfoPopup(null)}>
-        <DialogContent className="rounded-2xl max-w-lg">
-          <DialogHeader>
-            <DialogTitle className="text-2xl font-serif">{infoPopup?.title}</DialogTitle>
-          </DialogHeader>
-          <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">{infoPopup?.description}</p>
-        </DialogContent>
-      </Dialog>
+      {infoPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-6" onClick={() => setInfoPopup(null)}>
+          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
+          <div className="relative bg-card rounded-2xl p-8 max-w-lg w-full shadow-2xl border border-border/50 animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
+            <button
+              onClick={() => setInfoPopup(null)}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+            >
+              ✕
+            </button>
+            <h2 className="text-2xl font-serif font-semibold mb-4">{infoPopup.title}</h2>
+            <p className="text-muted-foreground leading-relaxed">{infoPopup.description}</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
