@@ -249,7 +249,13 @@ export default function BookEditor() {
               <h2 className="text-3xl font-serif">Story Ingredients Guide</h2>
             </div>
             <p className="text-muted-foreground mb-8">Learn about the 10 essential ingredients of great storytelling. Click the "!" to read more about each.</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Button 
+              onClick={() => setCurrentPhase("cooking")}
+              className="w-full h-12 text-lg rounded-2xl"
+            >
+              Let's start cooking!
+            </Button>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
               {STORY_INGREDIENTS.map((ingredient) => (
                 <div
                   key={ingredient.id}
@@ -272,12 +278,6 @@ export default function BookEditor() {
                 </div>
               ))}
             </div>
-            <Button 
-              onClick={() => setCurrentPhase("cooking")}
-              className="w-full h-12 text-lg rounded-2xl mt-8"
-            >
-              Let's start cooking!
-            </Button>
           </div>
         )}
 
