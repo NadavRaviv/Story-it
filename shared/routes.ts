@@ -72,7 +72,7 @@ export const api = {
       method: 'POST' as const,
       path: '/api/books/:id/ideas' as const,
       input: z.object({
-        category: z.enum(["plot", "characters", "styling", "research"]),
+        category: z.enum(["plot", "characters", "styling", "research", "pacing", "dialogue", "conflict", "worldbuilding", "pointofview", "symbolism", "theme", "sensorydetails", "tension", "characterarc"]),
         content: z.string().min(1)
       }),
       responses: {
