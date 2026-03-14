@@ -23,7 +23,7 @@ export const translations = {
     getStartedNow: "Get Started Now",
 
     // Benefits
-    whyTitle: "Why Story Weaver?",
+    whyTitle: "Why Story It?",
     whySubtitle: "Everything you need to transform ideas into polished drafts",
     benefit1Title: "Learn Story Craft",
     benefit1Desc: "Explore 10 essential story ingredients with detailed explanations. Understand pacing, dialogue, conflict, symbolism, and more.",
