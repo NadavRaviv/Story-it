@@ -162,17 +162,24 @@ export default function BookEditor() {
               const needsDraft = phase === "preview" || phase === "flavours" || phase === "library";
               const hasDraft = !!(book.generatedStory || draftStory);
               const isDisabled = needsDraft && !hasDraft;
+              const isFlavours = phase === "flavours";
+              const isActive = currentPhase === phase;
               return (
                 <button
                   key={phase}
                   onClick={() => { if (!isDisabled) setCurrentPhase(phase); }}
                   disabled={isDisabled}
-                  className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
-                    currentPhase === phase
-                      ? "bg-foreground text-background shadow-lg scale-105"
-                      : "text-muted-foreground hover:text-foreground"
+                  className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 ${
+                    isFlavours
+                      ? isActive
+                        ? "bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg scale-105"
+                        : "text-orange-500 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950/30"
+                      : isActive
+                        ? "bg-foreground text-background shadow-lg scale-105"
+                        : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
+                  {isFlavours && <Flame className="w-3.5 h-3.5" />}
                   {t[phase]}
                 </button>
               );
