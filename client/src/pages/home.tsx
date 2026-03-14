@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, ChevronDown, Loader2, Flame } from "lucide-react";
-import logoSrc from "@assets/Gemini_Generated_Image_fzpu8zfzpu8zfzpu_1773503067773.png";
+import logoSrc from "@assets/Story_it_logo_corner_1773503454084.jpg";
 import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useCreateBook } from "@/hooks/use-books";
