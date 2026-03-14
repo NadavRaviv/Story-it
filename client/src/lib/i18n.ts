@@ -239,7 +239,7 @@ export const translations = {
     // Nav
     getStarted: "קדימה",
     backToHome: "חזרה לדף הבית",
-    back: "חזור",
+    back: "חזרה",
 
     // Home page
     heroBadge: "עוזר כתיבה מבוסס בינה מלאכותית",
