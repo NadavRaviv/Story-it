@@ -207,6 +207,7 @@ export default function Home() {
       <footer className="border-t border-border/50 py-12 px-6">
         <div className="max-w-6xl mx-auto text-center text-muted-foreground">
           <p>{t.appName} — {t.appTagline}</p>
+          <p className="mt-2 text-sm">הופק ע"י נדב רביב © 2026</p>
         </div>
       </footer>
     </div>
