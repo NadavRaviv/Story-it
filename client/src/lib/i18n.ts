@@ -213,7 +213,7 @@ export const translations = {
   he: {
     // App name
     appName: "תופר סיפורים",
-    appTagline: "כתיבה מבוססת AI למחבר המודרני",
+    appTagline: "כתיבה מבוססת AI לכותב המודרני",
 
     // Nav
     getStarted: "קדימה",
