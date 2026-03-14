@@ -90,7 +90,7 @@ export default function Home() {
               onClick={() => document.getElementById("faq-section")?.scrollIntoView({ behavior: "smooth" })}
               variant="outline"
               size="lg"
-              className="rounded-full text-lg px-8"
+              className="rounded-full text-lg px-8 bg-white text-foreground border-white hover:bg-white/90 hover:text-foreground"
             >
               {t.learnMore} <ChevronDown className="w-5 h-5 ms-2" />
             </Button>
