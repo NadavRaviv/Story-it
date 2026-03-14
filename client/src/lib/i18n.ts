@@ -17,7 +17,7 @@ export const translations = {
     heroTitle1: "Need some help crafting",
     heroTitle2: "a story?",
     heroSubtitle: "Gather your scattered ideas across plot, characters, dialogue, and more. Let AI intelligently weave them into a compelling narrative that brings your vision to life.",
-    startWriting: "Start Writing",
+    startWriting: "Add ideas",
     learnMore: "Learn More",
     getStartedNow: "Get Started Now",
 
