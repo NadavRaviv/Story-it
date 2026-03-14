@@ -4,7 +4,7 @@ import { useBook, useUpdateBook, useGenerateStory } from "@/hooks/use-books";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, BookOpen, ChevronDown } from "lucide-react";
+import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, BookOpen, ChevronDown, Flame } from "lucide-react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Accordion, AccordionContent, AccordionItem } from "@/components/ui/accordion";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -336,6 +336,14 @@ export default function BookEditor() {
                 className="flex-1 rounded-2xl h-12"
               >
                 {t.backToCooking}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => setCurrentPhase("flavours")}
+                className="flex-1 rounded-2xl h-12"
+              >
+                <Flame className="me-2 w-4 h-4" />
+                {t.wantToAddFlavor}
               </Button>
               <Button
                 onClick={handleSaveDraft}
