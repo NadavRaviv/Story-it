@@ -47,9 +47,15 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
-            <Link href="/dashboard">
-              <Button variant="default" className="rounded-full">{t.getStarted}</Button>
-            </Link>
+            <Button
+              onClick={handleStartWriting}
+              disabled={createBook.isPending}
+              variant="default"
+              className="rounded-full"
+            >
+              {createBook.isPending ? <Loader2 className="animate-spin me-2 w-4 h-4" /> : null}
+              {t.getStarted}
+            </Button>
           </div>
         </div>
       </nav>
