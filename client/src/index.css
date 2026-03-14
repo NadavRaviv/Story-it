@@ -116,5 +116,5 @@
 }
 
 [dir="rtl"] .font-serif {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans) !important;
 }
