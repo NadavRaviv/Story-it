@@ -154,6 +154,26 @@ export const translations = {
     // Story ingredients
     ingredients_data: [
       {
+        id: "plot",
+        title: "📖 Birdeye View Plot",
+        description: "The plot is the sequence of events that make up your story — the 'what happens.' A strong plot has a clear arc: an inciting incident that disrupts the normal world, rising action that escalates tension, a climax where everything comes to a head, and a resolution. But plot alone doesn't make a story great — it must be driven by character choices and desires. Think of plot as the skeleton: it gives structure, but what brings it to life is everything else layered on top."
+      },
+      {
+        id: "characters",
+        title: "🎭 Characters",
+        description: "Characters are the heart of your story. Readers follow them, root for them, and see the world through their eyes. A compelling character has wants (surface goals), needs (deeper truths they must discover), flaws (human imperfections), and contradictions (they aren't consistent, just like real people). Secondary characters should exist for a reason — they reveal something about the protagonist or move the plot forward. Remember: even antagonists believe they're the hero of their own story."
+      },
+      {
+        id: "styling",
+        title: "🎨 Styling",
+        description: "Style is your unique voice on the page — the sum of your word choices, sentence rhythms, use of imagery, and tone. Some writers use sparse, declarative sentences (Hemingway). Others write in long, looping, associative prose (Woolf). Neither is better — consistency and intention are what matter. Styling also encompasses genre conventions: literary fiction, thriller, romance each carry different reader expectations. Your style should serve your story's emotional needs, not be imposed upon it."
+      },
+      {
+        id: "research",
+        title: "🔍 Research",
+        description: "Research grounds your story in credibility. Whether you're writing historical fiction, a medical thriller, or a contemporary drama set in a specific city, readers notice when details ring false. Research doesn't mean including everything you learn — it means knowing enough to choose the right details. One authentic, specific detail is worth ten vague ones. Keep a research file as you write, tracking facts, names, dates, places. The goal is confidence: when you know your world, your writing becomes assured."
+      },
+      {
         id: "pacing",
         title: "⏱️ Pacing",
         description: "Pacing is the art of controlling *time* — deciding what to linger on and what to rush past. A long, slow sentence does something different to a reader than a short one. A scene that stretches across three pages tells the reader: *this moment matters*. A scene compressed into a single line says: *we're moving, keep up*. In a short story, pacing is everything — because you have so little space. Learn to trust white space, the well-placed line break, the paragraph that ends before the reader expects it to. Pacing is how you make a reader lean forward."
@@ -362,6 +382,26 @@ export const translations = {
 
     // Story ingredients
     ingredients_data: [
+      {
+        id: "plot",
+        title: "📖 עלילה כללית",
+        description: "העלילה היא רצף האירועים המרכיבים את הסיפור שלך — ה'מה קורה'. לעלילה חזקה יש קשת ברורה: אירוע מניע שמשבש את העולם הרגיל, עלייה בעצימות המתח, שיא שבו הכל מגיע לנקודת מפנה, ופתרון. אבל עלילה לבדה אינה מספיקה — היא חייבת להיות מונעת על ידי בחירות ורצונות של הדמויות. חשבו על העלילה כעל שלד: היא נותנת מבנה, אך מה שמחייה אותה הוא כל השאר שמונח מעליה."
+      },
+      {
+        id: "characters",
+        title: "🎭 דמויות",
+        description: "הדמויות הן לב הסיפור שלך. הקוראים עוקבים אחריהן, מאחלים להן, ורואים את העולם דרך עיניהן. לדמות מרתקת יש רצונות (מטרות על פני השטח), צרכים (אמיתות עמוקות שעליה לגלות), פגמים (חולשות אנושיות), וסתירות (היא אינה עקבית, בדיוק כמו אנשים אמיתיים). דמויות משניות צריכות להתקיים מסיבה — הן חושפות משהו על הגיבור או מקדמות את העלילה. זכרו: אפילו האנטגוניסטים מאמינים שהם הגיבורים בסיפור שלהם."
+      },
+      {
+        id: "styling",
+        title: "🎨 סגנון",
+        description: "סגנון הוא הקול הייחודי שלך בדף — סכום בחירות המילים, קצבי המשפטים, שימוש בדימויים, ומנעד הרגש. יש סופרים המשתמשים במשפטים קצרים ועניינים, ואחרים כותבים בפרוזה ארוכה ורב-אסוציאטיבית. אף אחד אינו עדיף — עקביות וכוונתיות הם הקובעים. הסגנון כולל גם מוסכמות ז'אנר: פרוזה ספרותית, מותחן, רומנטיקה — לכל אחד ציפיות קורא שונות. הסגנון צריך לשרת את הצרכים הרגשיים של הסיפור, ולא להיכפות עליו."
+      },
+      {
+        id: "research",
+        title: "🔍 מחקר",
+        description: "מחקר מעניק לסיפור שלך אמינות. בין אם אתם כותבים פיקציה היסטורית, מותחן רפואי, או דרמה עכשווית שמתרחשת בעיר ספציפית — הקוראים מבחינים כשפרטים נשמעים לא אמיתיים. מחקר אינו אומר לכלול כל מה שלמדתם — זה אומר לדעת מספיק כדי לבחור את הפרטים הנכונים. פרט אחד אותנטי וספציפי שווה יותר מעשרה פרטים מעורפלים. שמרו קובץ מחקר בזמן הכתיבה. המטרה היא ביטחון: כשאתם מכירים את עולמכם, הכתיבה שלכם הופכת לנחושה."
+      },
       {
         id: "pacing",
         title: "⏱️ קצב",
