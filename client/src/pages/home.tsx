@@ -57,7 +57,7 @@ export default function Home() {
             <span className="text-primary">{t.heroTitle2}</span>
           </h1>
 
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed whitespace-pre-line">
             {t.heroSubtitle}
           </p>
 
