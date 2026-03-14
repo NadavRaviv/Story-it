@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, ChevronDown, Loader2, Flame } from "lucide-react";
+import logoSrc from "@assets/Gemini_Generated_Image_fzpu8zfzpu8zfzpu_1773503067773.png";
 import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useCreateBook } from "@/hooks/use-books";
@@ -40,9 +41,7 @@ export default function Home() {
       <nav className="fixed top-0 z-50 w-full bg-background/80 backdrop-blur-xl border-b border-border/50">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <BookOpen className="w-5 h-5 text-primary-foreground" />
-            </div>
+            <img src={logoSrc} alt="Story It logo" className="h-9 w-9 object-contain" />
             <span className="text-xl font-serif font-semibold">{t.appName}</span>
           </div>
           <div className="flex items-center gap-3">
