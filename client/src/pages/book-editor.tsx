@@ -7,7 +7,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, BookOpen, ChevronDown, Flame } from "lucide-react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Accordion, AccordionContent, AccordionItem } from "@/components/ui/accordion";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { api } from "@shared/routes";
 import html2pdf from "html2pdf.js";
@@ -258,19 +257,27 @@ export default function BookEditor() {
                   onChange={(e) => setNewIdea(e.target.value)}
                   className="bg-background min-h-[240px] text-lg"
                 />
-                <div className="flex gap-4">
-                  <Select value={selectedCategory} onValueChange={(v) => setSelectedCategory(v as CategoryId)}>
-                    <SelectTrigger className="w-56 bg-background">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {categories.map(c => <SelectItem key={c.id} value={c.id}>{c.label}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                  <Button onClick={handleAddIdea} disabled={isSubmitting || !newIdea.trim()} className="flex-1">
-                    {isSubmitting ? <Loader2 className="animate-spin me-2" /> : <Plus className="me-2" />} {t.submitIdea}
-                  </Button>
+                <div className="flex flex-wrap gap-2">
+                  {t.ingredients_data.map((ingredient) => {
+                    const isSelected = selectedCategory === ingredient.id;
+                    return (
+                      <button
+                        key={ingredient.id}
+                        onClick={() => setSelectedCategory(ingredient.id as CategoryId)}
+                        className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all border ${
+                          isSelected
+                            ? "bg-foreground text-background border-foreground shadow-md"
+                            : "bg-background text-foreground border-border hover:border-foreground/40 hover:shadow-sm"
+                        }`}
+                      >
+                        {ingredient.title}
+                      </button>
+                    );
+                  })}
                 </div>
+                <Button onClick={handleAddIdea} disabled={isSubmitting || !newIdea.trim()} className="w-full">
+                  {isSubmitting ? <Loader2 className="animate-spin me-2" /> : <Plus className="me-2" />} {t.submitIdea}
+                </Button>
               </div>
             </div>
 
