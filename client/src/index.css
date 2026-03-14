@@ -114,3 +114,7 @@
     background: white !important;
   }
 }
+
+[dir="rtl"] .font-serif {
+  font-family: var(--font-sans);
+}
