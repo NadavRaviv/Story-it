@@ -39,7 +39,7 @@ export default function Home() {
     <div className="min-h-screen bg-background overflow-hidden">
       {/* Navigation */}
       <nav className="fixed top-0 z-50 w-full bg-background/80 backdrop-blur-xl border-b border-border/50">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-6 flex items-center justify-between pt-16 pb-4">
           <div className="flex items-center gap-2">
             <img src={logoSrc} alt="Story It logo" className="h-[216px] w-[216px] object-contain" />
           </div>
@@ -59,7 +59,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6">
+      <section className="pt-[320px] pb-20 px-6">
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
             <Sparkles className="w-4 h-4 text-primary" />
