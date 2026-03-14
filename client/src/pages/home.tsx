@@ -226,9 +226,9 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border/50 py-12 px-6">
+      <footer className="border-t border-border/50 py-4 px-6">
         <div className="max-w-6xl mx-auto text-center text-muted-foreground">
-          <img src={logoSrc} alt="Story It logo" className="h-60 w-60 object-contain mx-auto mb-4" />
+          <img src={logoSrc} alt="Story It logo" className="h-60 w-60 object-contain mx-auto mb-1" />
           <p>{t.appTagline}</p>
           <p className="mt-2 text-sm"><a href="https://www.link-big.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">{t.footerCredit}</a></p>
         </div>
