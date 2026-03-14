@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, ChevronDown, Loader2 } from "lucide-react";
+import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, ChevronDown, Loader2, Flame } from "lucide-react";
 import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useCreateBook } from "@/hooks/use-books";
@@ -18,6 +18,17 @@ export default function Home() {
       {
         onSuccess: (newBook) => {
           setLocation(`/books/${newBook.id}`);
+        },
+      }
+    );
+  };
+
+  const handleAddFlavor = () => {
+    createBook.mutate(
+      { title: "Untitled Masterpiece" },
+      {
+        onSuccess: (newBook) => {
+          setLocation(`/books/${newBook.id}?phase=flavours`);
         },
       }
     );
@@ -70,6 +81,16 @@ export default function Home() {
             >
               {createBook.isPending ? <Loader2 className="animate-spin me-2 w-5 h-5" /> : <ArrowRight className="w-5 h-5 ms-2" />}
               {t.startWriting}
+            </Button>
+            <Button
+              onClick={handleAddFlavor}
+              disabled={createBook.isPending}
+              variant="outline"
+              size="lg"
+              className="rounded-full text-lg px-8"
+            >
+              <Flame className="w-5 h-5 ms-2" />
+              {t.wantToAddFlavor}
             </Button>
             <Button
               onClick={() => document.getElementById("faq-section")?.scrollIntoView({ behavior: "smooth" })}

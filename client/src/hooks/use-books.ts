@@ -141,9 +141,9 @@ export function useGenerateStory() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: async ({ id, wordCount }: { id: number } & GenerateStoryRequest) => {
+    mutationFn: async ({ id, wordCount, extraInstructions }: { id: number } & GenerateStoryRequest) => {
       const url = buildUrl(api.books.generateStory.path, { id });
-      const validated = api.books.generateStory.input.parse({ wordCount });
+      const validated = api.books.generateStory.input.parse({ wordCount, extraInstructions });
       
       const res = await fetch(url, {
         method: api.books.generateStory.method,

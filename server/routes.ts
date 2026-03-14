@@ -124,6 +124,7 @@ Research Notes:
 ${getCategoryContent('research')}
 
 The user has requested the story to be approximately ${input.wordCount} words long.
+${input.extraInstructions ? `\nAdditional instructions: ${input.extraInstructions}` : ""}
 Please write the complete storyline now. Format it nicely with markdown.`;
 
       const aiResponse = await openai.chat.completions.create({

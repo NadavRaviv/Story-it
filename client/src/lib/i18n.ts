@@ -19,6 +19,7 @@ export const translations = {
     heroSubtitle: "Gather your scattered ideas across plot, characters, dialogue, and more. Let AI intelligently weave them into a compelling narrative that brings your vision to life.",
     startWriting: "Add ideas",
     learnMore: "Learn More",
+    wantToAddFlavor: "Want to add flavor?",
     getStartedNow: "Get Started Now",
 
     // Benefits
@@ -99,6 +100,7 @@ export const translations = {
     ingredients: "Ingredients",
     cooking: "Cooking",
     preview: "Preview",
+    flavours: "Flavours",
     library: "Library",
 
     // Ingredients phase
@@ -134,6 +136,22 @@ export const translations = {
     noStoriesLibraryDesc: "Generate your first story in the Cooking phase to see it here.",
     startCooking: "Start Cooking",
     edit: "Edit",
+
+    // Flavours phase
+    addFlavoursTitle: "🌶️ Add Flavours to Your Story",
+    addFlavoursSubtitle: "Adjust the sliders to reshape your story's tone, pace, and ending — then regenerate.",
+    toneLabel: "Tone",
+    toneSad: "😢 Sad",
+    toneFunny: "😄 Funny",
+    paceLabel: "Pace",
+    paceSlower: "🐢 Slower plot",
+    paceFaster: "🚀 Faster pace",
+    endingLabel: "Ending",
+    endingOpen: "🌅 Open ending",
+    endingSurprise: "💥 Big surprise!",
+    regenerateWithFlavours: "Regenerate with Flavours",
+    flavoursNoDraft: "You need to generate a story first before adding flavours.",
+    flavoursGoToCooking: "Go to Cooking",
 
     // Categories
     categories: {
@@ -250,6 +268,7 @@ export const translations = {
     heroSubtitle: "תאספו את כל הרעיונות המפוזרים שלכם על עלילה, דמויות, דיאלוג ועוד.\nתנו ל-AI לתפור אותם לנרטיב מרתק שמביא את החזון שלכם לחיים.",
     startWriting: "שנתחיל?",
     learnMore: "עוד פרטים",
+    wantToAddFlavor: "רוצים להוסיף תיבול?",
     getStartedNow: "התחל עכשיו",
 
     // Benefits
@@ -330,6 +349,7 @@ export const translations = {
     ingredients: "מרכיבים",
     cooking: "בישול",
     preview: "תצוגה מקדימה",
+    flavours: "תיבול",
     library: "ספרייה",
 
     // Ingredients phase
@@ -365,6 +385,22 @@ export const translations = {
     noStoriesLibraryDesc: "צור את הסיפור הראשון שלך בשלב הבישול כדי לראותו כאן.",
     startCooking: "התחל לבשל",
     edit: "ערוך",
+
+    // Flavours phase
+    addFlavoursTitle: "🌶️ הוסיפו תיבול לסיפור שלכם",
+    addFlavoursSubtitle: "הזיזו את המחוונים כדי לעצב מחדש את הטון, הקצב והסיום של הסיפור — ואז צרו מחדש.",
+    toneLabel: "טון",
+    toneSad: "😢 עצוב",
+    toneFunny: "😄 מצחיק",
+    paceLabel: "קצב",
+    paceSlower: "🐢 עלילה איטית",
+    paceFaster: "🚀 קצב מהיר",
+    endingLabel: "סיום",
+    endingOpen: "🌅 סיום פתוח",
+    endingSurprise: "💥 הפתעה גדולה!",
+    regenerateWithFlavours: "צרו מחדש עם תיבול",
+    flavoursNoDraft: "עליכם לצור סיפור תחילה לפני הוספת תיבול.",
+    flavoursGoToCooking: "עברו לבישול",
 
     // Categories
     categories: {

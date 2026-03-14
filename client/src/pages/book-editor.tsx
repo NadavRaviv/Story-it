@@ -15,7 +15,7 @@ import { useToast } from "@/hooks/use-toast";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLanguage } from "@/contexts/language-context";
 
-type Phase = "ingredients" | "cooking" | "preview" | "library";
+type Phase = "ingredients" | "cooking" | "preview" | "flavours" | "library";
 
 const CATEGORY_IDS = [
   "plot", "characters", "styling", "research",
@@ -36,7 +36,8 @@ export default function BookEditor() {
   const updateBook = useUpdateBook();
   const generateStory = useGenerateStory();
 
-  const [currentPhase, setCurrentPhase] = useState<Phase>("ingredients");
+  const initialPhase = (new URLSearchParams(window.location.search).get("phase") as Phase) || "ingredients";
+  const [currentPhase, setCurrentPhase] = useState<Phase>(initialPhase);
   const [localTitle, setLocalTitle] = useState("");
   const [newIdea, setNewIdea] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("plot");
@@ -46,6 +47,9 @@ export default function BookEditor() {
   const [infoPopup, setInfoPopup] = useState<{ title: string; description: string } | null>(null);
   const [draftStory, setDraftStory] = useState("");
   const [savedStories, setSavedStories] = useState<Array<{ id: number; content: string; createdAt: string }>>([]);
+  const [toneValue, setToneValue] = useState([50]);
+  const [paceValue, setPaceValue] = useState([50]);
+  const [endingValue, setEndingValue] = useState([50]);
 
   const titleInitialized = useRef(false);
   if (book && !titleInitialized.current) {
@@ -95,6 +99,22 @@ export default function BookEditor() {
     });
   };
 
+  const handleGenerateWithFlavours = () => {
+    const tone = toneValue[0];
+    const pace = paceValue[0];
+    const ending = endingValue[0];
+    const toneDesc = tone < 33 ? "sad and emotional" : tone > 66 ? "funny and lighthearted" : "balanced in tone";
+    const paceDesc = pace < 33 ? "slow-paced with a leisurely plot" : pace > 66 ? "fast-paced and action-driven" : "moderate pacing";
+    const endingDesc = ending < 33 ? "with an open ending that leaves things unresolved" : ending > 66 ? "with a big surprising twist at the end" : "with a satisfying resolution";
+    const flavourPrompt = `Please rewrite this story to be ${toneDesc}, ${paceDesc}, and ${endingDesc}.`;
+    generateStory.mutate({ id: bookId, wordCount: wordCount[0], extraInstructions: flavourPrompt }, {
+      onSuccess: (updatedBook) => {
+        setDraftStory(updatedBook.generatedStory);
+        setCurrentPhase("flavours");
+      }
+    });
+  };
+
   const handleSaveDraft = async () => {
     try {
       await updateBook.mutateAsync({ id: bookId, generatedStory: draftStory });
@@ -138,27 +158,25 @@ export default function BookEditor() {
           </Link>
 
           <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-full">
-            {(["ingredients", "cooking", "preview", "library"] as Phase[]).map((phase) => (
-              <button
-                key={phase}
-                onClick={() => {
-                  if (phase === "preview" && !book.generatedStory && !draftStory) return;
-                  if (phase === "library" && !book.generatedStory && draftStory === "") return;
-                  setCurrentPhase(phase);
-                }}
-                disabled={
-                  (phase === "preview" && !book.generatedStory && !draftStory) ||
-                  (phase === "library" && !book.generatedStory && draftStory === "")
-                }
-                className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
-                  currentPhase === phase
-                    ? "bg-foreground text-background shadow-lg scale-105"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {t[phase]}
-              </button>
-            ))}
+            {(["ingredients", "cooking", "preview", "flavours", "library"] as Phase[]).map((phase) => {
+              const needsDraft = phase === "preview" || phase === "flavours" || phase === "library";
+              const hasDraft = !!(book.generatedStory || draftStory);
+              const isDisabled = needsDraft && !hasDraft;
+              return (
+                <button
+                  key={phase}
+                  onClick={() => { if (!isDisabled) setCurrentPhase(phase); }}
+                  disabled={isDisabled}
+                  className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed ${
+                    currentPhase === phase
+                      ? "bg-foreground text-background shadow-lg scale-105"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {t[phase]}
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-2">
@@ -331,7 +349,96 @@ export default function BookEditor() {
           </div>
         )}
 
-        {/* Phase 4: Library */}
+        {/* Phase 4: Flavours */}
+        {currentPhase === "flavours" && (
+          <div className="space-y-8 animate-in fade-in duration-300">
+            <div>
+              <h2 className="text-3xl font-serif mb-2">{t.addFlavoursTitle}</h2>
+              <p className="text-muted-foreground mb-6">{t.addFlavoursSubtitle}</p>
+            </div>
+
+            {!(book.generatedStory || draftStory) ? (
+              <div className="text-center py-24 bg-muted/30 rounded-3xl border border-dashed border-border/60">
+                <p className="text-muted-foreground mb-6">{t.flavoursNoDraft}</p>
+                <Button onClick={() => setCurrentPhase("cooking")} variant="outline" className="rounded-full">
+                  {t.flavoursGoToCooking}
+                </Button>
+              </div>
+            ) : (
+              <>
+                <div className="bg-muted/30 rounded-2xl p-6 border border-border/50 max-h-64 overflow-y-auto">
+                  <p className="whitespace-pre-wrap font-serif leading-relaxed text-sm">
+                    {draftStory || book.generatedStory}
+                  </p>
+                </div>
+
+                <div className="space-y-8 bg-card rounded-2xl p-8 border border-border/50 shadow-sm">
+                  {/* Tone slider */}
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium">{t.toneLabel}</span>
+                    </div>
+                    <Slider
+                      value={toneValue}
+                      onValueChange={setToneValue}
+                      min={0} max={100} step={1}
+                      className="w-full"
+                    />
+                    <div className="flex justify-between text-sm text-muted-foreground">
+                      <span>{t.toneSad}</span>
+                      <span>{t.toneFunny}</span>
+                    </div>
+                  </div>
+
+                  {/* Pace slider */}
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium">{t.paceLabel}</span>
+                    </div>
+                    <Slider
+                      value={paceValue}
+                      onValueChange={setPaceValue}
+                      min={0} max={100} step={1}
+                      className="w-full"
+                    />
+                    <div className="flex justify-between text-sm text-muted-foreground">
+                      <span>{t.paceSlower}</span>
+                      <span>{t.paceFaster}</span>
+                    </div>
+                  </div>
+
+                  {/* Ending slider */}
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium">{t.endingLabel}</span>
+                    </div>
+                    <Slider
+                      value={endingValue}
+                      onValueChange={setEndingValue}
+                      min={0} max={100} step={1}
+                      className="w-full"
+                    />
+                    <div className="flex justify-between text-sm text-muted-foreground">
+                      <span>{t.endingOpen}</span>
+                      <span>{t.endingSurprise}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <Button
+                  onClick={handleGenerateWithFlavours}
+                  disabled={generateStory.isPending}
+                  className="w-full rounded-2xl h-12 text-lg"
+                >
+                  {generateStory.isPending ? <Loader2 className="animate-spin me-2" /> : <Sparkles className="me-2" />}
+                  {t.regenerateWithFlavours}
+                </Button>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* Phase 5: Library */}
         {currentPhase === "library" && (
           <div className="space-y-8 animate-in fade-in duration-300">
             <div>

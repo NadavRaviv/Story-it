@@ -38,7 +38,8 @@ export type BookResponse = Book;
 export type BooksListResponse = Book[];
 
 export const generateStorySchema = z.object({
-  wordCount: z.number().min(100).max(10000).default(500)
+  wordCount: z.number().min(100).max(10000).default(500),
+  extraInstructions: z.string().optional()
 });
 export type GenerateStoryRequest = z.infer<typeof generateStorySchema>;
 
