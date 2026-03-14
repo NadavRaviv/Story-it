@@ -312,7 +312,7 @@ export const translations = {
     ctaSubtitle: "התחל עם תהליך העבודה בשלושה שלבים. אסוף רעיונות, תן ל-AI לארוג אותם יחד, ושכלל את יצירת המופת שלך.",
 
     // Dashboard
-    yourDrafts: "הטיוטות שלך",
+    yourDrafts: "מדף הסקיצות",
     dashboardSubtitle: "צרו טיוטה חדשה והשתמשו בתהליך העבודה בשלושה שלבים לתפור רעיונות לסיפור שלם.",
     startNewStory: "התחל סיפור חדש",
     noStoriesTitle: "אין סיפורים עדיין",
