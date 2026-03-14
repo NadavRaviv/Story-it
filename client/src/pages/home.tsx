@@ -41,7 +41,7 @@ export default function Home() {
       <nav className="fixed top-0 z-50 w-full bg-background/80 backdrop-blur-xl border-b border-border/50">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <img src={logoSrc} alt="Story It logo" className="h-[108px] w-[108px] object-contain" />
+            <img src={logoSrc} alt="Story It logo" className="h-[216px] w-[216px] object-contain" />
           </div>
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
