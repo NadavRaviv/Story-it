@@ -226,7 +226,7 @@ export const translations = {
     heroTitle2: "",
     heroSubtitle: "תאספו את כל הרעיונות המפוזרים שלכם על עלילה, דמויות, דיאלוג ועוד.\nתנו ל-AI לתפור אותם לנרטיב מרתק שמביא את החזון שלכם לחיים.",
     startWriting: "שנתחיל?",
-    learnMore: "למד עוד",
+    learnMore: "עוד פרטים",
     getStartedNow: "התחל עכשיו",
 
     // Benefits
