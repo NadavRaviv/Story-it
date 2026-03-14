@@ -150,6 +150,7 @@ export const translations = {
     endingOpen: "🌅 Open ending",
     endingSurprise: "💥 Big surprise!",
     regenerateWithFlavours: "Regenerate with Flavours",
+    saveToLibrary: "Save to Library",
     flavoursNoDraft: "You need to generate a story first before adding flavours.",
     flavoursGoToCooking: "Go to Cooking",
 
@@ -399,6 +400,7 @@ export const translations = {
     endingOpen: "🌅 סיום פתוח",
     endingSurprise: "💥 הפתעה גדולה!",
     regenerateWithFlavours: "צרו מחדש עם תיבול",
+    saveToLibrary: "שמרו לספרייה",
     flavoursNoDraft: "עליכם לצור סיפור תחילה לפני הוספת תיבול.",
     flavoursGoToCooking: "עברו לבישול",
 

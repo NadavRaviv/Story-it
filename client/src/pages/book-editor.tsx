@@ -440,14 +440,25 @@ export default function BookEditor() {
                   </div>
                 </div>
 
-                <Button
-                  onClick={handleGenerateWithFlavours}
-                  disabled={generateStory.isPending}
-                  className="w-full rounded-2xl h-12 text-lg"
-                >
-                  {generateStory.isPending ? <Loader2 className="animate-spin me-2" /> : <Sparkles className="me-2" />}
-                  {t.regenerateWithFlavours}
-                </Button>
+                <div className="flex gap-4">
+                  <Button
+                    onClick={handleGenerateWithFlavours}
+                    disabled={generateStory.isPending}
+                    className="flex-1 rounded-2xl h-12 text-lg"
+                  >
+                    {generateStory.isPending ? <Loader2 className="animate-spin me-2" /> : <Sparkles className="me-2" />}
+                    {t.regenerateWithFlavours}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={async () => { await handleSaveDraft(); setCurrentPhase("library"); }}
+                    disabled={updateBook.isPending}
+                    className="flex-1 rounded-2xl h-12 text-lg"
+                  >
+                    {updateBook.isPending ? <Loader2 className="animate-spin me-2" /> : <BookOpen className="me-2 w-5 h-5" />}
+                    {t.saveToLibrary}
+                  </Button>
+                </div>
               </>
             )}
           </div>
