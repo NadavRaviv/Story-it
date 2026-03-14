@@ -42,7 +42,6 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <img src={logoSrc} alt="Story It logo" className="h-9 w-9 object-contain" />
-            <span className="text-xl font-serif font-semibold">{t.appName}</span>
           </div>
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
