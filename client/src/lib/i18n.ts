@@ -112,7 +112,7 @@ export const translations = {
 
     // Cooking phase
     addNewIdea: "Add New Idea",
-    addNewIdeaHint: "Don't forget to label your idea — using the drop down [below] — pre Submit.",
+    addNewIdeaHint: "Don't forget to label your idea — pre Submit.",
     typeIdeaPlaceholder: "Type your idea here...",
     submitIdea: "Submit Idea",
     noIdeasYet: "No ideas yet.",
@@ -364,7 +364,7 @@ export const translations = {
 
     // Cooking phase
     addNewIdea: "הוסף רעיון חדש",
-    addNewIdeaHint: "אל תשכח לתייג את הרעיון — באמצעות התפריט הנפתח [למטה] — לפני הוספה.",
+    addNewIdeaHint: "אל תשכח לתייג את הרעיון — לפני הוספה.",
     typeIdeaPlaceholder: "הקלד את הרעיון שלך כאן...",
     submitIdea: "הוסף רעיון",
     noIdeasYet: "אין רעיונות עדיין.",
