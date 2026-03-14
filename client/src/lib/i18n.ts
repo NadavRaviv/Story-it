@@ -360,7 +360,7 @@ export const translations = {
     // Ingredients phase
     ingredientsGuideTitle: "מדריך מרכיבי הסיפור",
     ingredientsGuideSubtitle: "למדו על 10 המרכיבים החיוניים של סיפור טוב. לחצו על \"!\" לקרוא עוד על כל אחד.",
-    letsStartCooking: "בואו נתחילו לבשל!",
+    letsStartCooking: "בואו נתחיל לבשל!",
 
     // Cooking phase
     addNewIdea: "הוסף רעיון חדש",
