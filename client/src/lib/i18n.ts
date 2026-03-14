@@ -18,7 +18,7 @@ export const translations = {
     heroTitle2: "a story?",
     heroSubtitle: "Gather your scattered ideas across plot, characters, dialogue, and more. Let AI intelligently weave them into a compelling narrative that brings your vision to life.",
     startWriting: "Start",
-    learnMore: "Learn More",
+    learnMore: "Learn",
     wantToAddFlavor: "Want to add flavor?",
     getStartedNow: "Get Started Now",
 
@@ -270,7 +270,7 @@ export const translations = {
     heroTitle2: "",
     heroSubtitle: "תארגנו את כל הרעיונות המפוזרים שלכם על עלילה, דמויות, דיאלוג ועוד.\nתנו ל-AI לתפור אותם לנרטיב מרתק שמביא את החזון שלכם לחיים.",
     startWriting: "שנתחיל?",
-    learnMore: "עוד פרטים",
+    learnMore: "עוד",
     wantToAddFlavor: "רוצים להוסיף תיבול?",
     getStartedNow: "התחל עכשיו",
 
