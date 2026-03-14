@@ -83,7 +83,7 @@ export const translations = {
 
     // CTA
     ctaTitle: "Ready to Weave Your Story?",
-    ctaSubtitle: "Start with the 3-phase workflow. Gather ideas, let AI weave them together, and refine your masterpiece.",
+    ctaSubtitle: "Start with the 3-steps workflow. Gather ideas, let AI weave them together, and refine your masterpiece.",
 
     // Dashboard
     yourDrafts: "Your Drafts",
