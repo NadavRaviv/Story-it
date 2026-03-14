@@ -3,7 +3,7 @@ export type Language = "en" | "he";
 export const translations = {
   en: {
     // App name
-    appName: "Story Weaver",
+    appName: "Story It",
     appTagline: "AI-powered writing for the modern writer",
     footerCredit: "Vibe coding by Nadav Raviv © 2026",
 
@@ -255,7 +255,7 @@ export const translations = {
 
   he: {
     // App name
-    appName: "תופר סיפורים",
+    appName: "Story It",
     appTagline: "כתיבה מבוססת AI לכותב המודרני",
     footerCredit: "הופק ע\"י נדב רביב © 2026",
 
