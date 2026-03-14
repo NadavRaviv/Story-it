@@ -255,7 +255,7 @@ export default function BookEditor() {
                   placeholder={t.typeIdeaPlaceholder}
                   value={newIdea}
                   onChange={(e) => setNewIdea(e.target.value)}
-                  className="bg-background min-h-[240px] text-lg"
+                  className="bg-white min-h-[240px] text-lg"
                 />
                 <div className="flex flex-wrap gap-2">
                   {t.ingredients_data.map((ingredient) => {
