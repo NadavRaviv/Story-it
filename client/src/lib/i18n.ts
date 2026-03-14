@@ -14,8 +14,8 @@ export const translations = {
 
     // Home page
     heroBadge: "AI-Powered Writing Assistant",
-    heroTitle1: "Weave Your Story",
-    heroTitle2: "Into Existence",
+    heroTitle1: "Need some help crafting",
+    heroTitle2: "a story?",
     heroSubtitle: "Gather your scattered ideas across plot, characters, dialogue, and more. Let AI intelligently weave them into a compelling narrative that brings your vision to life.",
     startWriting: "Start Writing",
     learnMore: "Learn More",
