@@ -43,7 +43,7 @@ export const translations = {
     phase3Desc: "Fine-tune the mood, pace, and ending of your AI draft using flavour sliders. Regenerate until it feels just right.",
     phase4Title: "👀 Preview",
     phase4Desc: "Review the AI draft. Edit and refine it to match your vision. Save as your first draft and export as PDF.",
-    howFooter: "Jump between phases anytime. Generate multiple drafts. Your creative control, AI assistance.",
+    howFooter: "Jump between steps anytime. Generate multiple drafts. Your creative control, AI assistance.",
 
     // FAQ
     faqTitle: "Frequently Asked Questions",
