@@ -350,7 +350,7 @@ export const translations = {
     ingredients: "מרכיבים",
     cooking: "בישול",
     preview: "תצוגה מקדימה",
-    flavours: "תבלו",
+    flavours: "תיבול",
     library: "ספרייה",
 
     // Ingredients phase
