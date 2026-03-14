@@ -393,7 +393,7 @@ export const translations = {
 
     // Flavours phase
     addFlavoursTitle: "🌶️ הוסיפו תיבול לסיפור שלכם",
-    addFlavoursSubtitle: "הזיזו את המחוונים כדי לעצב מחדש את הטון, הקצב והסיום של הסיפור — ואז צרו מחדש.",
+    addFlavoursSubtitle: "הזיזו את הסליידרים למטה -  כדי לעצב מחדש את הטון, הקצב והסיום של הסיפור — ואז צרו מחדש.",
     toneLabel: "טון",
     toneSad: "😢 עצוב",
     toneFunny: "😄 מצחיק",
