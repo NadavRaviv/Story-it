@@ -47,12 +47,12 @@ export const translations = {
 
     // FAQ
     faqTitle: "Frequently Asked Questions",
-    faqSubtitle: "Everything you need to know about Story Weaver",
+    faqSubtitle: "Everything you need to know about Story It",
     faqs: [
       {
         id: "1",
-        question: "What is Story Weaver?",
-        answer: "Story Weaver is an AI-powered writing assistant that helps you organize your story ideas and weave them into a cohesive narrative. Instead of managing scattered notes, you gather ideas across different story ingredients (plot, characters, dialogue, world-building, etc.), and AI creates a draft narrative that brings everything together."
+        question: "What is Story It?",
+        answer: "Story It is an AI-powered writing assistant that helps you organize your story ideas and weave them into a cohesive narrative. Instead of managing scattered notes, you gather ideas across different story ingredients (plot, characters, dialogue, world-building, etc.), and AI creates a draft narrative that brings everything together."
       },
       {
         id: "2",
@@ -67,7 +67,7 @@ export const translations = {
       {
         id: "4",
         question: "What story ingredients are included?",
-        answer: "Story Weaver guides you through 10 essential ingredients: Pacing, Dialogue, Conflict, World-Building, Point of View, Symbolism, Theme, Sensory Details, Tension & Stakes, and Character Arc. Each has detailed explanations to help you craft richer stories."
+        answer: "Story It guides you through 10 essential ingredients: Pacing, Dialogue, Conflict, World-Building, Point of View, Symbolism, Theme, Sensory Details, Tension & Stakes, and Character Arc. Each has detailed explanations to help you craft richer stories."
       },
       {
         id: "5",
@@ -77,7 +77,7 @@ export const translations = {
       {
         id: "6",
         question: "How do I export my story?",
-        answer: "Story Weaver lets you save your finalized draft as a PDF. You can do this from the Preview phase or your dashboard."
+        answer: "Story It lets you save your finalized draft as a PDF. You can do this from the Preview phase or your dashboard."
       }
     ],
 
