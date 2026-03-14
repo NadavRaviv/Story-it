@@ -418,7 +418,7 @@ export const translations = {
       symbolism: "🔮 סמליות",
       theme: "💡 נושא",
       sensorydetails: "👃 פרטים חושיים",
-      tension: "⚡ מתח והימורים",
+      tension: "⚡ מתח וסיכונים",
       characterarc: "🌱 עקומת דמות",
     },
 
