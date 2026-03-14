@@ -316,7 +316,7 @@ export const translations = {
 
     // Cooking phase
     addNewIdea: "הוסף רעיון חדש",
-    addNewIdeaHint: "אל תשכח לתייג את הרעיון — באמצעות התפריט הנפתח [למטה] — לפני שליחה.",
+    addNewIdeaHint: "אל תשכח לתייג את הרעיון — באמצעות התפריט הנפתח [למטה] — לפני הוספה.",
     typeIdeaPlaceholder: "הקלד את הרעיון שלך כאן...",
     submitIdea: "הוסף רעיון",
     noIdeasYet: "אין רעיונות עדיין.",
