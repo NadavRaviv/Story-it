@@ -216,7 +216,7 @@ export const translations = {
     appTagline: "כתיבה מבוססת AI למחבר המודרני",
 
     // Nav
-    getStarted: "בוא נתחיל",
+    getStarted: "קדימה",
     backToHome: "חזרה לדף הבית",
     back: "חזור",
 
