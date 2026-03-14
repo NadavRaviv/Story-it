@@ -4,7 +4,7 @@ export const translations = {
   en: {
     // App name
     appName: "Story Weaver",
-    appTagline: "AI-powered writing for the modern author",
+    appTagline: "AI-powered writing for the modern writer",
     footerCredit: "Vibe coding by Nadav Raviv © 2026",
 
     // Nav
