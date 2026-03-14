@@ -34,13 +34,15 @@ export const translations = {
 
     // How it works
     howTitle: "How It Works",
-    howSubtitle: "Three simple phases to transform ideas into a finished draft",
+    howSubtitle: "Four simple steps to transform ideas into a finished draft",
     phase1Title: "📚 Ingredients",
     phase1Desc: "Explore 10 story ingredients with detailed guides. Learn about pacing, dialogue, conflict, and more to understand story craft.",
     phase2Title: "🍳 Cooking",
     phase2Desc: "Add your ideas to each ingredient category. Organize thoughts on plot, characters, dialogue, and everything else. Then generate your story.",
-    phase3Title: "👀 Preview",
-    phase3Desc: "Review the AI draft. Edit and refine it to match your vision. Save as your first draft and export as PDF.",
+    phase3Title: "🔥 Spice Up",
+    phase3Desc: "Fine-tune the mood, pace, and ending of your AI draft using flavour sliders. Regenerate until it feels just right.",
+    phase4Title: "👀 Preview",
+    phase4Desc: "Review the AI draft. Edit and refine it to match your vision. Save as your first draft and export as PDF.",
     howFooter: "Jump between phases anytime. Generate multiple drafts. Your creative control, AI assistance.",
 
     // FAQ
@@ -284,13 +286,15 @@ export const translations = {
 
     // How it works
     howTitle: "איך זה עובד",
-    howSubtitle: "שלושה שלבים פשוטים להפיכת רעיונות לטיוטה מוכנה",
+    howSubtitle: "ארבעה שלבים פשוטים להפיכת רעיונות לטיוטה מוכנה",
     phase1Title: "📚 מרכיבים",
     phase1Desc: "תבינו את 10 מרכיבי סיפור עם מדריכים מפורטים. למדו על קצב, דיאלוג, קונפליקט ועוד.",
     phase2Title: "🍳 בישול",
     phase2Desc: "הוסף רעיונות לכל רכיב. ארגנו מחשבות על עלילה, דמויות, דיאלוג וכל השאר. לאחר מכן צרו את הסיפור שלכם.",
-    phase3Title: "👀 תצוגה מקדימה",
-    phase3Desc: "תעיפו מבט על הטיוטה שנוצרה על ידי AI. ערכו ושכללו אותה בהתאם לחזון שלכם. שמרו כטיוטה ראשונה ושתפו משפחברים ב-PDF שיקראו ויתנו לכם פידבק.",
+    phase3Title: "🔥 תיבול",
+    phase3Desc: "כווננו את המצב הרוח, הקצב והסיום של הטיוטה שלכם באמצעות מחוונים. חזרו על הגנרציה עד שמרגיש בדיוק נכון.",
+    phase4Title: "👀 תצוגה מקדימה",
+    phase4Desc: "תעיפו מבט על הטיוטה שנוצרה על ידי AI. ערכו ושכללו אותה בהתאם לחזון שלכם. שמרו כטיוטה ראשונה ושתפו משפחברים ב-PDF שיקראו ויתנו לכם פידבק.",
     howFooter: "עבור בין שלבים בכל עת. צרו מספר טיוטות. קבלו שליטה מלאה ביצירתיות שלכם, בסיוע של AI.",
 
     // FAQ

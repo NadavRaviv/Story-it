@@ -130,7 +130,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3-Phase Workflow Section */}
+      {/* 4-Step Workflow Section */}
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
@@ -138,7 +138,7 @@ export default function Home() {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t.howSubtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="relative">
               <div className="bg-gradient-to-br from-primary/10 to-transparent rounded-2xl p-8 border border-primary/20 shadow-sm">
                 <div className="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-semibold text-lg mb-4">1</div>
@@ -158,6 +158,13 @@ export default function Home() {
                 <div className="w-12 h-12 bg-primary/20 text-primary rounded-full flex items-center justify-center font-semibold text-lg mb-4">3</div>
                 <h3 className="text-2xl font-serif font-semibold mb-3">{t.phase3Title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{t.phase3Desc}</p>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="w-12 h-12 bg-primary/20 text-primary rounded-full flex items-center justify-center font-semibold text-lg mb-4">4</div>
+                <h3 className="text-2xl font-serif font-semibold mb-3">{t.phase4Title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{t.phase4Desc}</p>
               </div>
             </div>
           </div>
