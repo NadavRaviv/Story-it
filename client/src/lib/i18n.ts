@@ -314,7 +314,7 @@ export const translations = {
     // Dashboard
     yourDrafts: "מדף הסקיצות",
     dashboardSubtitle: "צרו טיוטה חדשה והשתמשו בתהליך העבודה בשלושה שלבים לתפור רעיונות לסיפור שלם.",
-    startNewStory: "התחל סיפור חדש",
+    startNewStory: "התחילו סיפור חדש",
     noStoriesTitle: "אין סיפורים עדיין",
     noStoriesDesc: "כל יצירת מופת גדולה מתחילה ברעיון אחד. צור את הספר הראשון שלך כדי להתחיל.",
     writeFirstIdea: "כתוב את הרעיון הראשון שלך",
