@@ -318,7 +318,7 @@ export const translations = {
     addNewIdea: "הוסף רעיון חדש",
     addNewIdeaHint: "אל תשכח לתייג את הרעיון — באמצעות התפריט הנפתח [למטה] — לפני שליחה.",
     typeIdeaPlaceholder: "הקלד את הרעיון שלך כאן...",
-    submitIdea: "שלח רעיון",
+    submitIdea: "הוסף רעיון",
     noIdeasYet: "אין רעיונות עדיין.",
     wordCount: "מספר מילים",
     generateStory: "צור סיפור",
