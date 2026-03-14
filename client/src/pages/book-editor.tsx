@@ -212,14 +212,14 @@ export default function BookEditor() {
             </Button>
 
             <div className="mt-8 space-y-6">
-              <div className="flex flex-wrap gap-2">
+              <div className="-mx-8 px-8 flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                 {t.ingredients_data.map((ingredient) => {
                   const isSelected = selectedIngredient === ingredient.id;
                   return (
                     <button
                       key={ingredient.id}
                       onClick={() => setSelectedIngredient(ingredient.id)}
-                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all border ${
+                      className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all border ${
                         isSelected
                           ? "bg-foreground text-background border-foreground shadow-md"
                           : "bg-card text-foreground border-border hover:border-foreground/40 hover:shadow-sm"
