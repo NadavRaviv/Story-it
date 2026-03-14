@@ -287,7 +287,7 @@ export default function BookEditor() {
             <div className="bg-muted/30 rounded-2xl p-6 space-y-4">
               <div>
                 <div className="flex justify-between items-center mb-4">
-                  <label className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{t.wordCount}</label>
+                  <label className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{t.wordCountLabel}</label>
                   <span className="font-mono text-sm">{wordCount}</span>
                 </div>
                 <Slider value={wordCount} onValueChange={setWordCount} min={100} max={5000} step={100} />
