@@ -153,7 +153,7 @@ export default function BookEditor() {
     <div className="min-h-screen bg-background pb-32">
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b">
         <div className="h-16 flex items-center justify-between px-8">
-          <Link href="/dashboard" className="flex items-center text-muted-foreground hover:text-foreground">
+          <Link href="/" className="flex items-center text-muted-foreground hover:text-foreground">
             <ArrowLeft className="me-2 h-4 w-4" /> {t.back}
           </Link>
 
