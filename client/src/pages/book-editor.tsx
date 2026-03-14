@@ -44,6 +44,7 @@ export default function BookEditor() {
   const [wordCount, setWordCount] = useState([500]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [expandedIngredient, setExpandedIngredient] = useState<string | null>(null);
+  const [selectedIngredient, setSelectedIngredient] = useState<string>("plot");
   const [infoPopup, setInfoPopup] = useState<{ title: string; description: string } | null>(null);
   const [draftStory, setDraftStory] = useState("");
   const [savedStories, setSavedStories] = useState<Array<{ id: number; content: string; createdAt: string }>>([]);
@@ -210,28 +211,36 @@ export default function BookEditor() {
             >
               {t.letsStartCooking}
             </Button>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
-              {t.ingredients_data.map((ingredient) => (
-                <div
-                  key={ingredient.id}
-                  className="bg-card rounded-2xl p-6 border border-border/50 shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-lg font-semibold">{ingredient.title}</h3>
+
+            <div className="mt-8 space-y-6">
+              <div className="flex flex-wrap gap-2">
+                {t.ingredients_data.map((ingredient) => {
+                  const isSelected = selectedIngredient === ingredient.id;
+                  return (
                     <button
-                      onClick={() => setExpandedIngredient(expandedIngredient === ingredient.id ? null : ingredient.id)}
-                      className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary/20 transition-colors"
+                      key={ingredient.id}
+                      onClick={() => setSelectedIngredient(ingredient.id)}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all border ${
+                        isSelected
+                          ? "bg-foreground text-background border-foreground shadow-md"
+                          : "bg-card text-foreground border-border hover:border-foreground/40 hover:shadow-sm"
+                      }`}
                     >
-                      ℹ️
+                      {ingredient.title}
                     </button>
+                  );
+                })}
+              </div>
+
+              {(() => {
+                const active = t.ingredients_data.find(i => i.id === selectedIngredient);
+                return active ? (
+                  <div className="bg-muted/40 rounded-2xl p-6 border border-border/50 animate-in fade-in duration-200">
+                    <h3 className="text-lg font-semibold mb-3">{active.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">{active.description}</p>
                   </div>
-                  {expandedIngredient === ingredient.id && (
-                    <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                      {ingredient.description}
-                    </p>
-                  )}
-                </div>
-              ))}
+                ) : null;
+              })()}
             </div>
           </div>
         )}
