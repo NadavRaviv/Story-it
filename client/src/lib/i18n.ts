@@ -5,6 +5,7 @@ export const translations = {
     // App name
     appName: "Story Weaver",
     appTagline: "AI-powered writing for the modern author",
+    footerCredit: "Vibe coding by Nadav Raviv © 2026",
 
     // Nav
     getStarted: "Get Started",
@@ -235,6 +236,7 @@ export const translations = {
     // App name
     appName: "תופר סיפורים",
     appTagline: "כתיבה מבוססת AI לכותב המודרני",
+    footerCredit: "הופק ע\"י נדב רביב © 2026",
 
     // Nav
     getStarted: "קדימה",

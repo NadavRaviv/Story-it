@@ -207,7 +207,7 @@ export default function Home() {
       <footer className="border-t border-border/50 py-12 px-6">
         <div className="max-w-6xl mx-auto text-center text-muted-foreground">
           <p>{t.appName} — {t.appTagline}</p>
-          <p className="mt-2 text-sm"><a href="https://www.link-big.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">הופק ע"י נדב רביב © 2026</a></p>
+          <p className="mt-2 text-sm"><a href="https://www.link-big.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">{t.footerCredit}</a></p>
         </div>
       </footer>
     </div>
