@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, ChevronDown, Loader2, Flame, Share2, Mail, Link2, Check } from "lucide-react";
+import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, Loader2, Flame, Share2, Mail, Link2, Check } from "lucide-react";
 import { SiWhatsapp, SiX, SiFacebook, SiBluesky } from "react-icons/si";
 import logoSrc from "@assets/Story_it_logo_corner_1773503454084.jpg";
 import { useState, useRef, useEffect } from "react";
@@ -173,12 +173,13 @@ export default function Home() {
               {t.startWriting}
             </Button>
             <Button
-              onClick={() => document.getElementById("faq-section")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={handleStartWriting}
+              disabled={createBook.isPending}
               variant="outline"
               size="lg"
               className="rounded-full text-lg px-8 bg-white text-foreground border-white hover:bg-white/90 hover:text-foreground"
             >
-              {t.learnMore} <ChevronDown className="w-5 h-5 ms-2" />
+              {t.learnMore}
             </Button>
           </div>
         </div>
