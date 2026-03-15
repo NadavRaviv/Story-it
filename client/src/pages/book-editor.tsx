@@ -255,20 +255,14 @@ export default function BookEditor() {
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{t.addNewIdea}</h3>
               <p className="text-sm text-muted-foreground">{t.addNewIdeaHint}</p>
               <div className="flex flex-col gap-4">
-                <Textarea
-                  placeholder={t.typeIdeaPlaceholder}
-                  value={newIdea}
-                  onChange={(e) => setNewIdea(e.target.value)}
-                  className="bg-white min-h-[240px] text-lg"
-                />
-                <div className="flex flex-wrap gap-2">
+                <div className="-mx-6 px-6 flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                   {t.ingredients_data.map((ingredient) => {
                     const isSelected = selectedCategory === ingredient.id;
                     return (
                       <button
                         key={ingredient.id}
                         onClick={() => setSelectedCategory(ingredient.id as CategoryId)}
-                        className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all border ${
+                        className={`flex-shrink-0 px-3 py-1.5 rounded-full text-sm font-medium transition-all border ${
                           isSelected
                             ? "bg-foreground text-background border-foreground shadow-md"
                             : "bg-background text-foreground border-border hover:border-foreground/40 hover:shadow-sm"
@@ -279,6 +273,12 @@ export default function BookEditor() {
                     );
                   })}
                 </div>
+                <Textarea
+                  placeholder={t.ingredients_data.find(i => i.id === selectedCategory)?.example || t.typeIdeaPlaceholder}
+                  value={newIdea}
+                  onChange={(e) => setNewIdea(e.target.value)}
+                  className="bg-white min-h-[240px] text-lg"
+                />
                 <Button onClick={handleAddIdea} disabled={isSubmitting || !newIdea.trim()} className="w-full">
                   {isSubmitting ? <Loader2 className="animate-spin me-2" /> : <Plus className="me-2" />} {t.submitIdea}
                 </Button>

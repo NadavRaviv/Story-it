@@ -179,72 +179,86 @@ export const translations = {
       {
         id: "plot",
         title: "📖 Birdeye View Plot",
-        description: "The plot is the sequence of events that make up your story — the 'what happens.' A strong plot has a clear arc: an inciting incident that disrupts the normal world, rising action that escalates tension, a climax where everything comes to a head, and a resolution. But plot alone doesn't make a story great — it must be driven by character choices and desires. Think of plot as the skeleton: it gives structure, but what brings it to life is everything else layered on top."
+        description: "The plot is the sequence of events that make up your story — the 'what happens.' A strong plot has a clear arc: an inciting incident that disrupts the normal world, rising action that escalates tension, a climax where everything comes to a head, and a resolution. But plot alone doesn't make a story great — it must be driven by character choices and desires. Think of plot as the skeleton: it gives structure, but what brings it to life is everything else layered on top.",
+        example: "e.g. A retired detective receives an anonymous letter containing details only the real killer would know — about her own husband's unsolved murder 10 years ago..."
       },
       {
         id: "characters",
         title: "🎭 Characters",
-        description: "Characters are the heart of your story. Readers follow them, root for them, and see the world through their eyes. A compelling character has wants (surface goals), needs (deeper truths they must discover), flaws (human imperfections), and contradictions (they aren't consistent, just like real people). Secondary characters should exist for a reason — they reveal something about the protagonist or move the plot forward. Remember: even antagonists believe they're the hero of their own story."
+        description: "Characters are the heart of your story. Readers follow them, root for them, and see the world through their eyes. A compelling character has wants (surface goals), needs (deeper truths they must discover), flaws (human imperfections), and contradictions (they aren't consistent, just like real people). Secondary characters should exist for a reason — they reveal something about the protagonist or move the plot forward. Remember: even antagonists believe they're the hero of their own story.",
+        example: "e.g. Maya, 34, a marine biologist who secretly writes romance novels. Fiercely independent but terrified of intimacy. Her dog, Plato, understands her better than any human..."
       },
       {
         id: "styling",
         title: "🎨 Styling",
-        description: "Style is your unique voice on the page — the sum of your word choices, sentence rhythms, use of imagery, and tone. Some writers use sparse, declarative sentences (Hemingway). Others write in long, looping, associative prose (Woolf). Neither is better — consistency and intention are what matter. Styling also encompasses genre conventions: literary fiction, thriller, romance each carry different reader expectations. Your style should serve your story's emotional needs, not be imposed upon it."
+        description: "Style is your unique voice on the page — the sum of your word choices, sentence rhythms, use of imagery, and tone. Some writers use sparse, declarative sentences (Hemingway). Others write in long, looping, associative prose (Woolf). Neither is better — consistency and intention are what matter. Styling also encompasses genre conventions: literary fiction, thriller, romance each carry different reader expectations. Your style should serve your story's emotional needs, not be imposed upon it.",
+        example: "e.g. Dark and lyrical, like Cormac McCarthy — sparse punctuation, poetic landscape descriptions, no dialogue tags. Or warm and witty like Nora Ephron..."
       },
       {
         id: "research",
         title: "🔍 Research",
-        description: "Research grounds your story in credibility. Whether you're writing historical fiction, a medical thriller, or a contemporary drama set in a specific city, readers notice when details ring false. Research doesn't mean including everything you learn — it means knowing enough to choose the right details. One authentic, specific detail is worth ten vague ones. Keep a research file as you write, tracking facts, names, dates, places. The goal is confidence: when you know your world, your writing becomes assured."
+        description: "Research grounds your story in credibility. Whether you're writing historical fiction, a medical thriller, or a contemporary drama set in a specific city, readers notice when details ring false. Research doesn't mean including everything you learn — it means knowing enough to choose the right details. One authentic, specific detail is worth ten vague ones. Keep a research file as you write, tracking facts, names, dates, places. The goal is confidence: when you know your world, your writing becomes assured.",
+        example: "e.g. Set in 1940s Paris — I've researched wartime ration books, the geography of Montmartre, slang used by the French Resistance, and typical café menus of the era..."
       },
       {
         id: "pacing",
         title: "⏱️ Pacing",
-        description: "Pacing is the art of controlling *time* — deciding what to linger on and what to rush past. A long, slow sentence does something different to a reader than a short one. A scene that stretches across three pages tells the reader: *this moment matters*. A scene compressed into a single line says: *we're moving, keep up*. In a short story, pacing is everything — because you have so little space. Learn to trust white space, the well-placed line break, the paragraph that ends before the reader expects it to. Pacing is how you make a reader lean forward."
+        description: "Pacing is the art of controlling *time* — deciding what to linger on and what to rush past. A long, slow sentence does something different to a reader than a short one. A scene that stretches across three pages tells the reader: *this moment matters*. A scene compressed into a single line says: *we're moving, keep up*. In a short story, pacing is everything — because you have so little space. Learn to trust white space, the well-placed line break, the paragraph that ends before the reader expects it to. Pacing is how you make a reader lean forward.",
+        example: "e.g. The opening chapter should feel slow, dreamlike. Once she discovers the truth, chapters get shorter and shorter — almost breathless by the final act..."
       },
       {
         id: "dialogue",
         title: "💬 Dialogue",
-        description: "Dialogue reveals character through speech patterns, vocabulary, and what remains unsaid. Great dialogue is never just exposition — it moves the story forward while showing relationships between characters. Listen to how real people speak: their rhythms, interruptions, repetitions. But written dialogue is *not* real speech — it's heightened, more purposeful. Every line should either reveal character, advance plot, or both. Silence and subtext matter as much as words spoken aloud."
+        description: "Dialogue reveals character through speech patterns, vocabulary, and what remains unsaid. Great dialogue is never just exposition — it moves the story forward while showing relationships between characters. Listen to how real people speak: their rhythms, interruptions, repetitions. But written dialogue is *not* real speech — it's heightened, more purposeful. Every line should either reveal character, advance plot, or both. Silence and subtext matter as much as words spoken aloud.",
+        example: "e.g. The father and son never argue directly — they talk about football, weather, anything except what's actually wrong. The tension lives in what isn't said..."
       },
       {
         id: "conflict",
         title: "⚔️ Conflict",
-        description: "Conflict is the engine of your story. It can be external (person vs. person, person vs. environment) or internal (person vs. self). The best stories layer conflicts — a character fighting against an antagonist while battling inner doubt creates depth. Your conflict must be clear, meaningful, and escalate as the story progresses. Without real stakes and struggle, readers disengage. Make your character work for every inch of progress."
+        description: "Conflict is the engine of your story. It can be external (person vs. person, person vs. environment) or internal (person vs. self). The best stories layer conflicts — a character fighting against an antagonist while battling inner doubt creates depth. Your conflict must be clear, meaningful, and escalate as the story progresses. Without real stakes and struggle, readers disengage. Make your character work for every inch of progress.",
+        example: "e.g. She wants to expose the pharmaceutical fraud, but the key witness is her terminally ill mother — who took part in the cover-up to pay for her own treatment..."
       },
       {
         id: "worldbuilding",
         title: "🌍 World-Building",
-        description: "World-building establishes the rules, geography, history, and culture of your story's setting — whether it's a realistic present-day town or an entirely invented realm. Readers need enough detail to feel immersed but not so much that it overwhelms narrative. Show the world through action and character experience rather than exposition. The best world-building feels inevitable, as if this place couldn't exist any other way. Details should serve the story, not distract from it."
+        description: "World-building establishes the rules, geography, history, and culture of your story's setting — whether it's a realistic present-day town or an entirely invented realm. Readers need enough detail to feel immersed but not so much that it overwhelms narrative. Show the world through action and character experience rather than exposition. The best world-building feels inevitable, as if this place couldn't exist any other way. Details should serve the story, not distract from it.",
+        example: "e.g. A coastal city where all music was banned 50 years ago after a sound-based weapon destroyed the harbor. People hum only in private, and melody is a form of rebellion..."
       },
       {
         id: "pointofview",
         title: "👁️ Point of View",
-        description: "Point of view is the lens through which readers experience your story. First person ('I') creates intimacy but limits what readers can know. Third person limited (following one character's thoughts) balances intimacy with flexibility. Third person omniscient (narrator knows everything) risks distance but allows broad perspective. Each choice shapes what information readers have and when they learn it. Choose deliberately — your POV determines tension, surprise, and connection."
+        description: "Point of view is the lens through which readers experience your story. First person ('I') creates intimacy but limits what readers can know. Third person limited (following one character's thoughts) balances intimacy with flexibility. Third person omniscient (narrator knows everything) risks distance but allows broad perspective. Each choice shapes what information readers have and when they learn it. Choose deliberately — your POV determines tension, surprise, and connection.",
+        example: "e.g. POV can be from any of your characters — or even one character's dog! A cat narrating the family's collapse gives a detached, ironic lens no human narrator could..."
       },
       {
         id: "symbolism",
         title: "🔮 Symbolism",
-        description: "Symbols are objects, actions, or settings that carry meaning beyond their literal form. A rainstorm might represent emotional turmoil. A locked door might represent barriers to truth. Effective symbols work on multiple levels and resonate with the story's themes without feeling forced. Don't over-explain symbols — let readers discover them. The best symbolism operates subtly, felt rather than analyzed. It deepens meaning without drawing attention to itself."
+        description: "Symbols are objects, actions, or settings that carry meaning beyond their literal form. A rainstorm might represent emotional turmoil. A locked door might represent barriers to truth. Effective symbols work on multiple levels and resonate with the story's themes without feeling forced. Don't over-explain symbols — let readers discover them. The best symbolism operates subtly, felt rather than analyzed. It deepens meaning without drawing attention to itself.",
+        example: "e.g. A cracked wristwatch that stopped at 3:17 — the exact time her brother died. She still wears it. Every scene it appears, something is about to break..."
       },
       {
         id: "theme",
         title: "💡 Theme",
-        description: "Theme is what your story is *about* — the central idea or question you're exploring. It's not the plot (what happens) but the meaning beneath it. A story about a failed relationship might explore themes of loss, resilience, or the nature of connection. Strong themes emerge naturally from character and plot rather than being imposed from above. Avoid being preachy — let readers discover the theme through the story itself. The best themes are complex, allowing multiple interpretations."
+        description: "Theme is what your story is *about* — the central idea or question you're exploring. It's not the plot (what happens) but the meaning beneath it. A story about a failed relationship might explore themes of loss, resilience, or the nature of connection. Strong themes emerge naturally from character and plot rather than being imposed from above. Avoid being preachy — let readers discover the theme through the story itself. The best themes are complex, allowing multiple interpretations.",
+        example: "e.g. The story asks: can you truly forgive someone who never apologized? Every subplot tests a different answer — the sister says yes, the mother says no, the protagonist doesn't know..."
       },
       {
         id: "sensorydetails",
         title: "👃 Sensory Details",
-        description: "Sensory details — sight, sound, smell, taste, touch — bring a story alive. Rather than telling readers a character is nervous, show their clammy hands, racing heartbeat, the taste of copper in their mouth. Specific sensory details are more powerful than generic ones. 'The scent of burnt coffee and old paper filled the office' is stronger than 'the office smelled bad.' Sensory writing engages readers' bodies and emotions. It's the difference between reading about an experience and *feeling* it."
+        description: "Sensory details — sight, sound, smell, taste, touch — bring a story alive. Rather than telling readers a character is nervous, show their clammy hands, racing heartbeat, the taste of copper in their mouth. Specific sensory details are more powerful than generic ones. 'The scent of burnt coffee and old paper filled the office' is stronger than 'the office smelled bad.' Sensory writing engages readers' bodies and emotions. It's the difference between reading about an experience and *feeling* it.",
+        example: "e.g. The smell of her grandmother's kitchen — cinnamon, burnt sugar, and something medicinal — floods back every time she's afraid. It means both safety and loss at once..."
       },
       {
         id: "tension",
         title: "⚡ Tension & Stakes",
-        description: "Tension keeps readers turning pages. It's the uncertainty of whether a character will achieve their goal, survive a threat, or overcome an obstacle. Stakes are what the character stands to lose — emotionally, physically, or spiritually. High stakes don't always mean life-and-death; emotional stakes can be just as powerful. Build tension through obstacles, delays, and reversals. Let readers worry about your characters. Make them care about the outcome, and tension becomes irresistible."
+        description: "Tension keeps readers turning pages. It's the uncertainty of whether a character will achieve their goal, survive a threat, or overcome an obstacle. Stakes are what the character stands to lose — emotionally, physically, or spiritually. High stakes don't always mean life-and-death; emotional stakes can be just as powerful. Build tension through obstacles, delays, and reversals. Let readers worry about your characters. Make them care about the outcome, and tension becomes irresistible.",
+        example: "e.g. He knows the building will be demolished at noon. She's trapped in the basement. He has one hour, no phone signal, and the foreman won't believe him..."
       },
       {
         id: "characterarc",
         title: "🌱 Character Arc",
-        description: "A character arc is the transformation a character undergoes through the story. They begin with one worldview, face challenges that test their beliefs, and emerge changed. The most satisfying arcs feel earned — the character must *work* for their growth. Not every character needs a dramatic arc, but your protagonist usually does. The change should be internal (how they see themselves or the world) and/or external (their circumstances or status). Arcs show why the journey matters."
+        description: "A character arc is the transformation a character undergoes through the story. They begin with one worldview, face challenges that test their beliefs, and emerge changed. The most satisfying arcs feel earned — the character must *work* for their growth. Not every character needs a dramatic arc, but your protagonist usually does. The change should be internal (how they see themselves or the world) and/or external (their circumstances or status). Arcs show why the journey matters.",
+        example: "e.g. She begins as someone who says yes to everything — terrified of disappointment. By the end, she learns that 'no' can be the most loving thing you say to someone..."
       }
     ],
 
@@ -431,72 +445,86 @@ export const translations = {
       {
         id: "plot",
         title: "📖 עלילה כללית",
-        description: "העלילה היא רצף האירועים המרכיבים את הסיפור שלך — ה'מה קורה'. לעלילה חזקה יש קשת ברורה: אירוע מניע שמשבש את העולם הרגיל, עלייה בעצימות המתח, שיא שבו הכל מגיע לנקודת מפנה, ופתרון. אבל עלילה לבדה אינה מספיקה — היא חייבת להיות מונעת על ידי בחירות ורצונות של הדמויות. חשבו על העלילה כעל שלד: היא נותנת מבנה, אך מה שמחייה אותה הוא כל השאר שמונח מעליה."
+        description: "העלילה היא רצף האירועים המרכיבים את הסיפור שלך — ה'מה קורה'. לעלילה חזקה יש קשת ברורה: אירוע מניע שמשבש את העולם הרגיל, עלייה בעצימות המתח, שיא שבו הכל מגיע לנקודת מפנה, ופתרון. אבל עלילה לבדה אינה מספיקה — היא חייבת להיות מונעת על ידי בחירות ורצונות של הדמויות. חשבו על העלילה כעל שלד: היא נותנת מבנה, אך מה שמחייה אותה הוא כל השאר שמונח מעליה.",
+        example: "לדוגמה: בלשת בדימוס מקבלת מכתב אנונימי עם פרטים שרק הרוצח האמיתי יכול לדעת — על רצח בעלה שנותר פתוח לפני 10 שנים..."
       },
       {
         id: "characters",
         title: "🎭 דמויות",
-        description: "הדמויות הן לב הסיפור שלך. הקוראים עוקבים אחריהן, מאחלים להן, ורואים את העולם דרך עיניהן. לדמות מרתקת יש רצונות (מטרות על פני השטח), צרכים (אמיתות עמוקות שעליה לגלות), פגמים (חולשות אנושיות), וסתירות (היא אינה עקבית, בדיוק כמו אנשים אמיתיים). דמויות משניות צריכות להתקיים מסיבה — הן חושפות משהו על הגיבור או מקדמות את העלילה. זכרו: אפילו האנטגוניסטים מאמינים שהם הגיבורים בסיפור שלהם."
+        description: "הדמויות הן לב הסיפור שלך. הקוראים עוקבים אחריהן, מאחלים להן, ורואים את העולם דרך עיניהן. לדמות מרתקת יש רצונות (מטרות על פני השטח), צרכים (אמיתות עמוקות שעליה לגלות), פגמים (חולשות אנושיות), וסתירות (היא אינה עקבית, בדיוק כמו אנשים אמיתיים). דמויות משניות צריכות להתקיים מסיבה — הן חושפות משהו על הגיבור או מקדמות את העלילה. זכרו: אפילו האנטגוניסטים מאמינים שהם הגיבורים בסיפור שלהם.",
+        example: "לדוגמה: מיה, 34, ביולוגית ים שבסתר כותבת רומנים. עצמאית לחלוטין אך מפחדת ממחויבות. הכלב שלה, אפלטון, מבין אותה יותר מכל אדם..."
       },
       {
         id: "styling",
         title: "🎨 סגנון",
-        description: "סגנון הוא הקול הייחודי שלך בדף — סכום בחירות המילים, קצבי המשפטים, שימוש בדימויים, ומנעד הרגש. יש סופרים המשתמשים במשפטים קצרים ועניינים, ואחרים כותבים בפרוזה ארוכה ורב-אסוציאטיבית. אף אחד אינו עדיף — עקביות וכוונתיות הם הקובעים. הסגנון כולל גם מוסכמות ז'אנר: פרוזה ספרותית, מותחן, רומנטיקה — לכל אחד ציפיות קורא שונות. הסגנון צריך לשרת את הצרכים הרגשיים של הסיפור, ולא להיכפות עליו."
+        description: "סגנון הוא הקול הייחודי שלך בדף — סכום בחירות המילים, קצבי המשפטים, שימוש בדימויים, ומנעד הרגש. יש סופרים המשתמשים במשפטים קצרים ועניינים, ואחרים כותבים בפרוזה ארוכה ורב-אסוציאטיבית. אף אחד אינו עדיף — עקביות וכוונתיות הם הקובעים. הסגנון כולל גם מוסכמות ז'אנר: פרוזה ספרותית, מותחן, רומנטיקה — לכל אחד ציפיות קורא שונות. הסגנון צריך לשרת את הצרכים הרגשיים של הסיפור, ולא להיכפות עליו.",
+        example: "לדוגמה: כהה ולירי, כמו עמוס עוז — משפטים קצרים, תיאורי נוף פואטיים. או חם ומצחיק כמו אפרים קישון..."
       },
       {
         id: "research",
         title: "🔍 מחקר",
-        description: "מחקר מעניק לסיפור שלך אמינות. בין אם אתם כותבים פיקציה היסטורית, מותחן רפואי, או דרמה עכשווית שמתרחשת בעיר ספציפית — הקוראים מבחינים כשפרטים נשמעים לא אמיתיים. מחקר אינו אומר לכלול כל מה שלמדתם — זה אומר לדעת מספיק כדי לבחור את הפרטים הנכונים. פרט אחד אותנטי וספציפי שווה יותר מעשרה פרטים מעורפלים. שמרו קובץ מחקר בזמן הכתיבה. המטרה היא ביטחון: כשאתם מכירים את עולמכם, הכתיבה שלכם הופכת לנחושה."
+        description: "מחקר מעניק לסיפור שלך אמינות. בין אם אתם כותבים פיקציה היסטורית, מותחן רפואי, או דרמה עכשווית שמתרחשת בעיר ספציפית — הקוראים מבחינים כשפרטים נשמעים לא אמיתיים. מחקר אינו אומר לכלול כל מה שלמדתם — זה אומר לדעת מספיק כדי לבחור את הפרטים הנכונים. פרט אחד אותנטי וספציפי שווה יותר מעשרה פרטים מעורפלים. שמרו קובץ מחקר בזמן הכתיבה. המטרה היא ביטחון: כשאתם מכירים את עולמכם, הכתיבה שלכם הופכת לנחושה.",
+        example: "לדוגמה: הסיפור מתרחש בתל אביב של שנות ה-40 — חקרתי את גיאוגרפיית הוויצמן, שפת הרחוב, ספינות המעפילים, ומה שאכלו בבתי הקפה..."
       },
       {
         id: "pacing",
         title: "⏱️ קצב",
-        description: "קצב הוא אמנות שליטה ב*זמן* — להחליט על מה להתעכב ומה לדלג. משפט ארוך ואיטי עושה משהו שונה לקורא ממשפט קצר. סצנה המתפרסת על פני שלושה עמודים אומרת לקורא: *הרגע הזה חשוב*. סצנה שנדחסת לשורה אחת אומרת: *אנחנו זזים, קדימה*. בסיפור קצר, הקצב הוא הכל — כי יש לך מעט מקום. למד לסמוך על רווח לבן, ירידת שורה במקום הנכון, הפסקה שנגמרת לפני שהקורא מצפה לה. קצב הוא הדרך לגרום לקורא להתכופף קדימה."
+        description: "קצב הוא אמנות שליטה ב*זמן* — להחליט על מה להתעכב ומה לדלג. משפט ארוך ואיטי עושה משהו שונה לקורא ממשפט קצר. סצנה המתפרסת על פני שלושה עמודים אומרת לקורא: *הרגע הזה חשוב*. סצנה שנדחסת לשורה אחת אומרת: *אנחנו זזים, קדימה*. בסיפור קצר, הקצב הוא הכל — כי יש לך מעט מקום. למד לסמוך על רווח לבן, ירידת שורה במקום הנכון, הפסקה שנגמרת לפני שהקורא מצפה לה. קצב הוא הדרך לגרום לקורא להתכופף קדימה.",
+        example: "לדוגמה: הפרק הראשון יהיה איטי ואטמוספרי. ברגע שהיא מגלה את האמת, הפרקים מתקצרים — כמעט עד לקצב ספרינט לקראת הסוף..."
       },
       {
         id: "dialogue",
         title: "💬 דיאלוג",
-        description: "דיאלוג חושף דמות דרך דפוסי דיבור, אוצר מילים, ומה שנשאר לא נאמר. דיאלוג טוב אינו רק חשיפת מידע — הוא מקדם את הסיפור תוך הצגת מערכות היחסים בין הדמויות. הקשב לאיך שאנשים אמיתיים מדברים: קצביהם, הפסקותיהם, חזרותיהם. אך דיאלוג כתוב אינו דיבור אמיתי — הוא מוגבר ותכליתי יותר. כל שורה צריכה לחשוף דמות, לקדם עלילה, או את שניהם. שתיקה ותת-טקסט חשובים לא פחות ממילים שנאמרות."
+        description: "דיאלוג חושף דמות דרך דפוסי דיבור, אוצר מילים, ומה שנשאר לא נאמר. דיאלוג טוב אינו רק חשיפת מידע — הוא מקדם את הסיפור תוך הצגת מערכות היחסים בין הדמויות. הקשב לאיך שאנשים אמיתיים מדברים: קצביהם, הפסקותיהם, חזרותיהם. אך דיאלוג כתוב אינו דיבור אמיתי — הוא מוגבר ותכליתי יותר. כל שורה צריכה לחשוף דמות, לקדם עלילה, או את שניהם. שתיקה ותת-טקסט חשובים לא פחות ממילים שנאמרות.",
+        example: "לדוגמה: האב והבן אף פעם לא מתווכחים ישירות — הם מדברים על כדורגל, מזג אוויר, כל דבר חוץ ממה שבאמת כואב..."
       },
       {
         id: "conflict",
         title: "⚔️ קונפליקט",
-        description: "קונפליקט הוא המנוע של הסיפור שלך. הוא יכול להיות חיצוני (אדם מול אדם, אדם מול סביבה) או פנימי (אדם מול עצמו). הסיפורים הטובים ביותר שוזרים קונפליקטים — דמות הנלחמת נגד אנטגוניסט תוך כדי מאבק בספק פנימי יוצרת עומק. הקונפליקט שלך חייב להיות ברור, משמעותי ולהתעצם ככל שהסיפור מתקדם. ללא הימורים ומאבק אמיתיים, הקוראים מתנתקים. גרום לדמותך לעבוד קשה על כל אינץ' של התקדמות."
+        description: "קונפליקט הוא המנוע של הסיפור שלך. הוא יכול להיות חיצוני (אדם מול אדם, אדם מול סביבה) או פנימי (אדם מול עצמו). הסיפורים הטובים ביותר שוזרים קונפליקטים — דמות הנלחמת נגד אנטגוניסט תוך כדי מאבק בספק פנימי יוצרת עומק. הקונפליקט שלך חייב להיות ברור, משמעותי ולהתעצם ככל שהסיפור מתקדם. ללא הימורים ומאבק אמיתיים, הקוראים מתנתקים. גרום לדמותך לעבוד קשה על כל אינץ' של התקדמות.",
+        example: "לדוגמה: היא רוצה לחשוף את השחיתות, אך עד המפתח הוא אמה החולנית — שהייתה שותפה בהסתר כדי לממן את הטיפול שלה..."
       },
       {
         id: "worldbuilding",
         title: "🌍 בניית עולם",
-        description: "בניית עולם מבססת את הכללים, הגיאוגרפיה, ההיסטוריה והתרבות של הגדרת הסיפור שלך — בין אם זו עיירה ריאליסטית בת-זמננו או ממלכה שהומצאה לחלוטין. הקוראים זקוקים למספיק פרטים כדי להרגיש שקועים אך לא כל כך הרבה שזה יכביד על הנרטיב. הראה את העולם דרך פעולה וחוויה של הדמות ולא דרך חשיפת מידע. בניית העולם הטובה ביותר מרגישה בלתי נמנעת, כאילו המקום הזה לא יכול היה להתקיים בדרך אחרת."
+        description: "בניית עולם מבססת את הכללים, הגיאוגרפיה, ההיסטוריה והתרבות של הגדרת הסיפור שלך — בין אם זו עיירה ריאליסטית בת-זמננו או ממלכה שהומצאה לחלוטין. הקוראים זקוקים למספיק פרטים כדי להרגיש שקועים אך לא כל כך הרבה שזה יכביד על הנרטיב. הראה את העולם דרך פעולה וחוויה של הדמות ולא דרך חשיפת מידע. בניית העולם הטובה ביותר מרגישה בלתי נמנעת, כאילו המקום הזה לא יכול היה להתקיים בדרך אחרת.",
+        example: "לדוגמה: עיר חוף שבה כל המוזיקה נאסרה לפני 50 שנה אחרי שנשק קולי השמיד את הנמל. אנשים מנגנים רק בסתר, ומנגינה היא מעשה מרד..."
       },
       {
         id: "pointofview",
         title: "👁️ נקודת מבט",
-        description: "נקודת המבט היא העדשה דרכה הקוראים חווים את הסיפור שלך. גוף ראשון ('אני') יוצר אינטימיות אך מגביל את מה שהקוראים יכולים לדעת. גוף שלישי מוגבל (עוקב אחר מחשבות דמות אחת) מאזן אינטימיות עם גמישות. גוף שלישי כל-יודע (המספר יודע הכל) מסכן ריחוק אך מאפשר פרספקטיבה רחבה. כל בחירה מעצבת אילו מידע יש לקוראים ומתי הם לומדים אותו. בחר בכוונה — נקודת המבט שלך קובעת מתח, הפתעה וקשר."
+        description: "נקודת המבט היא העדשה דרכה הקוראים חווים את הסיפור שלך. גוף ראשון ('אני') יוצר אינטימיות אך מגביל את מה שהקוראים יכולים לדעת. גוף שלישי מוגבל (עוקב אחר מחשבות דמות אחת) מאזן אינטימיות עם גמישות. גוף שלישי כל-יודע (המספר יודע הכל) מסכן ריחוק אך מאפשר פרספקטיבה רחבה. כל בחירה מעצבת אילו מידע יש לקוראים ומתי הם לומדים אותו. בחר בכוונה — נקודת המבט שלך קובעת מתח, הפתעה וקשר.",
+        example: "לדוגמה: נקודת מבט יכולה להיות של כל דמות — אפילו הכלב של הגיבורה! חתול שמספר על קריסת משפחה נותן עדשה אירונית ומנותקת שאף אדם לא יכול לתת..."
       },
       {
         id: "symbolism",
         title: "🔮 סמליות",
-        description: "סמלים הם עצמים, פעולות או הגדרות שנושאים משמעות מעבר לצורתם המילולית. סערת גשם עשויה לייצג סערה רגשית. דלת נעולה עשויה לייצג מחסומים לאמת. סמלים אפקטיביים פועלים על מספר רמות ומהדהדים עם נושאי הסיפור מבלי להרגיש מאולצים. אל תסביר סמלים יתר על המידה — תן לקוראים לגלות אותם. הסמליות הטובה ביותר פועלת בעדינות, מורגשת ולא מנותחת. היא מעמיקה משמעות מבלי למשוך אליה תשומת לב."
+        description: "סמלים הם עצמים, פעולות או הגדרות שנושאים משמעות מעבר לצורתם המילולית. סערת גשם עשויה לייצג סערה רגשית. דלת נעולה עשויה לייצג מחסומים לאמת. סמלים אפקטיביים פועלים על מספר רמות ומהדהדים עם נושאי הסיפור מבלי להרגיש מאולצים. אל תסביר סמלים יתר על המידה — תן לקוראים לגלות אותם. הסמליות הטובה ביותר פועלת בעדינות, מורגשת ולא מנותחת. היא מעמיקה משמעות מבלי למשוך אליה תשומת לב.",
+        example: "לדוגמה: שעון יד שבור שעצר ב-3:17 — הרגע שבו אחיה מת. היא עדיין עונדת אותו. בכל סצנה שהוא מופיע, משהו עומד להישבר..."
       },
       {
         id: "theme",
         title: "💡 נושא",
-        description: "הנושא הוא מה שהסיפור שלך *עוסק בו* — הרעיון המרכזי או השאלה שאתה חוקר. זה לא העלילה (מה קורה) אלא המשמעות שמתחתיה. סיפור על מערכת יחסים שנכשלה עשוי לחקור נושאי אובדן, חוסן, או טבע הקשר. נושאים חזקים צומחים באופן טבעי מדמות ועלילה ולא מוטלים מלמעלה. הימנע מלהיות מטיף — תן לקוראים לגלות את הנושא דרך הסיפור עצמו. הנושאים הטובים ביותר הם מורכבים, ומאפשרים פרשנויות מרובות."
+        description: "הנושא הוא מה שהסיפור שלך *עוסק בו* — הרעיון המרכזי או השאלה שאתה חוקר. זה לא העלילה (מה קורה) אלא המשמעות שמתחתיה. סיפור על מערכת יחסים שנכשלה עשוי לחקור נושאי אובדן, חוסן, או טבע הקשר. נושאים חזקים צומחים באופן טבעי מדמות ועלילה ולא מוטלים מלמעלה. הימנע מלהיות מטיף — תן לקוראים לגלות את הנושא דרך הסיפור עצמו. הנושאים הטובים ביותר הם מורכבים, ומאפשרים פרשנויות מרובות.",
+        example: "לדוגמה: הסיפור שואל — האם אפשר לסלוח למי שלעולם לא ביקש סליחה? כל תת-עלילה בוחנת תשובה אחרת..."
       },
       {
         id: "sensorydetails",
         title: "👃 פרטים חושיים",
-        description: "פרטים חושיים — ראייה, שמיעה, ריח, טעם, מגע — מחיים סיפור. במקום לספר לקוראים שדמות עצבנית, הראה את ידיהם הרטובות, דפיקות הלב המואצות, טעם הנחושת בפה. פרטים חושיים ספציפיים עוצמתיים יותר מפרטים כלליים. 'ריח קפה שרוף ונייר ישן מילא את המשרד' חזק יותר מ'המשרד הריח רע.' כתיבה חושית מפעילה את גוף הקוראים ורגשותיהם. זו ההבדל בין לקרוא על חוויה ל*הרגיש* אותה."
+        description: "פרטים חושיים — ראייה, שמיעה, ריח, טעם, מגע — מחיים סיפור. במקום לספר לקוראים שדמות עצבנית, הראה את ידיהם הרטובות, דפיקות הלב המואצות, טעם הנחושת בפה. פרטים חושיים ספציפיים עוצמתיים יותר מפרטים כלליים. 'ריח קפה שרוף ונייר ישן מילא את המשרד' חזק יותר מ'המשרד הריח רע.' כתיבה חושית מפעילה את גוף הקוראים ורגשותיהם. זו ההבדל בין לקרוא על חוויה ל*הרגיש* אותה.",
+        example: "לדוגמה: ריח הבושם של סבתא — יסמין ומשהו רפואי — שב בכל פעם שהיא מפחדת. הוא אומר גם בית וגם אובדן בו-זמנית..."
       },
       {
         id: "tension",
         title: "⚡ מתח וסיכונים",
-        description: "מתח מניע קוראים להמשיך לדפדף. זו אי-הוודאות האם דמות תשיג את מטרתה, תשרוד איום, או תתגבר על מכשול. סיכונים הם מה שהדמות עומדת להפסיד — רגשית, פיזית או רוחנית. סיכונים גבוהים לא תמיד אומרים חיים-ומוות; סיכונים רגשיים יכולים להיות חזקים לא פחות. בנה מתח דרך מכשולים, עיכובים ותפניות. תן לקוראים לדאוג לדמויות שלך. גרום להם לאכפת מהתוצאה, והמתח הופך לבלתי נמנע."
+        description: "מתח מניע קוראים להמשיך לדפדף. זו אי-הוודאות האם דמות תשיג את מטרתה, תשרוד איום, או תתגבר על מכשול. סיכונים הם מה שהדמות עומדת להפסיד — רגשית, פיזית או רוחנית. סיכונים גבוהים לא תמיד אומרים חיים-ומוות; סיכונים רגשיים יכולים להיות חזקים לא פחות. בנה מתח דרך מכשולים, עיכובים ותפניות. תן לקוראים לדאוג לדמויות שלך. גרום להם לאכפת מהתוצאה, והמתח הופך לבלתי נמנע.",
+        example: "לדוגמה: הוא יודע שהבניין ייהרס בצהריים. היא לכודה במרתף. יש לו שעה אחת, אין קליטה, וקבלן הבנייה לא מאמין לו..."
       },
       {
         id: "characterarc",
         title: "🌱 עקומת דמות",
-        description: "עקומת דמות היא הטרנספורמציה שהדמות עוברת בסיפור. היא מתחילה עם השקפת עולם אחת, מתמודדת עם אתגרים הבוחנים את אמונותיה, ויוצאת משתנה. הקשתות המספקות ביותר מרגישות ראויות — הדמות חייבת *לעבוד* על צמיחתה. לא כל דמות צריכה קשת דרמטית, אך הפרוטגוניסט שלך בדרך כלל כן. השינוי צריך להיות פנימי (איך הם רואים את עצמם או את העולם) ו/או חיצוני (נסיבותיהם או מעמדם). קשתות מראות מדוע המסע חשוב."
+        description: "עקומת דמות היא הטרנספורמציה שהדמות עוברת בסיפור. היא מתחילה עם השקפת עולם אחת, מתמודדת עם אתגרים הבוחנים את אמונותיה, ויוצאת משתנה. הקשתות המספקות ביותר מרגישות ראויות — הדמות חייבת *לעבוד* על צמיחתה. לא כל דמות צריכה קשת דרמטית, אך הפרוטגוניסט שלך בדרך כלל כן. השינוי צריך להיות פנימי (איך הם רואים את עצמם או את העולם) ו/או חיצוני (נסיבותיהם או מעמדם). קשתות מראות מדוע המסע חשוב.",
+        example: "לדוגמה: היא מתחילה כמישהי שתמיד אומרת 'כן' — מפחדת לאכזב. עד הסוף היא לומדת ש'לא' יכול להיות מעשה האהבה הגדול ביותר..."
       }
     ],
 
