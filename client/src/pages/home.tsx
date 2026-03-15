@@ -25,6 +25,17 @@ export default function Home() {
     );
   };
 
+  const handleLearnMore = () => {
+    createBook.mutate(
+      { title: "Untitled Masterpiece" },
+      {
+        onSuccess: (newBook) => {
+          setLocation(`/books/${newBook.id}?phase=ingredients`);
+        },
+      }
+    );
+  };
+
   const handleAddFlavor = () => {
     createBook.mutate(
       { title: "Untitled Masterpiece" },
@@ -173,7 +184,7 @@ export default function Home() {
               {t.startWriting}
             </Button>
             <Button
-              onClick={handleStartWriting}
+              onClick={handleLearnMore}
               disabled={createBook.isPending}
               variant="outline"
               size="lg"
