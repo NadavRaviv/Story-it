@@ -181,12 +181,13 @@ export default function BookEditor() {
   return (
     <div className="min-h-screen bg-background pb-32">
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b">
-        <div className="h-16 flex items-center justify-between px-8">
-          <Link href="/" className="flex items-center text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="me-2 h-4 w-4" /> {t.back}
+        <div className="h-16 flex items-center justify-between px-4 md:px-8 gap-2">
+          <Link href="/" className="flex items-center text-muted-foreground hover:text-foreground shrink-0">
+            <ArrowLeft className="h-4 w-4" />
+            <span className="hidden sm:inline ms-2">{t.back}</span>
           </Link>
 
-          <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-full">
+          <div className="flex items-center gap-1 bg-muted/30 p-1 rounded-full overflow-x-auto scrollbar-none min-w-0">
             {(["ingredients", "cooking", "preview", "flavours", "library"] as Phase[]).map((phase) => {
               const hasDraft = !!(book.generatedStory || draftStory);
               const isDisabled =
@@ -200,7 +201,7 @@ export default function BookEditor() {
                   key={phase}
                   onClick={() => { if (!isDisabled) setCurrentPhase(phase); }}
                   disabled={isDisabled}
-                  className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 ${
+                  className={`px-3 py-2 rounded-full transition-all duration-300 font-medium text-xs sm:text-sm whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1 shrink-0 ${
                     isFlavours
                       ? isActive
                         ? "bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg scale-105"
@@ -210,23 +211,24 @@ export default function BookEditor() {
                         : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {isFlavours && <Flame className="w-3.5 h-3.5" />}
+                  {isFlavours && <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
                   {t[phase]}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <LanguageSwitcher />
             <Button variant="outline" onClick={handleExportPDF} size="sm">
-              <Download className="me-2 h-4 w-4" /> PDF
+              <Download className="h-4 w-4" />
+              <span className="hidden sm:inline ms-2">PDF</span>
             </Button>
           </div>
         </div>
       </nav>
 
-      <div className="max-w-5xl mx-auto px-8 pt-10">
+      <div className="max-w-5xl mx-auto px-4 md:px-8 pt-10">
         {/* Phase 1: Ingredients */}
         {currentPhase === "ingredients" && (
           <div className="space-y-6 animate-in fade-in duration-300">
