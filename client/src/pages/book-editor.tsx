@@ -35,17 +35,20 @@ function PillPager({
   onSelect: (id: string) => void;
 }) {
   return (
-    <select
-      value={selectedId}
-      onChange={(e) => onSelect(e.target.value)}
-      className="w-full px-4 py-2.5 rounded-full border border-border bg-background text-foreground text-sm font-medium appearance-none cursor-pointer"
-    >
-      {items.map(item => (
-        <option key={item.id} value={item.id}>
-          {item.title}
-        </option>
-      ))}
-    </select>
+    <div className="relative">
+      <select
+        value={selectedId}
+        onChange={(e) => onSelect(e.target.value)}
+        className="w-full px-4 py-2.5 pe-10 rounded-full border border-border bg-background text-foreground text-sm font-medium appearance-none cursor-pointer"
+      >
+        {items.map(item => (
+          <option key={item.id} value={item.id}>
+            {item.title}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute top-1/2 end-3 -translate-y-1/2 w-4 h-4 text-foreground" />
+    </div>
   );
 }
 
