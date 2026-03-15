@@ -268,7 +268,7 @@ export default function BookEditor() {
                   ))}
                 </select>
                 {/* Desktop: scrollable pills */}
-                <div className="hidden md:flex -mx-6 px-6 gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                <div className="hidden md:flex flex-nowrap gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                   {t.ingredients_data.map((ingredient) => {
                     const isSelected = selectedCategory === ingredient.id;
                     return (
