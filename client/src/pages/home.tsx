@@ -205,30 +205,30 @@ export default function Home() {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t.howSubtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="relative">
-              <div className="bg-gradient-to-br from-primary/10 to-transparent rounded-2xl p-8 border border-primary/20 shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <div className="relative flex">
+              <div className="bg-gradient-to-br from-primary/10 to-transparent rounded-2xl p-8 border border-primary/20 shadow-sm flex-1">
                 <div className="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-semibold text-lg mb-4">1</div>
                 <h3 className="text-2xl font-serif font-semibold mb-3">{t.phase1Title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{t.phase1Desc}</p>
               </div>
             </div>
-            <div className="relative">
-              <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+            <div className="relative flex">
+              <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow flex-1">
                 <div className="w-12 h-12 bg-primary/20 text-primary rounded-full flex items-center justify-center font-semibold text-lg mb-4">2</div>
                 <h3 className="text-2xl font-serif font-semibold mb-3">{t.phase2Title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{t.phase2Desc}</p>
               </div>
             </div>
-            <div className="relative">
-              <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+            <div className="relative flex">
+              <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow flex-1">
                 <div className="w-12 h-12 bg-primary/20 text-primary rounded-full flex items-center justify-center font-semibold text-lg mb-4">3</div>
                 <h3 className="text-2xl font-serif font-semibold mb-3">{t.phase3Title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{t.phase3Desc}</p>
               </div>
             </div>
-            <div className="relative">
-              <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+            <div className="relative flex">
+              <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow flex-1">
                 <div className="w-12 h-12 bg-primary/20 text-primary rounded-full flex items-center justify-center font-semibold text-lg mb-4">4</div>
                 <h3 className="text-2xl font-serif font-semibold mb-3">{t.phase4Title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{t.phase4Desc}</p>
