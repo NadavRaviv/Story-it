@@ -1,8 +1,9 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, ChevronDown, Loader2, Flame } from "lucide-react";
+import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, ChevronDown, Loader2, Flame, Share2, Mail, Link2, Check } from "lucide-react";
+import { SiWhatsapp, SiX, SiFacebook, SiBluesky } from "react-icons/si";
 import logoSrc from "@assets/Story_it_logo_corner_1773503454084.jpg";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useCreateBook } from "@/hooks/use-books";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -35,6 +36,64 @@ export default function Home() {
     );
   };
 
+  const [showShare, setShowShare] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const shareRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (shareRef.current && !shareRef.current.contains(e.target as Node)) {
+        setShowShare(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  const siteUrl = "https://story-it.app";
+  const shareText = encodeURIComponent("Check out Story It — an AI-powered story writing tool!");
+  const shareUrl = encodeURIComponent(siteUrl);
+
+  const shareOptions = [
+    {
+      label: "WhatsApp",
+      icon: <SiWhatsapp className="w-4 h-4" />,
+      color: "text-[#25D366]",
+      href: `https://wa.me/?text=${shareText}%20${shareUrl}`,
+    },
+    {
+      label: "Email",
+      icon: <Mail className="w-4 h-4" />,
+      color: "text-muted-foreground",
+      href: `mailto:?subject=Check out Story It&body=${shareText}%20${siteUrl}`,
+    },
+    {
+      label: "X",
+      icon: <SiX className="w-4 h-4" />,
+      color: "text-foreground",
+      href: `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`,
+    },
+    {
+      label: "Facebook",
+      icon: <SiFacebook className="w-4 h-4" />,
+      color: "text-[#1877F2]",
+      href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
+    },
+    {
+      label: "Bluesky",
+      icon: <SiBluesky className="w-4 h-4" />,
+      color: "text-[#0085FF]",
+      href: `https://bsky.app/intent/compose?text=${shareText}%20${siteUrl}`,
+    },
+  ];
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(siteUrl).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background overflow-hidden">
       {/* Navigation */}
@@ -45,15 +104,52 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
+            {/* Desktop: Get Started */}
             <Button
               onClick={handleStartWriting}
               disabled={createBook.isPending}
               variant="default"
-              className="rounded-full"
+              className="hidden md:flex rounded-full"
             >
               {createBook.isPending ? <Loader2 className="animate-spin me-2 w-4 h-4" /> : null}
               {t.getStarted}
             </Button>
+            {/* Mobile: Share */}
+            <div ref={shareRef} className="relative md:hidden">
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-full gap-2"
+                onClick={() => setShowShare(v => !v)}
+              >
+                <Share2 className="w-4 h-4" />
+                Share
+              </Button>
+              {showShare && (
+                <div className="absolute end-0 top-full mt-2 w-52 bg-card border border-border rounded-2xl shadow-xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">
+                  {shareOptions.map(opt => (
+                    <a
+                      key={opt.label}
+                      href={opt.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setShowShare(false)}
+                      className="flex items-center gap-3 px-4 py-3 hover:bg-muted/60 transition-colors text-sm font-medium"
+                    >
+                      <span className={opt.color}>{opt.icon}</span>
+                      {opt.label}
+                    </a>
+                  ))}
+                  <button
+                    onClick={handleCopy}
+                    className="w-full flex items-center gap-3 px-4 py-3 hover:bg-muted/60 transition-colors text-sm font-medium border-t border-border"
+                  >
+                    {copied ? <Check className="w-4 h-4 text-green-500" /> : <Link2 className="w-4 h-4 text-muted-foreground" />}
+                    {copied ? "Copied!" : "Copy URL"}
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </nav>
