@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, Loader2, Flame, Share2, Mail, Link2, Check } from "lucide-react";
+import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, Loader2, Flame, Share2, Mail, Link2, Check, SlidersHorizontal } from "lucide-react";
 import { SiWhatsapp, SiX, SiFacebook, SiBluesky } from "react-icons/si";
 import logoSrc from "@assets/Story_it_logo_corner_1773503454084.jpg";
 import { useState, useRef, useEffect } from "react";
@@ -239,7 +239,7 @@ export default function Home() {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t.whySubtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
               <div className="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4">
                 <Brain className="w-6 h-6" />
@@ -262,6 +262,14 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-serif font-semibold mb-3">{t.benefit3Title}</h3>
               <p className="text-muted-foreground leading-relaxed">{t.benefit3Desc}</p>
+            </div>
+
+            <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4">
+                <SlidersHorizontal className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-serif font-semibold mb-3">{t.benefit4Title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{t.benefit4Desc}</p>
             </div>
           </div>
         </div>

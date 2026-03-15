@@ -32,6 +32,8 @@ export const translations = {
     benefit2Desc: "Capture every idea across categories. No more scattered notes. Everything stays organized in one place.",
     benefit3Title: "Generate Instantly",
     benefit3Desc: "AI weaves all your ideas into a cohesive first draft. Edit, refine, and make it yours.",
+    benefit4Title: "You're in Control",
+    benefit4Desc: "Unlike asking AI to 'write me a story' and getting something generic, Story It puts you in the driver's seat. You set the narrative direction, the tempo, the characters — the AI follows your lead, not the other way around.",
 
     // How it works
     howTitle: "How It Works",
@@ -304,6 +306,8 @@ export const translations = {
     benefit2Desc: "תעדו כל רעיון לפי קטגוריה. אין יותר פתקים מפוזרים — הכל מאורגן במקום אחד.",
     benefit3Title: "קבלו במיידית",
     benefit3Desc: "הבינה המלאכותית תתפור את כל הרעיונות שלכם לטיוטה ראשונה. ערכו, שפצו והפכו אותה לשלכם.",
+    benefit4Title: "אתם בשליטה",
+    benefit4Desc: "בשונה מלבקש מה-AI 'כתוב לי סיפור' ולקבל משהו גנרי, תופר סיפורים שם אתכם בהגה. אתם קובעים את כיוון הנרטיב, הקצב, הדמויות — ה-AI עוקב אחרי ההובלה שלכם, לא להיפך.",
 
     // How it works
     howTitle: "איך זה עובד",
