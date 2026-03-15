@@ -4,7 +4,7 @@ import { useBook, useUpdateBook, useGenerateStory } from "@/hooks/use-books";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Flame, Pencil, Check } from "lucide-react";
+import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, BookOpen, ChevronDown, Flame, Pencil, Check } from "lucide-react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Accordion, AccordionContent, AccordionItem } from "@/components/ui/accordion";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -25,60 +25,27 @@ const CATEGORY_IDS = [
 
 type CategoryId = typeof CATEGORY_IDS[number];
 
-const PAGE_SIZE = 5;
-
 function PillPager({
   items,
   selectedId,
   onSelect,
-  pillBg = "bg-background",
 }: {
   items: { id: string; title: string }[];
   selectedId: string;
   onSelect: (id: string) => void;
-  pillBg?: string;
 }) {
-  const totalPages = Math.ceil(items.length / PAGE_SIZE);
-  const [page, setPage] = useState(() =>
-    Math.floor(Math.max(0, items.findIndex(i => i.id === selectedId)) / PAGE_SIZE)
-  );
-  const visible = items.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
-
   return (
-    <div className="flex items-center gap-2">
-      <button
-        onClick={() => setPage(p => Math.max(0, p - 1))}
-        disabled={page === 0}
-        className="flex-shrink-0 w-8 h-8 rounded-full border border-border flex items-center justify-center transition-all disabled:opacity-30 hover:border-foreground/40 hover:shadow-sm"
-      >
-        <ChevronLeft className="w-4 h-4" />
-      </button>
-      <div className="flex gap-2 flex-1 min-w-0">
-        {visible.map(item => {
-          const isSelected = selectedId === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => onSelect(item.id)}
-              className={`flex-1 min-w-0 truncate px-3 py-1.5 rounded-full text-sm font-medium transition-all border ${
-                isSelected
-                  ? "bg-foreground text-background border-foreground shadow-md"
-                  : `${pillBg} text-foreground border-border hover:border-foreground/40 hover:shadow-sm`
-              }`}
-            >
-              {item.title}
-            </button>
-          );
-        })}
-      </div>
-      <button
-        onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}
-        disabled={page >= totalPages - 1}
-        className="flex-shrink-0 w-8 h-8 rounded-full border border-border flex items-center justify-center transition-all disabled:opacity-30 hover:border-foreground/40 hover:shadow-sm"
-      >
-        <ChevronRight className="w-4 h-4" />
-      </button>
-    </div>
+    <select
+      value={selectedId}
+      onChange={(e) => onSelect(e.target.value)}
+      className="w-full px-4 py-2.5 rounded-full border border-border bg-background text-foreground text-sm font-medium appearance-none cursor-pointer"
+    >
+      {items.map(item => (
+        <option key={item.id} value={item.id}>
+          {item.title}
+        </option>
+      ))}
+    </select>
   );
 }
 
@@ -277,7 +244,6 @@ export default function BookEditor() {
                 items={t.ingredients_data}
                 selectedId={selectedIngredient}
                 onSelect={setSelectedIngredient}
-                pillBg="bg-card"
               />
 
               {(() => {
@@ -300,26 +266,11 @@ export default function BookEditor() {
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{t.addNewIdea}</h3>
               <p className="text-sm text-muted-foreground">{t.addNewIdeaHint}</p>
               <div className="flex flex-col gap-4">
-                {/* Mobile: dropdown */}
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value as CategoryId)}
-                  className="md:hidden w-full px-4 py-2.5 rounded-full border border-border bg-background text-foreground text-sm font-medium appearance-none"
-                >
-                  {t.ingredients_data.map((ingredient) => (
-                    <option key={ingredient.id} value={ingredient.id}>
-                      {ingredient.title}
-                    </option>
-                  ))}
-                </select>
-                {/* Desktop: paginated pills */}
-                <div className="hidden md:block">
-                  <PillPager
-                    items={t.ingredients_data}
-                    selectedId={selectedCategory}
-                    onSelect={(id) => setSelectedCategory(id as CategoryId)}
-                  />
-                </div>
+                <PillPager
+                  items={t.ingredients_data}
+                  selectedId={selectedCategory}
+                  onSelect={(id) => setSelectedCategory(id as CategoryId)}
+                />
                 <Textarea
                   placeholder={t.ingredients_data.find(i => i.id === selectedCategory)?.example || t.typeIdeaPlaceholder}
                   value={newIdea}
