@@ -79,6 +79,11 @@ export const translations = {
         id: "6",
         question: "How do I export my story?",
         answer: "Story It lets you save your finalized draft as a PDF. You can do this from the Preview phase or your dashboard."
+      },
+      {
+        id: "7",
+        question: "Which AI model does Story It use?",
+        answer: "Story It uses GPT-5.2, OpenAI's latest model, to generate your story drafts. It's one of the most powerful language models available, ensuring high-quality, creative, and coherent narratives from your ideas."
       }
     ],
 
@@ -346,6 +351,11 @@ export const translations = {
         id: "6",
         question: "איך מייצאים את הסיפור?",
         answer: "תופר סיפורים מאפשר לשמור את הטיוטה הסופית כ-PDF. אפשר לעשות זאת משלב התצוגה המקדימה או מלוח הבקרה."
+      },
+      {
+        id: "7",
+        question: "איזה מודל AI מפעיל את תופר סיפורים?",
+        answer: "תופר סיפורים משתמש ב-GPT-5.2, המודל העדכני ביותר של OpenAI, ליצירת טיוטות הסיפור שלך. מדובר באחד ממודלי השפה החזקים ביותר הקיימים, המבטיח נרטיבים יצירתיים וקוהרנטיים באיכות גבוהה מהרעיונות שלך."
       }
     ],
 
