@@ -19,7 +19,7 @@ export default function Home() {
       { title: "Untitled Masterpiece" },
       {
         onSuccess: (newBook) => {
-          setLocation(`/books/${newBook.id}`);
+          setLocation(`/books/${newBook.id}?phase=cooking`);
         },
       }
     );
