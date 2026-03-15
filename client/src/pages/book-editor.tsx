@@ -159,9 +159,11 @@ export default function BookEditor() {
 
           <div className="flex items-center gap-2 bg-muted/30 p-1 rounded-full">
             {(["ingredients", "cooking", "preview", "flavours", "library"] as Phase[]).map((phase) => {
-              const needsDraft = phase === "preview" || phase === "flavours" || phase === "library";
               const hasDraft = !!(book.generatedStory || draftStory);
-              const isDisabled = needsDraft && !hasDraft;
+              const isDisabled =
+                phase === "library" ? !book.generatedStory :
+                (phase === "preview" || phase === "flavours") ? !hasDraft :
+                false;
               const isFlavours = phase === "flavours";
               const isActive = currentPhase === phase;
               return (
