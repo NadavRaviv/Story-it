@@ -114,8 +114,8 @@ export default function Home() {
               {createBook.isPending ? <Loader2 className="animate-spin me-2 w-4 h-4" /> : null}
               {t.getStarted}
             </Button>
-            {/* Mobile: Share */}
-            <div ref={shareRef} className="relative md:hidden">
+            {/* Share */}
+            <div ref={shareRef} className="relative">
               <Button
                 variant="outline"
                 size="sm"
