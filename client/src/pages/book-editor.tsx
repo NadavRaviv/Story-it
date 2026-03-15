@@ -4,7 +4,7 @@ import { useBook, useUpdateBook, useGenerateStory } from "@/hooks/use-books";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, BookOpen, ChevronDown, Flame } from "lucide-react";
+import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, BookOpen, ChevronDown, Flame, Pencil, Check } from "lucide-react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Accordion, AccordionContent, AccordionItem } from "@/components/ui/accordion";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -50,6 +50,8 @@ export default function BookEditor() {
   const [toneValue, setToneValue] = useState([50]);
   const [paceValue, setPaceValue] = useState([50]);
   const [endingValue, setEndingValue] = useState([50]);
+  const [editingStoryTitle, setEditingStoryTitle] = useState(false);
+  const [localStoryTitle, setLocalStoryTitle] = useState("");
 
   const titleInitialized = useRef(false);
   if (book && !titleInitialized.current) {
@@ -495,7 +497,40 @@ export default function BookEditor() {
                 <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm">
                   <div className="flex justify-between items-start mb-6">
                     <div>
-                      <h3 className="text-2xl font-serif font-semibold mb-2">{t.firstDraft}</h3>
+                      {editingStoryTitle ? (
+                        <div className="flex items-center gap-2 mb-2">
+                          <input
+                            autoFocus
+                            value={localStoryTitle}
+                            onChange={e => setLocalStoryTitle(e.target.value)}
+                            onKeyDown={e => {
+                              if (e.key === "Enter") {
+                                updateBook.mutate({ id: bookId, storyTitle: localStoryTitle });
+                                setEditingStoryTitle(false);
+                              }
+                              if (e.key === "Escape") setEditingStoryTitle(false);
+                            }}
+                            onBlur={() => {
+                              updateBook.mutate({ id: bookId, storyTitle: localStoryTitle });
+                              setEditingStoryTitle(false);
+                            }}
+                            className="text-2xl font-semibold bg-transparent border-b-2 border-primary outline-none w-full"
+                          />
+                          <button onClick={() => { updateBook.mutate({ id: bookId, storyTitle: localStoryTitle }); setEditingStoryTitle(false); }}>
+                            <Check className="w-5 h-5 text-primary" />
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2 mb-2">
+                          <h3 className="text-2xl font-semibold">{book.storyTitle || t.firstDraft}</h3>
+                          <button
+                            onClick={() => { setLocalStoryTitle(book.storyTitle || ""); setEditingStoryTitle(true); }}
+                            className="text-muted-foreground hover:text-foreground transition-colors"
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </button>
+                        </div>
+                      )}
                       <div className="flex gap-6 text-sm text-muted-foreground">
                         <span className="flex items-center gap-2">📅 {formatDate(book.createdAt)}</span>
                         <span className="flex items-center gap-2">📝 {getWordCount(book.generatedStory)} {t.wordCount.toLowerCase()}</span>

@@ -5,6 +5,7 @@ import { z } from "zod";
 export const books = pgTable("books", {
   id: serial("id").primaryKey(),
   title: text("title").notNull().default("Untitled Book"),
+  storyTitle: text("story_title").default(""),
   generatedStory: text("generated_story").default(""),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

@@ -135,8 +135,21 @@ Please write the complete storyline now. Format it nicely with markdown.`;
 
       const story = aiResponse.choices[0]?.message?.content || "";
 
-      // Save the generated story back to the book
-      const updatedBook = await storage.updateBook(id, { generatedStory: story });
+      // Generate a short title from the story
+      let storyTitle = "";
+      try {
+        const titleResponse = await openai.chat.completions.create({
+          model: "gpt-5.2",
+          messages: [{ role: "user", content: `Create a short, compelling story title (3-7 words max) for this story. Return only the title, nothing else:\n\n${story.slice(0, 800)}` }],
+          max_completion_tokens: 30,
+        });
+        storyTitle = titleResponse.choices[0]?.message?.content?.trim().replace(/^["']+|["']+$/g, "") || "";
+      } catch (e) {
+        // title generation is non-critical, continue without it
+      }
+
+      // Save the generated story and title back to the book
+      const updatedBook = await storage.updateBook(id, { generatedStory: story, storyTitle });
       
       res.json(updatedBook);
     } catch (error) {
