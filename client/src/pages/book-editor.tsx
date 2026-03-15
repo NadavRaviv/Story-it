@@ -255,7 +255,20 @@ export default function BookEditor() {
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{t.addNewIdea}</h3>
               <p className="text-sm text-muted-foreground">{t.addNewIdeaHint}</p>
               <div className="flex flex-col gap-4">
-                <div className="-mx-6 px-6 flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                {/* Mobile: dropdown */}
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value as CategoryId)}
+                  className="md:hidden w-full px-4 py-2.5 rounded-full border border-border bg-background text-foreground text-sm font-medium appearance-none"
+                >
+                  {t.ingredients_data.map((ingredient) => (
+                    <option key={ingredient.id} value={ingredient.id}>
+                      {ingredient.title}
+                    </option>
+                  ))}
+                </select>
+                {/* Desktop: scrollable pills */}
+                <div className="hidden md:flex -mx-6 px-6 gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                   {t.ingredients_data.map((ingredient) => {
                     const isSelected = selectedCategory === ingredient.id;
                     return (
