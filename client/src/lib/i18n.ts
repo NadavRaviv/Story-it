@@ -396,7 +396,7 @@ export const translations = {
     addNewIdea: "הוסיפו רעיון חדש",
     addNewIdeaHint: "אל תשכחו לתייג את הרעיון — לפני הוספה.",
     typeIdeaPlaceholder: "הקלד את הרעיון שלך כאן...",
-    submitIdea: "הוסף רעיון",
+    submitIdea: "הוסיפו רעיון",
     noIdeasYet: "אין רעיונות עדיין.",
     wordCount: "מספר מילים",
     wordCountLabel: "בחרו את כמות המילים",
