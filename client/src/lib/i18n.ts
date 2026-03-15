@@ -33,7 +33,7 @@ export const translations = {
     benefit3Title: "Generate Instantly",
     benefit3Desc: "AI weaves all your ideas into a cohesive first draft. Edit, refine, and make it yours.",
     benefit4Title: "You're in Control",
-    benefit4Desc: "You set the narrative, the tempo, and the characters. The AI follows your lead — not the other way around.",
+    benefit4Desc: "You set the narrative, the tempo, and the characters. The AI follows your lead — no random creative anymore.",
 
     // How it works
     howTitle: "How It Works",
