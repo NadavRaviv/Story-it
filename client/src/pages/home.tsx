@@ -113,7 +113,7 @@ export default function Home() {
                 onClick={() => setShowShare(v => !v)}
               >
                 <Share2 className="w-4 h-4" />
-                Share
+                {t.shareButton}
               </Button>
               {showShare && (
                 <div className="absolute end-0 top-full mt-2 w-52 bg-card border border-border rounded-2xl shadow-xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">

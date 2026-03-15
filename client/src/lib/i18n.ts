@@ -14,6 +14,7 @@ export const translations = {
 
     // Home page
     heroBadge: "AI-Powered Writing Assistant",
+    shareButton: "Share",
     heroTitle1: "Need some help crafting",
     heroTitle2: "a story?",
     heroSubtitle: "Gather your scattered ideas across plot, characters, dialogue, and more. Let AI intelligently weave them into a compelling narrative that brings your vision to life.",
@@ -280,6 +281,7 @@ export const translations = {
 
     // Home page
     heroBadge: "עוזר כתיבה מבוסס בינה מלאכותית",
+    shareButton: "שתפו אחרים",
     heroTitle1: "צריכים עזרה לתפור סיפור?",
     heroTitle2: "",
     heroSubtitle: "תארגנו את כל הרעיונות המפוזרים שלכם על עלילה, דמויות, דיאלוג ועוד.\nתנו ל-AI לתפור אותם לנרטיב מרתק שמביא את החזון שלכם לחיים.",
