@@ -4,7 +4,7 @@ import { useBook, useUpdateBook, useGenerateStory } from "@/hooks/use-books";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, BookOpen, ChevronDown, Flame, Pencil, Check } from "lucide-react";
+import { ArrowLeft, Sparkles, Download, Loader2, Plus, Trash2, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Flame, Pencil, Check } from "lucide-react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Accordion, AccordionContent, AccordionItem } from "@/components/ui/accordion";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -24,6 +24,63 @@ const CATEGORY_IDS = [
 ] as const;
 
 type CategoryId = typeof CATEGORY_IDS[number];
+
+const PAGE_SIZE = 5;
+
+function PillPager({
+  items,
+  selectedId,
+  onSelect,
+  pillBg = "bg-background",
+}: {
+  items: { id: string; title: string }[];
+  selectedId: string;
+  onSelect: (id: string) => void;
+  pillBg?: string;
+}) {
+  const totalPages = Math.ceil(items.length / PAGE_SIZE);
+  const [page, setPage] = useState(() =>
+    Math.floor(Math.max(0, items.findIndex(i => i.id === selectedId)) / PAGE_SIZE)
+  );
+  const visible = items.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+
+  return (
+    <div className="flex items-center gap-2">
+      <button
+        onClick={() => setPage(p => Math.max(0, p - 1))}
+        disabled={page === 0}
+        className="flex-shrink-0 w-8 h-8 rounded-full border border-border flex items-center justify-center transition-all disabled:opacity-30 hover:border-foreground/40 hover:shadow-sm"
+      >
+        <ChevronLeft className="w-4 h-4" />
+      </button>
+      <div className="flex gap-2 flex-1 min-w-0">
+        {visible.map(item => {
+          const isSelected = selectedId === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => onSelect(item.id)}
+              className={`flex-1 min-w-0 truncate px-3 py-1.5 rounded-full text-sm font-medium transition-all border ${
+                isSelected
+                  ? "bg-foreground text-background border-foreground shadow-md"
+                  : `${pillBg} text-foreground border-border hover:border-foreground/40 hover:shadow-sm`
+              }`}
+            >
+              {item.title}
+            </button>
+          );
+        })}
+      </div>
+      <button
+        onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}
+        disabled={page >= totalPages - 1}
+        className="flex-shrink-0 w-8 h-8 rounded-full border border-border flex items-center justify-center transition-all disabled:opacity-30 hover:border-foreground/40 hover:shadow-sm"
+      >
+        <ChevronRight className="w-4 h-4" />
+      </button>
+    </div>
+  );
+}
 
 export default function BookEditor() {
   const [, params] = useRoute("/books/:id");
@@ -216,24 +273,12 @@ export default function BookEditor() {
             </Button>
 
             <div className="mt-8 space-y-6">
-              <div className="-mx-8 px-8 flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-                {t.ingredients_data.map((ingredient) => {
-                  const isSelected = selectedIngredient === ingredient.id;
-                  return (
-                    <button
-                      key={ingredient.id}
-                      onClick={() => setSelectedIngredient(ingredient.id)}
-                      className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all border ${
-                        isSelected
-                          ? "bg-foreground text-background border-foreground shadow-md"
-                          : "bg-card text-foreground border-border hover:border-foreground/40 hover:shadow-sm"
-                      }`}
-                    >
-                      {ingredient.title}
-                    </button>
-                  );
-                })}
-              </div>
+              <PillPager
+                items={t.ingredients_data}
+                selectedId={selectedIngredient}
+                onSelect={setSelectedIngredient}
+                pillBg="bg-card"
+              />
 
               {(() => {
                 const active = t.ingredients_data.find(i => i.id === selectedIngredient);
@@ -267,24 +312,13 @@ export default function BookEditor() {
                     </option>
                   ))}
                 </select>
-                {/* Desktop: scrollable pills */}
-                <div className="hidden md:flex flex-nowrap gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-                  {t.ingredients_data.map((ingredient) => {
-                    const isSelected = selectedCategory === ingredient.id;
-                    return (
-                      <button
-                        key={ingredient.id}
-                        onClick={() => setSelectedCategory(ingredient.id as CategoryId)}
-                        className={`flex-shrink-0 px-3 py-1.5 rounded-full text-sm font-medium transition-all border ${
-                          isSelected
-                            ? "bg-foreground text-background border-foreground shadow-md"
-                            : "bg-background text-foreground border-border hover:border-foreground/40 hover:shadow-sm"
-                        }`}
-                      >
-                        {ingredient.title}
-                      </button>
-                    );
-                  })}
+                {/* Desktop: paginated pills */}
+                <div className="hidden md:block">
+                  <PillPager
+                    items={t.ingredients_data}
+                    selectedId={selectedCategory}
+                    onSelect={(id) => setSelectedCategory(id as CategoryId)}
+                  />
                 </div>
                 <Textarea
                   placeholder={t.ingredients_data.find(i => i.id === selectedCategory)?.example || t.typeIdeaPlaceholder}
