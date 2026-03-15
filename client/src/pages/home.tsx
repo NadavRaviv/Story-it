@@ -186,44 +186,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="py-20 px-6 bg-muted/30">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-serif font-bold mb-4">{t.whyTitle}</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t.whySubtitle}</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4">
-                <Brain className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-serif font-semibold mb-3">{t.benefit1Title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{t.benefit1Desc}</p>
-            </div>
-
-            <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4">
-                <Lightbulb className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-serif font-semibold mb-3">{t.benefit2Title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{t.benefit2Desc}</p>
-            </div>
-
-            <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4">
-                <Zap className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-serif font-semibold mb-3">{t.benefit3Title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{t.benefit3Desc}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 4-Step Workflow Section */}
-      <section className="py-20 px-6">
+      <section className="py-20 px-6 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-serif font-bold mb-4">{t.howTitle}</h2>
@@ -263,6 +227,42 @@ export default function Home() {
 
           <div className="mt-12 text-center">
             <p className="text-muted-foreground mb-6">{t.howFooter}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits Section */}
+      <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-serif font-bold mb-4">{t.whyTitle}</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t.whySubtitle}</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4">
+                <Brain className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-serif font-semibold mb-3">{t.benefit1Title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{t.benefit1Desc}</p>
+            </div>
+
+            <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4">
+                <Lightbulb className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-serif font-semibold mb-3">{t.benefit2Title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{t.benefit2Desc}</p>
+            </div>
+
+            <div className="bg-card rounded-2xl p-8 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4">
+                <Zap className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-serif font-semibold mb-3">{t.benefit3Title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{t.benefit3Desc}</p>
+            </div>
           </div>
         </div>
       </section>
