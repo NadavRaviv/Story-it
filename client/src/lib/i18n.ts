@@ -393,7 +393,7 @@ export const translations = {
     letsStartCooking: "בואו נתחיל לבשל!",
 
     // Cooking phase
-    addNewIdea: "הוסף רעיון חדש",
+    addNewIdea: "הוסיפו רעיון חדש",
     addNewIdeaHint: "אל תשכח לתייג את הרעיון — לפני הוספה.",
     typeIdeaPlaceholder: "הקלד את הרעיון שלך כאן...",
     submitIdea: "הוסף רעיון",
