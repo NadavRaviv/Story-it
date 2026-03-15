@@ -179,6 +179,7 @@ export default function Home() {
               size="lg"
               className="rounded-full text-lg px-8 bg-white text-foreground border-white hover:bg-white/90 hover:text-foreground"
             >
+              <Lightbulb className="w-5 h-5 me-2" />
               {t.learnMore}
             </Button>
           </div>
