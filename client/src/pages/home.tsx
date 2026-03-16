@@ -154,7 +154,6 @@ export default function Home() {
           </div>
         </div>
       </nav>
-
       {/* Hero Section */}
       <section className="pt-[140px] pb-20 px-6">
         <div className="max-w-4xl mx-auto text-center space-y-8">
@@ -203,13 +202,10 @@ export default function Home() {
               className="rounded-full text-base px-10 gap-3 border-0"
               style={{ background: "#3b82f6", color: "#ffffff" }}
               data-testid="button-kids-mode"
-            >
-              Let your kid craft a bedtime story tonight
-            </Button>
+            >Let your kid... craft a bedtime story tonight!</Button>
           </div>
         </div>
       </section>
-
       {/* 4-Step Workflow Section */}
       <section className="py-20 px-6 bg-muted/30">
         <div className="max-w-6xl mx-auto">
@@ -254,7 +250,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Benefits Section */}
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
@@ -298,7 +293,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* FAQ Section */}
       <section id="faq-section" className="py-20 px-6 bg-muted/30">
         <div className="max-w-3xl mx-auto">
@@ -325,7 +319,6 @@ export default function Home() {
           </Accordion>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto">
@@ -344,7 +337,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Footer */}
       <footer className="border-t border-border/50 py-4 px-6">
         <div className="max-w-6xl mx-auto text-center text-muted-foreground">
