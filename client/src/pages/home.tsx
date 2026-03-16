@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, Loader2, Flame, Share2, Mail, Link2, Check, SlidersHorizontal } from "lucide-react";
+import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, Loader2, Flame, Share2, Mail, Link2, Check, SlidersHorizontal, Moon } from "lucide-react";
 import { SiWhatsapp, SiX, SiFacebook, SiBluesky } from "react-icons/si";
 import logoSrc from "@assets/Story_it_logo_corner_1773503454084.jpg";
 import { useState, useRef, useEffect } from "react";
@@ -200,7 +200,7 @@ export default function Home() {
               size="lg"
               className="rounded-full text-base px-10 gap-3 bg-blue-500 text-white hover:bg-blue-600 border-0"
               data-testid="button-kids-mode"
-            >{t.kidsButton}</Button>
+            ><Moon className="w-5 h-5" />{t.kidsButton}</Button>
           </div>
         </div>
       </section>
