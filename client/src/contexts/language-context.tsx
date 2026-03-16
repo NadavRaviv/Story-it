@@ -13,7 +13,7 @@ const LanguageContext = createContext<LanguageContextType | null>(null);
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
     const stored = localStorage.getItem("sw-language");
-    return (stored === "he" || stored === "en") ? stored : "en";
+    return (stored === "he" || stored === "en" || stored === "fr") ? stored : "en";
   });
 
   const isRTL = language === "he";

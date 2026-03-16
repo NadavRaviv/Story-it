@@ -11,6 +11,7 @@ export function LanguageSwitcher() {
   const langs: { code: Language; label: string }[] = [
     { code: "en", label: "English" },
     { code: "he", label: "עברית" },
+    { code: "fr", label: "Français" },
   ];
 
   useEffect(() => {
@@ -31,7 +32,7 @@ export function LanguageSwitcher() {
         aria-label={t.language}
       >
         <Globe className="w-4 h-4" />
-        <span className="font-medium">{language === "en" ? "EN" : "HE"}</span>
+        <span className="font-medium">{language === "en" ? "EN" : language === "he" ? "HE" : "FR"}</span>
       </button>
 
       {open && (

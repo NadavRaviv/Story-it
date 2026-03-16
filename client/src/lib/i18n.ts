@@ -1,4 +1,4 @@
-export type Language = "en" | "he";
+export type Language = "en" | "he" | "fr";
 
 export const translations = {
   en: {
@@ -306,7 +306,7 @@ export const translations = {
 
     // Language picker
     language: "Language",
-    languages: { en: "English", he: "עברית" },
+    languages: { en: "English", he: "עברית", fr: "Français" },
   },
 
   he: {
@@ -614,7 +614,315 @@ export const translations = {
 
     // Language picker
     language: "שפה",
-    languages: { en: "English", he: "עברית" },
+    languages: { en: "English", he: "עברית", fr: "Français" },
+  },
+
+  fr: {
+    // App name
+    appName: "Story It",
+    appTagline: "L'écriture assistée par IA pour les conteurs modernes",
+    footerCredit: "Créé par Nadav Raviv © 2026",
+
+    // Nav
+    getStarted: "Commencer",
+    backToHome: "Retour à l'accueil",
+    back: "Retour",
+
+    // Home page
+    heroBadge: "Assistant d'écriture IA",
+    shareButton: "Partager",
+    heroTitle1: "Besoin d'aide pour écrire",
+    heroTitle2: "une histoire ?",
+    heroSubtitle: "Rassemblez vos idées éparses sur l'intrigue, les personnages, les dialogues et plus encore. Laissez l'IA les tisser en un récit captivant qui donne vie à votre vision.",
+    startWriting: "Commencer",
+    learnMore: "En savoir plus",
+    kidsButton: "Laissez votre enfant créer une histoire du soir !",
+    kidsBack: "Retour",
+    kidsNavTitle: "Créateur d'histoire du soir",
+    kidsHeroTitle: "Chaque soir, vous lisez une histoire.",
+    kidsHeroSubtitle1: "Ce soir, vous en",
+    kidsHeroCreate: "créez",
+    kidsHeroSubtitle2: "une ! ✨",
+    kidsFormSubtitle: "Répondez à 3 questions amusantes et l'IA créera votre propre histoire du soir !",
+    kidsHeroLabel: "🦸 Qui est votre héros ?",
+    kidsHeroExample: 'ex. "Un brave petit lapin nommé Luna"',
+    kidsHeroPlaceholder: "Décrivez votre héros...",
+    kidsSettingLabel: "🏰 Où se passe l'histoire ?",
+    kidsSettingExample: 'ex. "Une forêt magique où les arbres peuvent parler"',
+    kidsSettingPlaceholder: "Décrivez l'endroit magique...",
+    kidsAdventureLabel: "⚡ Quelle est l'aventure ?",
+    kidsAdventureExample: 'ex. "Luna doit trouver l\'arc-en-ciel disparu avant le lever du soleil"',
+    kidsAdventurePlaceholder: "Que se passe-t-il dans l'histoire ?",
+    kidsMagicalFriendLabel: "✨ Un ami magique ?",
+    kidsMagicalFriendOptional: "(facultatif)",
+    kidsMagicalFriendExample: 'ex. "Un vieux hibou sage nommé Olivier"',
+    kidsMagicalFriendPlaceholder: "Une créature spéciale ou un ami ?",
+    kidsGenerateBtn: "Créer mon histoire du soir ! 🌙",
+    kidsWordCountNote: "📖 L'histoire fera environ 200 mots — parfait pour le coucher !",
+    kidsGeneratingTitle: "La magie est en train de se passer...",
+    kidsGeneratingSubtitle: "L'IA tisse votre histoire du soir ! ✨",
+    kidsStoryTitle: "Votre histoire du soir",
+    kidsAudioLoading: "Préparation de l'audio...",
+    kidsAudioStop: "Arrêter la lecture",
+    kidsAudioPlay: "Lire à voix haute",
+    kidsAudioPlayAgain: "Rejouer",
+    kidsAudioNote: "🎙️ L'IA lira votre histoire d'une voix douce et apaisante",
+    kidsNewStory: "Créer une nouvelle histoire",
+    kidsError: "Oups ! Quelque chose s'est mal passé. Réessayez !",
+    kidsAudioError: "Impossible de charger l'audio. Veuillez réessayer.",
+    wantToAddFlavor: "Envie d'ajouter du piquant ?",
+    getStartedNow: "Commencer maintenant",
+
+    // Benefits
+    whyTitle: "Pourquoi Story It ?",
+    whySubtitle: "Tout ce dont vous avez besoin pour transformer vos idées en ébauches finalisées",
+    benefit1Title: "Apprenez l'art du récit",
+    benefit1Desc: "Explorez 10 ingrédients essentiels avec des explications détaillées. Comprenez le rythme, le dialogue, le conflit, le symbolisme et bien plus.",
+    benefit2Title: "Organisez vos idées",
+    benefit2Desc: "Capturez chaque idée par catégorie. Plus de notes éparpillées. Tout reste organisé au même endroit.",
+    benefit3Title: "Générez instantanément",
+    benefit3Desc: "L'IA tisse toutes vos idées en une première ébauche cohérente. Modifiez, affinez et faites-en votre œuvre.",
+    benefit4Title: "Vous gardez le contrôle",
+    benefit4Desc: "C'est vous qui définissez le récit, le tempo et les personnages. L'IA suit votre direction — plus de créativité aléatoire.",
+
+    // How it works
+    howTitle: "Comment ça marche",
+    howSubtitle: "Quatre étapes simples pour transformer vos idées en ébauche finalisée",
+    phase1Title: "📚 Ingrédients",
+    phase1Desc: "Explorez 10 ingrédients narratifs avec des guides détaillés. Apprenez le rythme, le dialogue, le conflit et plus encore.",
+    phase2Title: "🍳 Cuisson",
+    phase2Desc: "Ajoutez vos idées à chaque catégorie. Organisez vos pensées sur l'intrigue, les personnages, les dialogues et tout le reste. Puis générez votre histoire.",
+    phase3Title: "🔥 Épices",
+    phase3Desc: "Affinez l'ambiance, le rythme et la fin de votre ébauche IA à l'aide de curseurs. Regénérez jusqu'à ce que ça vous convienne parfaitement.",
+    phase4Title: "👀 Aperçu",
+    phase4Desc: "Consultez l'ébauche IA. Modifiez-la pour correspondre à votre vision. Sauvegardez comme première ébauche et exportez en PDF.",
+    howFooter: "Passez d'une étape à l'autre à tout moment. Générez plusieurs ébauches. Votre contrôle créatif, assisté par l'IA.",
+
+    // FAQ
+    faqTitle: "Questions fréquentes",
+    faqSubtitle: "Tout ce que vous devez savoir sur Story It",
+    faqs: [
+      {
+        id: "1",
+        question: "Qu'est-ce que Story It ?",
+        answer: "Story It est un assistant d'écriture basé sur l'IA qui vous aide à organiser vos idées d'histoire et à les tisser en un récit cohérent. Au lieu de gérer des notes éparpillées, vous rassemblez des idées selon différents ingrédients narratifs (intrigue, personnages, dialogues, construction du monde, etc.), et l'IA crée une ébauche qui réunit tout."
+      },
+      {
+        id: "2",
+        question: "Comment fonctionne le processus en 3 étapes ?",
+        answer: "Étape 1 (Ingrédients) : Apprenez les 10 éléments essentiels du récit. Étape 2 (Cuisson) : Ajoutez vos idées à chaque catégorie. Étape 3 (Aperçu) : Consultez l'ébauche générée par l'IA, modifiez-la et sauvegardez-la comme première ébauche. Vous pouvez naviguer entre les étapes à tout moment pour affiner votre histoire."
+      },
+      {
+        id: "3",
+        question: "Puis-je modifier l'histoire générée par l'IA ?",
+        answer: "Absolument ! L'ébauche IA n'est qu'un point de départ. Dans la phase Aperçu, vous pouvez réécrire n'importe quelle partie de l'histoire. Faites-en la vôtre avant de sauvegarder."
+      },
+      {
+        id: "4",
+        question: "Quels ingrédients narratifs sont inclus ?",
+        answer: "Story It vous guide à travers 10 ingrédients essentiels : Rythme, Dialogue, Conflit, Construction du monde, Point de vue, Symbolisme, Thème, Détails sensoriels, Tension & Enjeux, et Arc du personnage. Chacun a des explications détaillées pour vous aider à créer des histoires plus riches."
+      },
+      {
+        id: "5",
+        question: "Puis-je générer plusieurs ébauches ?",
+        answer: "Oui ! Après avoir sauvegardé votre première ébauche, vous pouvez retourner à la phase Cuisson, ajouter plus d'idées, ajuster le nombre de mots et générer une nouvelle ébauche. Vous pouvez créer autant de versions que vous le souhaitez."
+      },
+      {
+        id: "6",
+        question: "Comment exporter mon histoire ?",
+        answer: "Story It vous permet de sauvegarder votre ébauche finalisée en PDF. Vous pouvez le faire depuis la phase Aperçu ou votre tableau de bord."
+      },
+      {
+        id: "7",
+        question: "Quel modèle IA utilise Story It ?",
+        answer: "Story It utilise GPT-5.2, le dernier modèle d'OpenAI, pour générer vos ébauches. C'est l'un des modèles de langage les plus puissants disponibles, garantissant des récits créatifs, de haute qualité et cohérents à partir de vos idées."
+      }
+    ],
+
+    // CTA
+    ctaTitle: "Prêt à cuisiner votre histoire ?",
+    ctaSubtitle: "Commencez avec le processus en 3 étapes. Rassemblez vos idées, laissez l'IA les tisser ensemble, et affinez votre chef-d'œuvre.",
+
+    // Dashboard
+    yourDrafts: "Vos ébauches",
+    dashboardSubtitle: "Créez une nouvelle ébauche et utilisez le processus en 3 étapes pour tisser vos idées en une histoire complète.",
+    startNewStory: "Commencer une nouvelle histoire",
+    noStoriesTitle: "Aucune histoire pour l'instant",
+    noStoriesDesc: "Chaque grand chef-d'œuvre commence par une seule idée. Créez votre premier livre pour commencer.",
+    writeFirstIdea: "Écrivez votre première idée",
+    storyReady: "Histoire prête",
+    deleteStoryTitle: "Supprimer cette histoire ?",
+    deleteStoryDesc: "Cela supprimera définitivement \"{title}\" ainsi que toutes ses notes et histoires générées associées. Cette action est irréversible.",
+    cancel: "Annuler",
+    delete: "Supprimer",
+
+    // Book Editor phases
+    ingredients: "Ingrédients",
+    cooking: "Cuisson",
+    preview: "Aperçu",
+    flavours: "Épices",
+    library: "Bibliothèque",
+
+    // Ingredients phase
+    ingredientsGuideTitle: "Guide des ingrédients",
+    ingredientsGuideSubtitle: "Apprenez les 10 ingrédients essentiels d'un bon récit. Cliquez sur « ! » pour en savoir plus sur chacun.",
+    letsStartCooking: "Commençons la cuisson !",
+
+    // Cooking phase
+    addNewIdea: "Ajouter une idée",
+    addNewIdeaHint: "N'oubliez pas d'étiqueter votre idée — avant de soumettre.",
+    typeIdeaPlaceholder: "Tapez votre idée ici...",
+    submitIdea: "Soumettre l'idée",
+    noIdeasYet: "Aucune idée pour l'instant.",
+    wordCount: "Nombre de mots",
+    wordCountLabel: "Choisissez le nombre de mots",
+    generateStory: "Générer l'histoire",
+    ideaAdded: "Idée ajoutée",
+    failedAddIdea: "Échec de l'ajout de l'idée",
+    failedDeleteIdea: "Échec de la suppression de l'idée",
+
+    // Preview phase
+    yourAIDraft: "Votre ébauche IA",
+    backToCooking: "← Retour à la cuisson",
+    saveAsFirstDraft: "Sauvegarder comme première ébauche",
+    storySaved: "Histoire sauvegardée comme première ébauche",
+    failedSave: "Échec de la sauvegarde de l'ébauche",
+
+    // Library phase
+    yourStoryLibrary: "📚 Votre bibliothèque",
+    allSavedDrafts: "Toutes vos ébauches sauvegardées",
+    firstDraft: "Première ébauche",
+    noStoriesLibrary: "Aucune histoire pour l'instant",
+    noStoriesLibraryDesc: "Générez votre première histoire dans la phase Cuisson pour la voir ici.",
+    startCooking: "Commencer la cuisson",
+    edit: "Modifier",
+
+    // Flavours phase
+    addFlavoursTitle: "🌶️ Ajoutez des épices à votre histoire",
+    addFlavoursSubtitle: "Ajustez les curseurs pour remodeler le ton, le rythme et la fin de votre histoire — puis regénérez.",
+    toneLabel: "Ton",
+    toneSad: "😢 Triste",
+    toneFunny: "😄 Drôle",
+    paceLabel: "Rythme",
+    paceSlower: "🐢 Intrigue lente",
+    paceFaster: "🚀 Rythme rapide",
+    endingLabel: "Fin",
+    endingOpen: "🌅 Fin ouverte",
+    endingSurprise: "💥 Grande surprise !",
+    regenerateWithFlavours: "Regénérer avec les épices",
+    saveToLibrary: "Sauvegarder dans la bibliothèque",
+    flavoursNoDraft: "Vous devez d'abord générer une histoire avant d'ajouter des épices.",
+    flavoursGoToCooking: "Aller à la cuisson",
+
+    // Categories
+    categories: {
+      plot: "📖 Vue d'ensemble de l'intrigue",
+      characters: "🎭 Personnages",
+      styling: "🎨 Style",
+      research: "🔍 Recherche",
+      pacing: "⏱️ Rythme",
+      dialogue: "💬 Dialogue",
+      conflict: "⚔️ Conflit",
+      worldbuilding: "🌍 Construction du monde",
+      pointofview: "👁️ Point de vue",
+      symbolism: "🔮 Symbolisme",
+      theme: "💡 Thème",
+      sensorydetails: "👃 Détails sensoriels",
+      tension: "⚡ Tension & Enjeux",
+      characterarc: "🌱 Arc du personnage",
+    },
+
+    // Story ingredients
+    ingredients_data: [
+      {
+        id: "plot",
+        title: "📖 Vue d'ensemble de l'intrigue",
+        description: "L'intrigue est la séquence d'événements qui compose votre histoire — le « ce qui se passe ». Une intrigue solide a un arc clair : un incident déclencheur qui perturbe le monde ordinaire, une montée en tension, un climax où tout atteint son paroxysme, et une résolution. Mais l'intrigue seule ne fait pas une grande histoire — elle doit être portée par les choix et les désirs des personnages. Pensez à l'intrigue comme un squelette : elle donne la structure, mais ce qui lui donne vie, c'est tout ce qui est superposé.",
+        example: "ex. Une détective à la retraite reçoit une lettre anonyme contenant des détails que seul le vrai meurtrier pourrait connaître — sur le meurtre non résolu de son mari, 10 ans plus tôt..."
+      },
+      {
+        id: "characters",
+        title: "🎭 Personnages",
+        description: "Les personnages sont le cœur de votre histoire. Les lecteurs les suivent, leur veulent du bien et voient le monde à travers leurs yeux. Un personnage convaincant a des désirs (objectifs en surface), des besoins (vérités profondes à découvrir), des défauts (imperfections humaines) et des contradictions (il n'est pas cohérent, tout comme les vraies personnes). Les personnages secondaires doivent exister pour une raison — ils révèlent quelque chose sur le protagoniste ou font avancer l'intrigue. Rappelez-vous : même les antagonistes croient être les héros de leur propre histoire.",
+        example: "ex. Maya, 34 ans, biologiste marine qui écrit secrètement des romans romantiques. Farouchement indépendante mais terrifiée par l'intimité. Son chien, Platon, la comprend mieux que n'importe quel être humain..."
+      },
+      {
+        id: "styling",
+        title: "🎨 Style",
+        description: "Le style est votre voix unique sur la page — la somme de vos choix de mots, rythmes de phrases, utilisation des images et du ton. Certains écrivains utilisent des phrases brèves et déclaratives. D'autres écrivent en longues proses associatives. Aucun n'est meilleur — la cohérence et l'intention sont ce qui compte. Le style englobe aussi les conventions de genre : fiction littéraire, thriller, romance ont chacun des attentes différentes. Votre style doit servir les besoins émotionnels de votre histoire, et non lui être imposé.",
+        example: "ex. Sombre et lyrique, comme Patrick Modiano — phrases courtes, descriptions poétiques, atmosphère mélancolique. Ou chaleureux et spirituel comme Anna Gavalda..."
+      },
+      {
+        id: "research",
+        title: "🔍 Recherche",
+        description: "La recherche ancre votre histoire dans la crédibilité. Que vous écriviez de la fiction historique, un thriller médical ou un drame contemporain dans une ville précise, les lecteurs remarquent quand les détails sonnent faux. La recherche ne signifie pas tout inclure — elle signifie en savoir assez pour choisir les bons détails. Un détail authentique et précis vaut dix détails vagues. Tenez un fichier de recherche pendant que vous écrivez. L'objectif est la confiance : quand vous connaissez votre monde, votre écriture devient assurée.",
+        example: "ex. Situé dans le Paris des années 1940 — j'ai recherché les carnets de rationnement, la géographie de Montmartre, l'argot de la Résistance française et les menus typiques des cafés de l'époque..."
+      },
+      {
+        id: "pacing",
+        title: "⏱️ Rythme",
+        description: "Le rythme est l'art de contrôler le *temps* — décider sur quoi s'attarder et quoi accélérer. Une phrase longue et lente fait quelque chose de différent au lecteur qu'une phrase courte. Une scène qui s'étire sur trois pages dit au lecteur : *ce moment compte*. Une scène compressée en une seule ligne dit : *on avance, suivez*. Dans une nouvelle, le rythme est tout — parce que vous avez si peu d'espace. Apprenez à faire confiance aux espaces blancs, au saut de ligne bien placé, au paragraphe qui se termine avant que le lecteur ne s'y attende. Le rythme, c'est comment vous faites se pencher le lecteur en avant.",
+        example: "ex. Le chapitre d'ouverture doit être lent, onirique. Une fois qu'elle découvre la vérité, les chapitres deviennent de plus en plus courts — presque haletants dans l'acte final..."
+      },
+      {
+        id: "dialogue",
+        title: "💬 Dialogue",
+        description: "Le dialogue révèle le personnage à travers les schémas de parole, le vocabulaire et ce qui reste non dit. Un bon dialogue n'est jamais juste de l'exposition — il fait avancer l'histoire tout en montrant les relations entre les personnages. Écoutez comment les vraies personnes parlent : leurs rythmes, interruptions, répétitions. Mais le dialogue écrit n'est *pas* une vraie parole — il est plus intentionnel. Chaque ligne doit soit révéler un personnage, soit faire avancer l'intrigue, soit les deux. Le silence et le sous-texte comptent autant que les mots prononcés.",
+        example: "ex. Le père et le fils ne se disputent jamais directement — ils parlent de football, de la météo, de n'importe quoi sauf de ce qui ne va vraiment pas. La tension vit dans ce qui n'est pas dit..."
+      },
+      {
+        id: "conflict",
+        title: "⚔️ Conflit",
+        description: "Le conflit est le moteur de votre histoire. Il peut être externe (personne contre personne, personne contre environnement) ou interne (personne contre elle-même). Les meilleures histoires superposent les conflits — un personnage qui combat un antagoniste tout en luttant contre le doute intérieur crée de la profondeur. Votre conflit doit être clair, significatif et s'intensifier à mesure que l'histoire progresse. Sans vrais enjeux et lutte, les lecteurs se désengagent. Faites travailler votre personnage pour chaque centimètre de progrès.",
+        example: "ex. Elle veut exposer la fraude pharmaceutique, mais le témoin clé est sa mère mourante — qui a participé à la dissimulation pour payer son propre traitement..."
+      },
+      {
+        id: "worldbuilding",
+        title: "🌍 Construction du monde",
+        description: "La construction du monde établit les règles, la géographie, l'histoire et la culture du cadre de votre histoire — qu'il s'agisse d'une ville réaliste contemporaine ou d'un royaume entièrement inventé. Les lecteurs ont besoin de suffisamment de détails pour se sentir immergés mais pas au point d'être submergés. Montrez le monde à travers l'action et l'expérience des personnages plutôt que par l'exposition. La meilleure construction du monde semble inévitable, comme si cet endroit ne pouvait exister autrement. Les détails doivent servir l'histoire, pas la distraire.",
+        example: "ex. Une ville côtière où toute musique a été interdite il y a 50 ans après qu'une arme sonore a détruit le port. Les gens fredonnent seulement en privé, et la mélodie est une forme de rébellion..."
+      },
+      {
+        id: "pointofview",
+        title: "👁️ Point de vue",
+        description: "Le point de vue est la lentille à travers laquelle les lecteurs vivent votre histoire. La première personne (« je ») crée de l'intimité mais limite ce que les lecteurs peuvent savoir. La troisième personne limitée (suivant les pensées d'un seul personnage) équilibre intimité et flexibilité. La troisième personne omnisciente (le narrateur sait tout) risque la distance mais permet une large perspective. Chaque choix détermine quelles informations les lecteurs ont et quand ils les apprennent. Choisissez délibérément — votre point de vue détermine la tension, la surprise et la connexion.",
+        example: "ex. Le point de vue peut être celui de n'importe quel personnage — même le chien du protagoniste ! Un chat narrant l'effondrement familial donne une lentille détachée et ironique qu'aucun narrateur humain ne pourrait offrir..."
+      },
+      {
+        id: "symbolism",
+        title: "🔮 Symbolisme",
+        description: "Les symboles sont des objets, des actions ou des décors qui portent une signification au-delà de leur forme littérale. Une tempête de pluie peut représenter une tourmente émotionnelle. Une porte verrouillée peut représenter des obstacles à la vérité. Les symboles efficaces fonctionnent à plusieurs niveaux et résonnent avec les thèmes de l'histoire sans paraître forcés. Ne sur-expliquez pas les symboles — laissez les lecteurs les découvrir. Le meilleur symbolisme opère subtilement, ressenti plutôt qu'analysé. Il approfondit le sens sans attirer l'attention sur lui-même.",
+        example: "ex. Une montre fissurée qui s'est arrêtée à 15h17 — exactement quand son frère est mort. Elle la porte toujours. Chaque fois qu'elle apparaît dans une scène, quelque chose est sur le point de se briser..."
+      },
+      {
+        id: "theme",
+        title: "💡 Thème",
+        description: "Le thème est ce dont parle *vraiment* votre histoire — l'idée centrale ou la question que vous explorez. Ce n'est pas l'intrigue (ce qui se passe) mais le sens en dessous. Une histoire sur une relation ratée peut explorer des thèmes de perte, de résilience ou de la nature de la connexion. Les thèmes forts émergent naturellement des personnages et de l'intrigue plutôt qu'être imposés d'en haut. Évitez d'être moralisateur — laissez les lecteurs découvrir le thème à travers l'histoire elle-même. Les meilleurs thèmes sont complexes, permettant de multiples interprétations.",
+        example: "ex. L'histoire demande : peut-on vraiment pardonner à quelqu'un qui ne s'est jamais excusé ? Chaque sous-intrigue teste une réponse différente — la sœur dit oui, la mère dit non, le protagoniste ne sait pas..."
+      },
+      {
+        id: "sensorydetails",
+        title: "👃 Détails sensoriels",
+        description: "Les détails sensoriels — vue, son, odorat, goût, toucher — donnent vie à une histoire. Plutôt que de dire aux lecteurs qu'un personnage est nerveux, montrez ses mains moites, son cœur qui bat la chamade, le goût du cuivre dans sa bouche. Les détails sensoriels précis sont plus puissants que les génériques. « L'odeur de café brûlé et de vieux papier remplissait le bureau » est plus fort que « le bureau sentait mauvais. » L'écriture sensorielle engage le corps et les émotions des lecteurs. C'est la différence entre lire une expérience et la *ressentir*.",
+        example: "ex. L'odeur de la cuisine de sa grand-mère — cannelle, sucre brûlé et quelque chose de médicinal — revient à chaque fois qu'elle a peur. Elle signifie à la fois sécurité et perte..."
+      },
+      {
+        id: "tension",
+        title: "⚡ Tension & Enjeux",
+        description: "La tension pousse les lecteurs à tourner les pages. C'est l'incertitude de savoir si un personnage atteindra son objectif, survivra à une menace ou surmontera un obstacle. Les enjeux représentent ce que le personnage risque de perdre — émotionnellement, physiquement ou spirituellement. Des enjeux élevés ne signifient pas toujours vie ou mort ; les enjeux émotionnels peuvent être tout aussi puissants. Construisez la tension à travers des obstacles, des délais et des retournements. Laissez les lecteurs s'inquiéter pour vos personnages. Faites-les se soucier du résultat, et la tension devient irrésistible.",
+        example: "ex. Il sait que le bâtiment sera démoli à midi. Elle est piégée dans le sous-sol. Il a une heure, pas de signal téléphonique, et le contremaître ne le croit pas..."
+      },
+      {
+        id: "characterarc",
+        title: "🌱 Arc du personnage",
+        description: "Un arc de personnage est la transformation qu'un personnage subit tout au long de l'histoire. Il commence avec une vision du monde, fait face à des défis qui testent ses croyances, et en ressort transformé. Les arcs les plus satisfaisants semblent mérités — le personnage doit *travailler* pour sa croissance. Tous les personnages n'ont pas besoin d'un arc dramatique, mais votre protagoniste en a généralement un. Le changement doit être interne (comment ils se voient eux-mêmes ou voient le monde) et/ou externe (leurs circonstances ou leur statut). Les arcs montrent pourquoi le voyage compte.",
+        example: "ex. Elle commence comme quelqu'un qui dit oui à tout — terrifiée de décevoir. À la fin, elle apprend que « non » peut être la chose la plus aimante que l'on puisse dire à quelqu'un..."
+      }
+    ],
+
+    // Language picker
+    language: "Langue",
+    languages: { en: "English", he: "עברית", fr: "Français" },
   }
 } as const;
 
