@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Sparkles, Loader2, Volume2, VolumeX, RotateCcw, Moon, Star } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
 
 type Phase = "form" | "generating" | "story";
 
@@ -42,6 +43,7 @@ function StarField() {
 
 export default function KidsPage() {
   const [, setLocation] = useLocation();
+  const { t } = useLanguage();
   const [phase, setPhase] = useState<Phase>("form");
   const [hero, setHero] = useState("");
   const [setting, setSetting] = useState("");
@@ -71,7 +73,7 @@ export default function KidsPage() {
       setAudioUrl(null);
       setPhase("story");
     } catch {
-      setError("Oops! Something went wrong. Try again!");
+      setError(t.kidsError);
       setPhase("form");
     }
   };
@@ -104,7 +106,7 @@ export default function KidsPage() {
       audio.play();
       setIsPlaying(true);
     } catch {
-      setError("Could not load audio. Please try again.");
+      setError(t.kidsAudioError);
     } finally {
       setIsLoadingAudio(false);
     }
@@ -142,11 +144,11 @@ export default function KidsPage() {
           className="text-amber-300 hover:text-amber-200 hover:bg-white/10 gap-2 rounded-full"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back
+          {t.kidsBack}
         </Button>
         <div className="flex items-center gap-2">
           <Moon className="w-5 h-5 text-amber-300" />
-          <span className="text-amber-300 font-bold text-sm tracking-widest uppercase">Bedtime Story Maker</span>
+          <span className="text-amber-300 font-bold text-sm tracking-widest uppercase">{t.kidsNavTitle}</span>
           <Star className="w-5 h-5 text-amber-300" />
         </div>
       </nav>
@@ -157,13 +159,13 @@ export default function KidsPage() {
         <div className="text-center mb-10 space-y-3">
           <div className="text-6xl mb-2">🌙</div>
           <h1 className="text-4xl md:text-5xl font-bold leading-tight" style={{ color: "#ffd54f", textShadow: "0 0 30px rgba(255,213,79,0.5)" }}>
-            Every night you read a bedtime story.
+            {t.kidsHeroTitle}
           </h1>
           <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#81d4fa", textShadow: "0 0 20px rgba(129,212,250,0.4)" }}>
-            Tonight, you <span style={{ color: "#a5d6a7" }}>create</span> one! ✨
+            {t.kidsHeroSubtitle1} <span style={{ color: "#a5d6a7" }}>{t.kidsHeroCreate}</span> {t.kidsHeroSubtitle2}
           </h2>
           <p className="text-slate-300 text-lg mt-2">
-            Answer 3 fun questions and AI will craft your very own bedtime story!
+            {t.kidsFormSubtitle}
           </p>
         </div>
 
@@ -177,13 +179,13 @@ export default function KidsPage() {
               {/* Hero */}
               <div className="space-y-2">
                 <label className="flex items-center gap-2 font-bold text-lg" style={{ color: "#ffd54f" }}>
-                  🦸 Who is your hero?
+                  {t.kidsHeroLabel}
                 </label>
-                <p className="text-slate-400 text-sm">e.g. "A brave little rabbit named Luna"</p>
+                <p className="text-slate-400 text-sm">{t.kidsHeroExample}</p>
                 <Textarea
                   value={hero}
                   onChange={e => setHero(e.target.value)}
-                  placeholder="Describe your hero..."
+                  placeholder={t.kidsHeroPlaceholder}
                   className="rounded-2xl border-0 text-white text-base resize-none min-h-[80px]"
                   style={{ background: "rgba(255,255,255,0.08)", color: "white" }}
                   data-testid="input-hero"
@@ -193,13 +195,13 @@ export default function KidsPage() {
               {/* Setting */}
               <div className="space-y-2">
                 <label className="flex items-center gap-2 font-bold text-lg" style={{ color: "#81d4fa" }}>
-                  🏰 Where does the story happen?
+                  {t.kidsSettingLabel}
                 </label>
-                <p className="text-slate-400 text-sm">e.g. "A magical forest where the trees can talk"</p>
+                <p className="text-slate-400 text-sm">{t.kidsSettingExample}</p>
                 <Textarea
                   value={setting}
                   onChange={e => setSetting(e.target.value)}
-                  placeholder="Describe the magical place..."
+                  placeholder={t.kidsSettingPlaceholder}
                   className="rounded-2xl border-0 text-white text-base resize-none min-h-[80px]"
                   style={{ background: "rgba(255,255,255,0.08)", color: "white" }}
                   data-testid="input-setting"
@@ -209,13 +211,13 @@ export default function KidsPage() {
               {/* Adventure */}
               <div className="space-y-2">
                 <label className="flex items-center gap-2 font-bold text-lg" style={{ color: "#a5d6a7" }}>
-                  ⚡ What is the adventure?
+                  {t.kidsAdventureLabel}
                 </label>
-                <p className="text-slate-400 text-sm">e.g. "Luna must find the missing rainbow before sunrise"</p>
+                <p className="text-slate-400 text-sm">{t.kidsAdventureExample}</p>
                 <Textarea
                   value={adventure}
                   onChange={e => setAdventure(e.target.value)}
-                  placeholder="What happens in the story?"
+                  placeholder={t.kidsAdventurePlaceholder}
                   className="rounded-2xl border-0 text-white text-base resize-none min-h-[80px]"
                   style={{ background: "rgba(255,255,255,0.08)", color: "white" }}
                   data-testid="input-adventure"
@@ -225,13 +227,13 @@ export default function KidsPage() {
               {/* Magical friend (optional) */}
               <div className="space-y-2">
                 <label className="flex items-center gap-2 font-bold text-lg" style={{ color: "#ce93d8" }}>
-                  ✨ A magical friend? <span className="text-slate-400 text-sm font-normal">(optional)</span>
+                  {t.kidsMagicalFriendLabel} <span className="text-slate-400 text-sm font-normal">{t.kidsMagicalFriendOptional}</span>
                 </label>
-                <p className="text-slate-400 text-sm">e.g. "A wise old owl named Oliver"</p>
+                <p className="text-slate-400 text-sm">{t.kidsMagicalFriendExample}</p>
                 <Textarea
                   value={magicalFriend}
                   onChange={e => setMagicalFriend(e.target.value)}
-                  placeholder="Any special creature or friend?"
+                  placeholder={t.kidsMagicalFriendPlaceholder}
                   className="rounded-2xl border-0 text-white text-base resize-none min-h-[60px]"
                   style={{ background: "rgba(255,255,255,0.08)", color: "white" }}
                   data-testid="input-magical-friend"
@@ -251,11 +253,11 @@ export default function KidsPage() {
               data-testid="button-generate-story"
             >
               <Sparkles className="w-6 h-6" />
-              Create My Bedtime Story! 🌙
+              {t.kidsGenerateBtn}
             </Button>
 
             <p className="text-center text-slate-400 text-sm">
-              📖 The story will be about 200 words — perfect for bedtime!
+              {t.kidsWordCountNote}
             </p>
           </div>
         )}
@@ -266,9 +268,9 @@ export default function KidsPage() {
             <div className="text-8xl animate-bounce">🌟</div>
             <div className="space-y-3">
               <h3 className="text-2xl font-bold" style={{ color: "#ffd54f" }}>
-                The magic is happening...
+                {t.kidsGeneratingTitle}
               </h3>
-              <p className="text-slate-300 text-lg">AI is weaving your bedtime story! ✨</p>
+              <p className="text-slate-300 text-lg">{t.kidsGeneratingSubtitle}</p>
             </div>
             <div className="flex justify-center">
               <Loader2 className="w-10 h-10 animate-spin" style={{ color: "#81d4fa" }} />
@@ -290,7 +292,7 @@ export default function KidsPage() {
             >
               <div className="flex items-center gap-3 mb-6">
                 <span className="text-4xl">📖</span>
-                <h3 className="text-2xl font-bold" style={{ color: "#ffd54f" }}>Your Bedtime Story</h3>
+                <h3 className="text-2xl font-bold" style={{ color: "#ffd54f" }}>{t.kidsStoryTitle}</h3>
               </div>
               <p
                 className="leading-relaxed text-lg whitespace-pre-wrap"
@@ -319,16 +321,16 @@ export default function KidsPage() {
               data-testid="button-read-aloud"
             >
               {isLoadingAudio ? (
-                <><Loader2 className="w-6 h-6 animate-spin" /> Preparing audio...</>
+                <><Loader2 className="w-6 h-6 animate-spin" /> {t.kidsAudioLoading}</>
               ) : isPlaying ? (
-                <><VolumeX className="w-6 h-6" /> Stop Reading</>
+                <><VolumeX className="w-6 h-6" /> {t.kidsAudioStop}</>
               ) : (
-                <><Volume2 className="w-6 h-6" /> {audioUrl ? "Play Again" : "Read Aloud to Me"} 🎵</>
+                <><Volume2 className="w-6 h-6" /> {audioUrl ? t.kidsAudioPlayAgain : t.kidsAudioPlay} 🎵</>
               )}
             </Button>
 
             <p className="text-center text-slate-400 text-sm">
-              🎙️ AI will read your story in a calm, soothing bedtime voice
+              {t.kidsAudioNote}
             </p>
 
             {/* Create new story */}
@@ -340,7 +342,7 @@ export default function KidsPage() {
               data-testid="button-new-story"
             >
               <RotateCcw className="w-4 h-4" />
-              Create a New Story
+              {t.kidsNewStory}
             </Button>
           </div>
         )}
