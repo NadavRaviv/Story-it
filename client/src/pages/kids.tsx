@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Sparkles, Loader2, Volume2, VolumeX, RotateCcw, Moon, Star } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 type Phase = "form" | "generating" | "story";
 
@@ -143,6 +144,9 @@ export default function KidsPage() {
           <Moon className="w-5 h-5 text-amber-300" />
           <span className="text-amber-300 font-bold text-sm tracking-widest uppercase">{t.kidsNavTitle}</span>
           <Star className="w-5 h-5 text-amber-300" />
+        </div>
+        <div className="[&_button]:text-amber-300 [&_button]:border-amber-300/40 [&_button]:bg-white/10 [&_button:hover]:bg-white/20 [&_button:hover]:text-amber-200">
+          <LanguageSwitcher />
         </div>
       </nav>
 
