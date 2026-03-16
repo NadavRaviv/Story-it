@@ -185,5 +185,55 @@ Please write the complete storyline now. Format it nicely with markdown.`;
     }
   });
 
+  // Kids bedtime story generation
+  app.post("/api/kids/generate", async (req, res) => {
+    try {
+      const { hero, setting, adventure, magicalFriend } = req.body;
+      if (!hero || !setting || !adventure) {
+        return res.status(400).json({ message: "Missing required fields" });
+      }
+      const prompt = `Write a calming, sweet bedtime story for young children. It must be approximately 200 words long. The story should include:
+- Hero: ${hero}
+- Setting: ${setting}
+- Adventure: ${adventure}${magicalFriend ? `\n- Magical friend/creature: ${magicalFriend}` : ""}
+
+Write a complete, soothing bedtime story that ends peacefully with the hero drifting off to sleep. Use simple, beautiful, gentle language perfect for reading aloud at bedtime. Format it as a continuous flowing story — no chapter headings, just paragraphs. Make it feel magical and dreamy.`;
+
+      const aiResponse = await openai.chat.completions.create({
+        model: "gpt-5.2",
+        messages: [{ role: "user", content: prompt }],
+        max_completion_tokens: 600,
+      });
+
+      const story = aiResponse.choices[0]?.message?.content || "";
+      res.json({ story });
+    } catch (error) {
+      console.error("Kids story generation error:", error);
+      res.status(500).json({ message: "Failed to generate story" });
+    }
+  });
+
+  // Kids TTS — converts story text to calming audio
+  app.post("/api/kids/tts", async (req, res) => {
+    try {
+      const { text } = req.body;
+      if (!text) return res.status(400).json({ message: "No text provided" });
+
+      const response = await openai.audio.speech.create({
+        model: "tts-1",
+        voice: "nova",
+        input: text,
+        speed: 0.85,
+      });
+
+      const buffer = Buffer.from(await response.arrayBuffer());
+      res.setHeader("Content-Type", "audio/mpeg");
+      res.send(buffer);
+    } catch (error) {
+      console.error("TTS error:", error);
+      res.status(500).json({ message: "Failed to generate audio" });
+    }
+  });
+
   return httpServer;
 }
