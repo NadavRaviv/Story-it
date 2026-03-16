@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, Loader2, Flame, Share2, Mail, Link2, Check, SlidersHorizontal, Moon } from "lucide-react";
+import { Sparkles, BookOpen, Zap, Brain, Lightbulb, ArrowRight, Loader2, Flame, Share2, Mail, Link2, Check, SlidersHorizontal } from "lucide-react";
 import { SiWhatsapp, SiX, SiFacebook, SiBluesky } from "react-icons/si";
 import logoSrc from "@assets/Story_it_logo_corner_1773503454084.jpg";
 import { useState, useRef, useEffect } from "react";
@@ -204,8 +204,7 @@ export default function Home() {
               style={{ background: "#3b82f6", color: "#ffffff" }}
               data-testid="button-kids-mode"
             >
-              <Moon className="w-5 h-5" />
-              🌙 Let your kid craft a bedtime story tonight
+              Let your kid craft a bedtime story tonight
             </Button>
           </div>
         </div>
