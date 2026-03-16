@@ -200,11 +200,11 @@ export default function Home() {
               onClick={() => setLocation("/kids")}
               variant="outline"
               size="lg"
-              className="rounded-full text-base px-10 gap-3 border-2 bg-transparent"
-              style={{ borderColor: "#ffd54f", color: "#b8860b" }}
+              className="rounded-full text-base px-10 gap-3 border-0"
+              style={{ background: "#3b82f6", color: "#ffffff" }}
               data-testid="button-kids-mode"
             >
-              <Moon className="w-5 h-5" style={{ color: "#ffd54f" }} />
+              <Moon className="w-5 h-5" />
               🌙 Let your kid craft a bedtime story tonight
             </Button>
           </div>
