@@ -20,6 +20,7 @@ export const translations = {
     heroSubtitle: "Gather your scattered ideas across plot, characters, dialogue, and more. Let AI intelligently weave them into a compelling narrative that brings your vision to life.",
     startWriting: "Start",
     learnMore: "Learn",
+    kidsButton: "Let your kid... craft a bedtime story tonight!",
     wantToAddFlavor: "Want to add flavor?",
     getStartedNow: "Get Started Now",
 
@@ -294,6 +295,7 @@ export const translations = {
     heroSubtitle: "תארגנו את כל הרעיונות המפוזרים שלכם על עלילה, דמויות, דיאלוג ועוד.\nתנו ל-AI לתפור אותם לנרטיב מרתק שמביא את החזון שלכם לחיים.",
     startWriting: "שנתחיל?",
     learnMore: "אני רוצה ללמוד",
+    kidsButton: "תנו לילד שלכם לכתוב סיפור לילה הלילה!",
     wantToAddFlavor: "רוצים להוסיף תיבול?",
     getStartedNow: "התחל עכשיו",
 
