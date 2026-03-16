@@ -68,7 +68,6 @@ export default function KidsPage() {
       if (!res.ok) throw new Error("Failed");
       const data = await res.json();
       setStory(data.story);
-      setAudioUrl(null);
       setPhase("story");
     } catch {
       setError(t.kidsError);
