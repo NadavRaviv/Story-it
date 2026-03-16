@@ -200,7 +200,7 @@ export default function Home() {
               size="lg"
               className="rounded-full text-base px-10 gap-3 bg-blue-500 text-white hover:bg-blue-600 border-0"
               data-testid="button-kids-mode"
-            >🌙 {t.kidsButton}</Button>
+            >🌙&nbsp;&nbsp;{t.kidsButton}</Button>
           </div>
         </div>
       </section>
