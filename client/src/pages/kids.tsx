@@ -52,10 +52,8 @@ export default function KidsPage() {
   const [story, setStory] = useState("");
   const [error, setError] = useState("");
 
-  const [isLoadingAudio, setIsLoadingAudio] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [audioUrl, setAudioUrl] = useState<string | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   const handleGenerate = async () => {
     if (!hero.trim() || !setting.trim() || !adventure.trim()) return;
@@ -78,43 +76,39 @@ export default function KidsPage() {
     }
   };
 
-  const handleReadAloud = async () => {
-    if (isPlaying && audioRef.current) {
-      audioRef.current.pause();
+  const handleReadAloud = () => {
+    if (isPlaying) {
+      window.speechSynthesis.cancel();
       setIsPlaying(false);
       return;
     }
-    if (audioUrl) {
-      audioRef.current?.play();
-      setIsPlaying(true);
+    if (!window.speechSynthesis) {
+      setError(t.kidsAudioError);
       return;
     }
-    setIsLoadingAudio(true);
-    try {
-      const res = await fetch("/api/kids/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: story }),
-      });
-      if (!res.ok) throw new Error("TTS failed");
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      setAudioUrl(url);
-      const audio = new Audio(url);
-      audioRef.current = audio;
-      audio.onended = () => setIsPlaying(false);
-      audio.play();
-      setIsPlaying(true);
-    } catch {
-      setError(t.kidsAudioError);
-    } finally {
-      setIsLoadingAudio(false);
-    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(story);
+    utterance.rate = 0.82;
+    utterance.pitch = 0.95;
+    utterance.volume = 1;
+
+    // Pick a calm, natural-sounding voice if available
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v =>
+      /samantha|karen|victoria|moira|fiona|daniel|nova|allison/i.test(v.name)
+    ) || voices.find(v => v.lang.startsWith("en")) || voices[0];
+    if (preferred) utterance.voice = preferred;
+
+    utterance.onend = () => setIsPlaying(false);
+    utterance.onerror = () => setIsPlaying(false);
+    utteranceRef.current = utterance;
+    window.speechSynthesis.speak(utterance);
+    setIsPlaying(true);
   };
 
   const handleReset = () => {
-    if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
-    setAudioUrl(null);
+    window.speechSynthesis?.cancel();
+    utteranceRef.current = null;
     setIsPlaying(false);
     setStory("");
     setHero("");
@@ -310,7 +304,6 @@ export default function KidsPage() {
             {/* Audio button */}
             <Button
               onClick={handleReadAloud}
-              disabled={isLoadingAudio}
               className="w-full h-16 text-xl font-bold rounded-2xl border-0 gap-3 transition-all"
               style={{
                 background: isPlaying
@@ -320,12 +313,10 @@ export default function KidsPage() {
               }}
               data-testid="button-read-aloud"
             >
-              {isLoadingAudio ? (
-                <><Loader2 className="w-6 h-6 animate-spin" /> {t.kidsAudioLoading}</>
-              ) : isPlaying ? (
+              {isPlaying ? (
                 <><VolumeX className="w-6 h-6" /> {t.kidsAudioStop}</>
               ) : (
-                <><Volume2 className="w-6 h-6" /> {audioUrl ? t.kidsAudioPlayAgain : t.kidsAudioPlay} 🎵</>
+                <><Volume2 className="w-6 h-6" /> {t.kidsAudioPlay} 🎵</>
               )}
             </Button>
 
