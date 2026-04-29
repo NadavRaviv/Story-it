@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Cb8iZP1OXVx7ReDQ96YSX"
+uri = "file://artifacts/mockup-sandbox/public/images/dark-studio-hero.png"
+type = "image"
+title = "Cinematic writer desk glowing screen"
+
+[[generated]]
+id = "044HlY5uTCMqaxU0uJ5Xv"
+uri = "file://artifacts/mockup-sandbox/public/images/warm-literary-hero.png"
+type = "image"
+title = "Warm literary desk with candlelight"
+
+[[generated]]
+id = "hodga7_J0FJvd9_nTq1xT"
+uri = "file://artifacts/mockup-sandbox/public/images/playful-hero.png"
+type = "image"
+title = "Playful colorful writing illustration"
