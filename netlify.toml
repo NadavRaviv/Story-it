@@ -1,0 +1,40 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static Vite client + one function for the existing /api routes.
+# Replit is unchanged: `npm run build` still writes dist/index.cjs and
+# `npm start` still runs the Express server (`node dist/index.cjs`).
+#
+# Do not put secrets in this file. Set them in the Netlify UI, scoped to
+# Functions, for Production and Deploy Previews. See the pull request.
+#
+# Timeouts (not configurable — https://docs.netlify.com/build/functions/configuration/):
+#   Synchronous execution: 60 seconds. This is already the maximum.
+#   Background execution: 15 minutes, but the client gets 202 immediately and
+#   the return value is discarded, so it cannot serve generateStory or TTS.
+# generateStory calls gpt-5.2 with max_completion_tokens 8192 and then a second
+# title call. That can exceed 60 seconds and the invocation is killed.
+# There is no supported netlify.toml key to raise the synchronous limit.
+#
+# Payloads (not configurable):
+#   Buffered request and response: 6 MB.
+#   Binary (audio/mpeg) is Base64-encoded on the platform, about 4.5 MB effective.
+#   Streamed response: 20 MB. These handlers buffer the JSON or the MP3.
+# Express json() stays at its 100kb default, the same limit as the Replit server.
+
+[build]
+  command = "npm run build"
+  publish = "dist/public"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Function config.path is matched before redirects, so /api does not hit this
+# SPA fallback. Client routes: /, /dashboard, /books/:id, /kids.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
