@@ -2,7 +2,10 @@ import type { Express } from "express";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
+import { isNetlifyRuntime } from "./db";
+import { NETLIFY_TTS_UNSUPPORTED_MESSAGE } from "./gemini";
 import { getOpenAI } from "./openai";
+import { completeText } from "./story-text";
 
 /**
  * Book and kids routes used by the browser. Shared by the Express server
@@ -117,29 +120,15 @@ The user has requested the story to be approximately ${input.wordCount} words lo
 ${input.extraInstructions ? `\nAdditional instructions: ${input.extraInstructions}` : ""}
 Please write the complete storyline now. Format it nicely with markdown.`;
 
-      const openai = getOpenAI();
-      const aiResponse = await openai.chat.completions.create({
-        model: "gpt-5.2",
-        messages: [{ role: "user", content: prompt }],
-        max_completion_tokens: 8192,
-      });
-
-      const story = aiResponse.choices[0]?.message?.content || "";
+      const story = await completeText(prompt, 8192);
 
       let storyTitle = "";
       try {
-        const titleResponse = await openai.chat.completions.create({
-          model: "gpt-5.2",
-          messages: [
-            {
-              role: "user",
-              content: `Create a short, compelling story title (3-7 words max) for this story. Return only the title, nothing else:\n\n${story.slice(0, 800)}`,
-            },
-          ],
-          max_completion_tokens: 30,
-        });
-        storyTitle =
-          titleResponse.choices[0]?.message?.content?.trim().replace(/^["']+|["']+$/g, "") || "";
+        const title = await completeText(
+          `Create a short, compelling story title (3-7 words max) for this story. Return only the title, nothing else:\n\n${story.slice(0, 800)}`,
+          30,
+        );
+        storyTitle = title.trim().replace(/^["']+|["']+$/g, "");
       } catch (e) {
         // title generation is non-critical, continue without it
       }
@@ -193,13 +182,7 @@ Please write the complete storyline now. Format it nicely with markdown.`;
 
 Write a complete, soothing bedtime story that ends peacefully with the hero drifting off to sleep. Use simple, beautiful, gentle language perfect for reading aloud at bedtime. Format it as a continuous flowing story — no chapter headings, just paragraphs. Make it feel magical and dreamy.`;
 
-      const aiResponse = await getOpenAI().chat.completions.create({
-        model: "gpt-5.2",
-        messages: [{ role: "user", content: prompt }],
-        max_completion_tokens: 600,
-      });
-
-      const story = aiResponse.choices[0]?.message?.content || "";
+      const story = await completeText(prompt, 600);
       res.json({ story });
     } catch (error) {
       console.error("Kids story generation error:", error);
@@ -211,6 +194,10 @@ Write a complete, soothing bedtime story that ends peacefully with the hero drif
     try {
       const { text } = req.body;
       if (!text) return res.status(400).json({ message: "No text provided" });
+
+      if (isNetlifyRuntime()) {
+        return res.status(501).json({ message: NETLIFY_TTS_UNSUPPORTED_MESSAGE });
+      }
 
       const response = await getOpenAI().audio.speech.create({
         model: "tts-1",

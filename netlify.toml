@@ -7,12 +7,38 @@
 # Do not put secrets in this file. Set them in the Netlify UI, scoped to
 # Functions, for Production and Deploy Previews. See the pull request.
 #
+# Netlify function env (not DATABASE_URL, and not an OpenAI key):
+#   GEMINI_API_KEY
+#     GOOGLE_API_KEY is also accepted. If both are set, GOOGLE_API_KEY wins.
+#     https://ai.google.dev/gemini-api/docs/api-key
+#   NOTION_API_KEY
+#     NOTION_TOKEN is also accepted. The quickstart name wins when both are set.
+#     https://developers.notion.com/guides/get-started/quickstart
+#     https://developers.notion.com/guides/authorization/overview
+#   NOTION_BOOKS_DATABASE_ID
+#   NOTION_IDEAS_DATABASE_ID
+# Text generation uses gemini-4-hydrogen via the Interactions API.
+#   https://ai.google.dev/gemini-api/docs/models
+#   https://ai.google.dev/gemini-api/docs/get-started
+# Notion calls use Notion-Version 2026-12-01. Each database's first data source
+# is queried. Property names are documented in the pull request. generatedStory
+# is page body text, not a property. The function does not create the databases.
+# The Replit Express server still uses Postgres DATABASE_URL and OpenAI
+# (OPENAI_API_KEY or AI_INTEGRATIONS_OPENAI_API_KEY /
+# AI_INTEGRATIONS_OPENAI_BASE_URL). It does not read the Gemini or Notion variables.
+#
+# POST /api/kids/tts stays mounted. On Netlify it returns 501 JSON.
+# Gemini speech is audio/wav, audio/l16, audio/mulaw, or audio/alaw, not
+# audio/mpeg (https://ai.google.dev/gemini-api/docs/speech-generation).
+# The kids page uses the browser speech synthesizer and does not call this route.
+# On Replit the same route still returns audio/mpeg from OpenAI tts-1.
+#
 # Timeouts (not configurable — https://docs.netlify.com/build/functions/configuration/):
 #   Synchronous execution: 60 seconds. This is already the maximum.
 #   Background execution: 15 minutes, but the client gets 202 immediately and
-#   the return value is discarded, so it cannot serve generateStory or TTS.
-# generateStory calls gpt-5.2 with max_completion_tokens 8192 and then a second
-# title call. That can exceed 60 seconds and the invocation is killed.
+#   the return value is discarded, so it cannot serve generateStory.
+# Netlify generateStory calls gemini-4-hydrogen twice (story, then title).
+# That can exceed 60 seconds and the invocation is killed.
 # There is no supported netlify.toml key to raise the synchronous limit.
 #
 # Payloads (not configurable):

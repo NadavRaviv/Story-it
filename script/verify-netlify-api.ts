@@ -14,6 +14,8 @@ delete process.env.OPENAI_API_KEY;
 delete process.env.OPENAI_BASE_URL;
 delete process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
 delete process.env.AI_INTEGRATIONS_OPENAI_BASE_URL;
+delete process.env.GEMINI_API_KEY;
+delete process.env.GOOGLE_API_KEY;
 
 type MountedRoute = { path: string; methods: string[] };
 type RouteLayer = { route?: { path: string; methods: Record<string, boolean> } };
@@ -21,9 +23,18 @@ type RouteLayer = { route?: { path: string; methods: Record<string, boolean> } }
 async function main() {
 const { normalizeApiPath, createExpressHandler } = await import("../server/express-adapter");
 const { resolveOpenAIConfig } = await import("../server/openai");
-const { createPoolConfig, isNetlifyRuntime, pool } = await import("../server/db");
+const { createPoolConfig, isNetlifyRuntime, postgresIsInitialized } = await import("../server/db");
 const { createNetlifyApp } = await import("../server/netlify-app");
 const { netlifyApiPaths } = await import("../server/api-paths");
+const {
+  GEMINI_INTERACTIONS_URL,
+  GEMINI_TEXT_MODEL,
+  NETLIFY_TTS_UNSUPPORTED_MESSAGE,
+  generateGeminiText,
+  resolveGeminiApiKey,
+  textFromInteraction,
+} = await import("../server/gemini");
+const { completeText } = await import("../server/story-text");
 
 function fail(message: string): never {
   throw new Error(message);
@@ -55,13 +66,54 @@ delete process.env.OPENAI_API_KEY;
 delete process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
 delete process.env.AI_INTEGRATIONS_OPENAI_BASE_URL;
 
+assert.throws(() => resolveGeminiApiKey(), /GEMINI_API_KEY/);
+process.env.GEMINI_API_KEY = "test-gemini-key";
+process.env.GOOGLE_API_KEY = "test-google-key";
+assert.equal(resolveGeminiApiKey(), "test-google-key");
+delete process.env.GOOGLE_API_KEY;
+assert.equal(resolveGeminiApiKey(), "test-gemini-key");
+assert.equal(
+  textFromInteraction({
+    status: "completed",
+    steps: [
+      { type: "thought", signature: "ignored" },
+      { type: "model_output", content: [{ type: "text", text: "Once upon a time." }] },
+    ],
+  }),
+  "Once upon a time.",
+);
+
+const geminiCalls: Array<{ url: string; apiKey: string | null; model: string }> = [];
+const geminiText = await generateGeminiText("Tell a story", async (input, init) => {
+  const headers = new Headers(init?.headers);
+  const body = JSON.parse(String(init?.body)) as { model: string };
+  geminiCalls.push({
+    url: String(input),
+    apiKey: headers.get("x-goog-api-key"),
+    model: body.model,
+  });
+  return new Response(
+    JSON.stringify({
+      status: "completed",
+      steps: [{ type: "model_output", content: [{ type: "text", text: "A Gemini story." }] }],
+    }),
+    { status: 200, headers: { "content-type": "application/json" } },
+  );
+});
+assert.equal(geminiText, "A Gemini story.");
+assert.equal(geminiCalls.length, 1);
+assert.equal(geminiCalls[0].url, GEMINI_INTERACTIONS_URL);
+assert.equal(geminiCalls[0].apiKey, "test-gemini-key");
+assert.equal(geminiCalls[0].model, GEMINI_TEXT_MODEL);
+delete process.env.GEMINI_API_KEY;
+
+const savedForProvider = process.env.NETLIFY;
+delete process.env.NETLIFY;
+await assert.rejects(() => completeText("hello", 16), /OPENAI_API_KEY/);
+process.env.NETLIFY = savedForProvider;
+
 assert.equal(isNetlifyRuntime(), true);
-const livePool = pool as unknown as {
-  options: { max: number; allowExitOnIdle: boolean; connectionTimeoutMillis: number };
-};
-assert.equal(livePool.options.max, 1);
-assert.equal(livePool.options.allowExitOnIdle, true);
-assert.equal(livePool.options.connectionTimeoutMillis, 10_000);
+assert.equal(postgresIsInitialized(), false);
 
 const savedNetlify = process.env.NETLIFY;
 delete process.env.NETLIFY;
@@ -208,6 +260,56 @@ const missingAudio = await api(
 assert.equal(missingAudio.status, 400);
 assert.equal((await missingAudio.json()).message, "No text provided");
 
+process.env.GEMINI_API_KEY = "test-gemini-key";
+let geminiFetches = 0;
+const originalFetch = globalThis.fetch;
+globalThis.fetch = async (input, init) => {
+  geminiFetches += 1;
+  const headers = new Headers(init?.headers);
+  assert.equal(String(input), GEMINI_INTERACTIONS_URL);
+  assert.equal(headers.get("x-goog-api-key"), "test-gemini-key");
+  const body = JSON.parse(String(init?.body)) as { model: string };
+  assert.equal(body.model, GEMINI_TEXT_MODEL);
+  return new Response(
+    JSON.stringify({
+      status: "completed",
+      steps: [{ type: "model_output", content: [{ type: "text", text: "Luna slept." }] }],
+    }),
+    { status: 200, headers: { "content-type": "application/json" } },
+  );
+};
+try {
+  const generated = await api(
+    new Request("https://story-it.example/api/kids/generate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        hero: "Luna",
+        setting: "a forest",
+        adventure: "find the moon",
+      }),
+    }),
+  );
+  assert.equal(generated.status, 200);
+  assert.deepEqual(await generated.json(), { story: "Luna slept." });
+  assert.equal(geminiFetches, 1);
+
+  const tts = await api(
+    new Request("https://story-it.example/api/kids/tts", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: "Luna slept." }),
+    }),
+  );
+  assert.equal(tts.status, 501);
+  assert.match(tts.headers.get("content-type") || "", /json/);
+  assert.equal((await tts.json()).message, NETLIFY_TTS_UNSUPPORTED_MESSAGE);
+  assert.equal(geminiFetches, 1);
+} finally {
+  globalThis.fetch = originalFetch;
+  delete process.env.GEMINI_API_KEY;
+}
+
 const badGenerate = await api(
   new Request("https://story-it.example/api/books/1/generate", {
     method: "POST",
@@ -238,7 +340,6 @@ assert.equal(badIdea.status, 400);
 const chat = await api(new Request("https://story-it.example/api/conversations"));
 assert.equal(chat.status, 404);
 
-await pool.end();
 console.log("verify:netlify ok");
 }
 

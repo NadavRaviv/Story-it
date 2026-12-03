@@ -14,7 +14,7 @@ const globalForDb = globalThis as typeof globalThis & {
 
 /**
  * True inside a Netlify Function (and netlify dev). The Replit Express
- * process does not set these, so it keeps a normal long-lived pool.
+ * process does not set these.
  */
 export function isNetlifyRuntime(): boolean {
   return (
@@ -28,9 +28,6 @@ export function createPoolConfig(connectionString: string): pg.PoolConfig {
   const serverless = isNetlifyRuntime();
   return {
     connectionString,
-    // One shared pool per isolate, not a new pool per request.
-    // max 1 avoids exhausting Postgres when many function instances are warm.
-    // allowExitOnIdle lets the frozen function release the socket.
     max: serverless ? 1 : 10,
     idleTimeoutMillis: serverless ? 10_000 : 30_000,
     connectionTimeoutMillis: serverless ? 10_000 : 0,
@@ -38,7 +35,18 @@ export function createPoolConfig(connectionString: string): pg.PoolConfig {
   };
 }
 
-function createPool(): pg.Pool {
+export function postgresIsInitialized(): boolean {
+  return Boolean(globalForDb.__storyItPool && globalForDb.__storyItDb);
+}
+
+function ensurePostgres(): { pool: pg.Pool; db: StoryDb } {
+  if (isNetlifyRuntime()) {
+    throw new Error("Postgres is not used on the Netlify runtime.");
+  }
+  if (globalForDb.__storyItPool && globalForDb.__storyItDb) {
+    return { pool: globalForDb.__storyItPool, db: globalForDb.__storyItDb };
+  }
+
   const connectionString = readEnv("DATABASE_URL");
   if (!connectionString) {
     throw new Error(
@@ -50,19 +58,22 @@ function createPool(): pg.Pool {
   pool.on("error", (error) => {
     console.error("Unexpected database pool error", error);
   });
-  return pool;
+  const db = drizzle(pool, { schema });
+  globalForDb.__storyItPool = pool;
+  globalForDb.__storyItDb = db;
+  return { pool, db };
 }
 
-const created =
-  globalForDb.__storyItPool && globalForDb.__storyItDb
-    ? { pool: globalForDb.__storyItPool, db: globalForDb.__storyItDb }
-    : (() => {
-        const pool = createPool();
-        const db = drizzle(pool, { schema });
-        globalForDb.__storyItPool = pool;
-        globalForDb.__storyItDb = db;
-        return { pool, db };
-      })();
+// The Express process still fails at startup without DATABASE_URL.
+// A Netlify function import must not open a pool or require that variable.
+if (!isNetlifyRuntime()) {
+  ensurePostgres();
+}
 
-export const pool = created.pool;
-export const db = created.db;
+export function getPool(): pg.Pool {
+  return ensurePostgres().pool;
+}
+
+export function getDb(): StoryDb {
+  return ensurePostgres().db;
+}
