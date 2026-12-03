@@ -3,6 +3,7 @@
  * Run: npm run verify:netlify
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import express from "express";
 
 process.env.DATABASE_URL ??= "postgres://storyit:storyit@127.0.0.1:1/storyit";
@@ -170,6 +171,15 @@ for (const path of netlifyApiPaths) {
   if (!mounted.some((item: MountedRoute) => item.path === path)) {
     fail(`netlifyApiPaths entry ${path} is not mounted`);
   }
+}
+
+const functionSource = readFileSync("netlify/functions/api.mts", "utf8");
+const pathBlock = functionSource.match(/path:\s*\[([\s\S]*?)\]/);
+if (!pathBlock) fail("Could not find a literal path array in netlify/functions/api.mts");
+const literalPaths = Array.from(pathBlock[1].matchAll(/"([^"]+)"/g), (match) => match[1]);
+assert.deepEqual(literalPaths, [...netlifyApiPaths]);
+if (functionSource.includes("...netlifyApiPaths")) {
+  fail("Function config path must be string literals; Netlify does not evaluate spreads");
 }
 
 if (mounted.some((item: MountedRoute) => item.path.startsWith("/api/conversations"))) {
